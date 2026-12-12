@@ -31,7 +31,7 @@
       reader.readAsDataURL(blob);
     });
     await Filesystem.writeFile({ path: `Download/${filename}`, data: base64, directory: Directory.ExternalStorage, recursive: true });
-    showSuccess(`Saved to Downloads/${filename}`);
+    showSuccess($_('settings_import_export_ext.saved_downloads', { values: { v0: filename } }));
   }
 
   function _downloadBlob(blob, filename) {
@@ -68,7 +68,7 @@
         source: isNative ? (getServerUrl() ? 'native-server' : 'native-local') : 'web',
         includes_images: false,
         scope: 'foods, meals, recipes, diary (with notes), activity, fasts, settings. Excluded by design: wellness metrics + Trace-computed scores, workouts, AI chat history, food/meal sharing grants, federation API tokens, and OAuth wearable tokens. Use Local Full Backup (.zip) for those.',
-        note: 'For a comprehensive backup with embedded image files, use Local Full Backup (.zip).',
+        note: $_('settings_import_export_ext.comprehensive_backup_embedded_image_files'),
         counts: {
           foods:     foodList?.length || 0,
           meals:     meals?.length    || 0,
@@ -314,7 +314,7 @@
 <div class="section-body">
   <!-- Import card -->
   <p class="settings-group-heading">{$_('settings_import_export.sections.import')}</p>
-  <p class="settings-group-sub">Pull data in: bulk-add foods by barcode list, or restore a NutriTrace JSON export.</p>
+  <p class="settings-group-sub">{$_('settings_import_export_ext.pull_data_bulk_add_foods')}</p>
   <div class="card settings-card">
     <button class="setting-row setting-action" on:click={openBulkImport}>
       <span class="material-symbols-rounded si" style="color:var(--accent)">playlist_add</span>
@@ -337,7 +337,7 @@
 
   <!-- Export card -->
   <p class="settings-group-heading">{$_('settings_import_export.sections.export')}</p>
-  <p class="settings-group-sub">Portable JSON snapshot or CSV of your diary or activity log.</p>
+  <p class="settings-group-sub">{$_('settings_import_export_ext.portable_json_snapshot_csv_diary')}</p>
   <div class="card settings-card">
     <button class="setting-row setting-action" on:click={exportBackup}>
       <span class="material-symbols-rounded si" style="color:var(--accent)">download</span>

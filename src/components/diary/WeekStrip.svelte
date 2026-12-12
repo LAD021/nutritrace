@@ -23,6 +23,7 @@
   import { Nutrition } from '../../lib/nutrition.js';
   import { disableAnimations, dateFormat } from '../../stores/settings.js';
   import { weekdayNames } from '../../i18n/index.js';
+  import { _ } from 'svelte-i18n';
 
   // Mirrors Diary.svelte's formatDateSub — respects the user's
   // Settings → Regional → Date Format preference (ISO / US / EU /
@@ -319,7 +320,7 @@
   $: currentDate, refreshKey, adjustFromActivity, activityPolicy, calorieGoalMode, calorieGoalFactor, calorieGoal, _loadWeekAdjustments();
 </script>
 
-<nav class="week-strip" aria-label="Week strip">
+<nav class="week-strip" aria-label={$_('week_strip_ext.week_strip')}>
   {#each strip as day (day.iso)}
     <button
       class="ws-day"
@@ -334,13 +335,13 @@
       on:dragover={(e) => _onDayDragOver(e, day.iso)}
       on:dragleave={() => _onDayDragLeave(day.iso)}
       on:drop={(e) => _onDayDrop(e, day.iso)}
-      title="Switch diary to {day.iso}"
+      title={$_('week_strip_ext.switch_diary', { values: { v0: day.iso } })}
     >
       <span class="ws-dow">{day.dow}</span>
       <span class="ws-dnum">
         {day.dnum}
         {#if showCompletion && day.completed}
-          <span class="ws-complete-mark material-symbols-rounded" title="Day marked complete" aria-label="Day marked complete">check_circle</span>
+          <span class="ws-complete-mark material-symbols-rounded" title={$_('diary.day_complete.marked_toast')} aria-label={$_('diary.day_complete.marked_toast')}>check_circle</span>
         {/if}
       </span>
       <span class="ws-kcal">
@@ -361,7 +362,7 @@
   {@const day = _popDay}
   <button type="button" tabindex="-1" use:portal class="ws-popover"
     style="top: {_popPos.top}px; left: {_popPos.left}px;"
-    title="Switch diary to {day.iso}"
+    title={$_('week_strip_ext.switch_diary', { values: { v0: day.iso } })}
     on:mouseenter={() => clearTimeout(_popHideTimer)}
     on:mouseleave={_hidePopNow}
     on:click={() => { const iso = day.iso; _hidePopNow(); onSelectDate(iso); }}
@@ -379,7 +380,7 @@
     {#if day.stats.water_ml > 0}
       <span class="ws-pop-water">💧 {(day.stats.water_ml / 1000).toFixed(2)} L</span>
     {/if}
-    <span class="ws-pop-items">{day.stats.item_count} food{day.stats.item_count === 1 ? '' : 's'} logged</span>
+    <span class="ws-pop-items">{$_('week_strip_ext.other_logged', { values: { v0: day.stats.item_count } })}</span>
   </button>
 {/if}
 

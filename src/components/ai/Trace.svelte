@@ -1098,7 +1098,7 @@
           const req = await SpeechRecognition.requestPermissions();
           if (req.speechRecognition !== 'granted') {
             recordingMode = false;
-            showError('Microphone permission denied — Smart Log voice needs mic access');
+            showError($_('trace_ext.microphone_permission_denied_smart_log'));
             return;
           }
         }
@@ -1119,16 +1119,16 @@
           if (transcript) {
             await _processTranscript(transcript);
           } else {
-            showError("Didn't catch that — try again");
+            showError($_('trace_ext.didn_t_catch_try_again'));
           }
         }).catch((e) => {
           console.warn('[trace-hold] native voice failed:', e?.message);
-          showError('Voice recognition failed: ' + (e?.message || 'unknown error'));
+          showError($_('trace_ext.voice_recognition_failed') + ' ' + (e?.message || $_('food_editor.toast.unknown_error')));
         });
       } catch (e) {
         console.warn('[trace-hold] plugin unavailable:', e?.message);
         recordingMode = false;
-        showError('Voice plugin unavailable');
+        showError($_('trace_ext.voice_plugin_unavailable'));
       }
     } else {
       // PWA: Web Speech API
@@ -1149,12 +1149,12 @@
           if (transcript) {
             await _processTranscript(transcript);
           } else {
-            showError("Didn't catch that — try again");
+            showError($_('trace_ext.didn_t_catch_try_again'));
           }
         };
         rec.onerror = (e) => {
           console.warn('[trace-hold] web voice error:', e.error);
-          if (_commitNextTranscript) showError('Voice error: ' + (e.error || 'unknown'));
+          if (_commitNextTranscript) showError($_('trace_ext.voice_error') + ' ' + (e.error || 'unknown'));
         };
         rec.onend = () => {
           // Fired even on success — but if we never got a result and
@@ -1200,7 +1200,7 @@
 
   async function _processTranscript(text) {
     if (!text || !text.trim()) {
-      showError("Didn't catch that — try again");
+      showError($_('trace_ext.didn_t_catch_try_again'));
       return;
     }
     smartLogText = text;
@@ -1212,7 +1212,7 @@
       const parsed = await parseInput(text, names || ['Breakfast','Lunch','Dinner','Snacks']);
       if (!parsed.items || parsed.items.length === 0) {
         console.warn('[trace-hold] no items parsed from:', text);
-        showError(`Couldn't find any food in "${text}"`);
+        showError($_('trace_ext.couldn_t_find_any_food', { values: { v0: text } }));
         return;
       }
       const matches = await matchItems(parsed.items);
@@ -1221,7 +1221,7 @@
       showSmartLog = true;
     } catch (e) {
       console.error('[trace-hold] parse failed:', e);
-      showError('Smart Log parse failed: ' + (e.message || 'unknown error'));
+      showError($_('trace_ext.smart_log_parse_failed') + ' ' + (e.message || $_('food_editor.toast.unknown_error')));
     }
   }
 
@@ -1751,7 +1751,7 @@ Diary logging streak: ${ctx.streakText || '(unknown)'}`
     // OpenAI-compatible endpoints (Ollama etc.) don't need an API key —
     // skip the key gate for that provider only.
     if (!aiEnvLocked && !key && provider !== 'oai-compat') {
-      showError('Add your API key in Settings → AI Assistant'); return;
+      showError($_('trace_ext.add_api_key_settings_ai')); return;
     }
 
     const image = attachedImage;
@@ -1835,7 +1835,7 @@ Diary logging streak: ${ctx.streakText || '(unknown)'}`
       NtApi.post('/api/ai/history', { role: 'assistant', content: reply }).catch(() => {});
       if (!panelOpen) hasUnread = true;
     } catch (e) {
-      showError(e.message || 'AI request failed');
+      showError(e.message || $_('trace_ext.ai_request_failed'));
     } finally {
       loading = false;
       _toolStatus = '';
@@ -1930,7 +1930,7 @@ Diary logging streak: ${ctx.streakText || '(unknown)'}`
     const p = _pendingProposal;
     const kcal = Math.max(0, Math.round(Number(p.nutrition?.calories) || 0));
     if (!kcal) {
-      showError('Cannot log: estimated calories is 0.');
+      showError($_('trace_ext.cannot_log_estimated_calories'));
       return;
     }
     const optMacro = v => {
@@ -2076,9 +2076,9 @@ Diary logging streak: ${ctx.streakText || '(unknown)'}`
       style={fabPos ? `left:${fabPos.x + 30}px; top:${fabPos.y - 44}px; right:auto; transform:translateX(-50%);` : ''}
     >
       {#if cancelPreview}
-        ✕ Release to cancel
+        {$_('trace_ext.release_cancel')}
       {:else}
-        ● Listening… release to log
+        {$_('trace_ext.listening_release_log')}
       {/if}
     </div>
   {/if}
@@ -2112,7 +2112,7 @@ Diary logging streak: ${ctx.streakText || '(unknown)'}`
           </div>
           <div>
             <div class="ai-header-name">{assistantName}</div>
-            <div class="ai-header-sub">Your AI Health & Nutrition Coach</div>
+            <div class="ai-header-sub">{$_('trace_ext.ai_health_nutrition_coach')}</div>
           </div>
         </div>
         <div class="ai-header-actions">
@@ -2150,20 +2150,20 @@ Diary logging streak: ${ctx.streakText || '(unknown)'}`
             <div class="ai-welcome-avatar">
               <TraceFace size={48} />
             </div>
-            <p class="ai-welcome-name">Hi, I'm {assistantName}!</p>
-            <p class="ai-welcome-desc">Ask me anything — nutrition, sleep, activity, recovery, hydration, body composition. I have access to all your data from today.</p>
+            <p class="ai-welcome-name">{$_('trace_ext.hi_i_m', { values: { v0: assistantName } })}</p>
+            <p class="ai-welcome-desc">{$_('trace_ext.ask_me_anything_nutrition_sleep')}</p>
             <div class="ai-quick-chips">
               <button class="ai-chip" on:click={() => quickAsk("How am I doing today?")}>
-                How am I doing today?
+                {$_('trace_ext.how_am_i_doing_today')}
               </button>
               <button class="ai-chip" on:click={() => quickAsk("What should I eat for my next meal?")}>
-                Meal suggestion
+                {$_('trace_ext.meal_suggestion')}
               </button>
               <button class="ai-chip" on:click={() => quickAsk("How was my sleep and recovery?")}>
-                Sleep & recovery
+                {$_('trace_ext.sleep_recovery')}
               </button>
               <button class="ai-chip" on:click={() => quickAsk("Am I on track with my goals?")}>
-                Goal progress
+                {$_('trace_ext.goal_progress')}
               </button>
             </div>
           </div>
@@ -2186,7 +2186,7 @@ Diary logging streak: ${ctx.streakText || '(unknown)'}`
               {/if}
               <div class="ai-msg-body">
                 {#if msg.image}
-                  <img src={msg.image} alt="Attached" class="ai-msg-image" />
+                  <img src={msg.image} alt={$_('trace_ext.attached')} class="ai-msg-image" />
                 {/if}
                 <div class="ai-bubble">{msg.content}</div>
                 {#if msg.time}
@@ -2228,7 +2228,7 @@ Diary logging streak: ${ctx.streakText || '(unknown)'}`
                     forceShowAll={true} />
                   <div class="proposal-meal-picker">
                     <label>
-                      Meal
+                      {$_('smart_log_modal_ext.meal')}
                       <select bind:value={_pendingProposal.meal}>
                         {#each (mealNames.get() || ['Breakfast','Lunch','Dinner','Snacks']) as mn, mi}
                           <option value={mi}>{mn}</option>
@@ -2238,17 +2238,17 @@ Diary logging streak: ${ctx.streakText || '(unknown)'}`
                   </div>
                   <div class="proposal-actions">
                     <button class="btn btn-secondary btn-sm" on:click={_discardProposal}>
-                      Discard
+                      {$_('trace_ext.discard')}
                     </button>
                     <button class="btn btn-primary btn-sm" on:click={_commitProposal}>
                       <span class="material-symbols-rounded" style="font-size:16px">add</span>
-                      Add to Diary
+                      {$_('foods.add_to_diary')}
                     </button>
                   </div>
                 {:else}
                   <div class="proposal-committed">
                     <span class="material-symbols-rounded" style="font-size:18px;color:var(--accent)">check_circle</span>
-                    Logged {_proposalCommittedKcal} kcal to {(mealNames.get() || ['Breakfast','Lunch','Dinner','Snacks'])[_pendingProposal.meal] || 'meal'}
+                    {$_('trace_ext.logged_kcal', { values: { v0: _proposalCommittedKcal, v1: (mealNames.get() || ['Breakfast','Lunch','Dinner','Snacks'])[_pendingProposal.meal] || 'meal' } })}
                   </div>
                 {/if}
               </div>
@@ -2270,7 +2270,7 @@ Diary logging streak: ${ctx.streakText || '(unknown)'}`
                       {_pendingFoodProposal.name}{#if _pendingFoodProposal.brand} <span class="proposal-brand">— {_pendingFoodProposal.brand}</span>{/if}
                     </div>
                     <div class="proposal-serving">
-                      Per {_pendingFoodProposal.portion} {_pendingFoodProposal.unit}
+                      {$_('trace_ext.per', { values: { v0: _pendingFoodProposal.portion, v1: _pendingFoodProposal.unit } })}
                     </div>
                   </div>
                   <NutritionFactsBox
@@ -2290,25 +2290,25 @@ Diary logging streak: ${ctx.streakText || '(unknown)'}`
                   </div>
                   <div class="proposal-actions proposal-actions-wide">
                     <button class="btn btn-secondary btn-sm" on:click={_discardFoodProposal}>
-                      Discard
+                      {$_('trace_ext.discard')}
                     </button>
                     <button class="btn btn-secondary btn-sm" on:click={_commitFoodCatalogOnly}>
                       <span class="material-symbols-rounded" style="font-size:16px">bookmark_add</span>
-                      Save to Foods
+                      {$_('trace_ext.save_foods')}
                     </button>
                     <button class="btn btn-primary btn-sm" on:click={_commitFoodAndLog}
                       disabled={_foodProposalCommittedMealIdx == null}>
                       <span class="material-symbols-rounded" style="font-size:16px">add</span>
-                      Save & Add to Diary
+                      {$_('trace_ext.save_add_diary')}
                     </button>
                   </div>
                 {:else}
                   <div class="proposal-committed">
                     <span class="material-symbols-rounded" style="font-size:18px;color:var(--accent)">check_circle</span>
                     {#if _foodProposalCommittedKind === 'logged'}
-                      Saved {_pendingFoodProposal.name} to your foods + logged to {(mealNames.get() || ['Breakfast','Lunch','Dinner','Snacks'])[_foodProposalCommittedMealIdx] || 'meal'}
+                      {$_('trace_ext.saved_foods_logged', { values: { v0: _pendingFoodProposal.name, v1: (mealNames.get() || ['Breakfast','Lunch','Dinner','Snacks'])[_foodProposalCommittedMealIdx] || 'meal' } })}
                     {:else}
-                      Saved {_pendingFoodProposal.name} to your food catalog
+                      {$_('trace_ext.saved_food_catalog', { values: { v0: _pendingFoodProposal.name } })}
                     {/if}
                   </div>
                 {/if}
@@ -2342,7 +2342,7 @@ Diary logging streak: ${ctx.streakText || '(unknown)'}`
       <!-- Input bar -->
       {#if attachedImage}
         <div class="ai-image-preview">
-          <img src={attachedImage.preview} alt="Attached" />
+          <img src={attachedImage.preview} alt={$_('trace_ext.attached')} />
           <button class="ai-image-remove" on:click={_removeImage}>
             <span class="material-symbols-rounded" style="font-size:16px">close</span>
           </button>

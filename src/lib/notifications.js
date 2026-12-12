@@ -8,6 +8,7 @@
 import { settingPrefix } from './setting-key.js';
 import { isNative, resolveAssetUrl } from './platform.js';
 import { LocalNotifications } from '@capacitor/local-notifications';
+import { i18nText } from './i18n-text.js';
 
 // Verbose notification logs gated on dev OR opt-in verbose mode
 // (Settings → Diagnostics → Verbose diagnostic logging).
@@ -37,7 +38,7 @@ async function _ensureChannel() {
     await LN.createChannel({
       id: 'nutritrace',
       name: 'NutriTrace',
-      description: 'NutriTrace notifications',
+      description: i18nText('notifications_ext.nutritrace_notifications'),
       importance: 4, // HIGH
       visibility: 1, // PUBLIC
       sound: 'default',
@@ -61,8 +62,8 @@ async function _ensureUpdateChannel() {
   try {
     await LN.createChannel({
       id: 'nutritrace-updates',
-      name: 'App updates',
-      description: 'Notifies you when a new app version is available.',
+      name: i18nText('notifications_ext.app_updates'),
+      description: i18nText('notifications_ext.notifies_you_new_app_version'),
       importance: 2, // LOW: no sound, no vibration, no heads-up
       visibility: 1, // PUBLIC
     });
@@ -160,8 +161,8 @@ export async function scheduleWaterReminders(intervalMin = 120) {
     if (at <= new Date()) at.setDate(at.getDate() + 1);
     notifications.push({
       id: id++,
-      title: '💧 Hydration Reminder',
-      body: 'Time to drink some water! Stay hydrated.',
+      title: i18nText('notifications_ext.hydration_reminder'),
+      body: i18nText('notifications_ext.time_drink_some_water_stay'),
       schedule: { at, every: 'day', allowWhileIdle: true },
     });
   }
@@ -199,8 +200,8 @@ export async function scheduleMealReminders(times = ['08:00', '12:00', '18:00'],
     if (at <= new Date()) at.setDate(at.getDate() + 1);
     notifications.push({
       id: 2000 + i,
-      title: '🍽️ Meal Reminder',
-      body: `Time to log your ${mealNames[i] || 'meal'}!`,
+      title: i18nText('notifications_ext.meal_reminder'),
+      body: i18nText('notifications_ext.time_log', { values: { v0: mealNames[i] || 'meal' } }),
       schedule: { at, every: 'day', allowWhileIdle: true },
     });
   });
@@ -534,8 +535,8 @@ export async function scheduleWeighInReminder(timeStr = '07:00') {
 
   await LN.schedule({ notifications: [{
     id: 4000,
-    title: '⚖️ Weigh-in Reminder',
-    body: 'Time to step on the scale!',
+    title: i18nText('notifications_ext.weigh_reminder'),
+    body: i18nText('notifications_ext.time_step_scale'),
     schedule: { at, every: 'day', allowWhileIdle: true },
     channelId: 'nutritrace',
   }]});
@@ -587,8 +588,8 @@ export async function showUpdateNotification(latest) {
       notifications: [{
         id: UPDATE_NOTIFICATION_ID,
         channelId: 'nutritrace-updates',
-        title: 'NutriTrace update available',
-        body: `${latest.version} is ready. Tap to install.`,
+        title: i18nText('notifications_ext.nutritrace_update_available'),
+        body: i18nText('notifications_ext.ready_tap_install', { values: { v0: latest.version } }),
         // Extras ride along so the tap handler knows which version to
         // install without re-fetching from GitHub.
         extra: { version: latest.version, notesUrl: latest.notesUrl || '' },

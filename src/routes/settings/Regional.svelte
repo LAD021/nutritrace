@@ -8,8 +8,8 @@
   } from '../../stores/settings.js';
 
   const ENERGY_OPTS = [
-    { value: 'kcal', label: 'Calories (kcal)' },
-    { value: 'kJ',   label: 'Kilojoules (kJ)'  },
+    { value: 'kcal', label: $_('regional_ext.calories_kcal') },
+    { value: 'kJ',   label: $_('regional_ext.kilojoules_kj')  },
   ];
 
   // Save-on-change helper — matches parent's `set()` helper.
@@ -31,8 +31,8 @@
 <div class="section-body">
 
   <!-- Group: Language & Formats -->
-  <p class="settings-group-heading">Language &amp; Formats</p>
-  <p class="settings-group-sub">Interface language and how dates and times are shown.</p>
+  <p class="settings-group-heading">{$_('regional_ext.language_formats')}</p>
+  <p class="settings-group-sub">{$_('regional_ext.interface_language_how_dates_times')}</p>
   <div class="card settings-card">
     <div class="setting-row">
       <span class="setting-label">{$_('settings.regional.language')}</span>
@@ -67,8 +67,8 @@
   </div>
 
   <!-- Group: Units — metric / imperial preferences across the app -->
-  <p class="settings-group-heading">Units</p>
-  <p class="settings-group-sub">Unit choices apply everywhere the value shows.</p>
+  <p class="settings-group-heading">{$_('regional_ext.units')}</p>
+  <p class="settings-group-sub">{$_('regional_ext.unit_choices_apply_everywhere_value')}</p>
   <div class="card settings-card">
     <div class="setting-row">
       <span class="setting-label">{$_('settings.regional.energy')}</span>

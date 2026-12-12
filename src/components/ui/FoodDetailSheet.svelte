@@ -196,8 +196,8 @@
         {#if onDismiss}
           <button type="button" class="detail-embedded-close"
             on:click={onDismiss}
-            aria-label="Clear detail preview"
-            title="Clear preview">
+            aria-label={$_('food_detail_sheet_ext.clear_detail_preview')}
+            title={$_('food_detail_sheet_ext.clear_preview')}>
             <span class="material-symbols-rounded">close</span>
           </button>
         {/if}
@@ -280,7 +280,7 @@
            we just prompt the user to select something. -->
       <div class="detail-embedded-empty">
         <span class="material-symbols-rounded">restaurant_menu</span>
-        <p>Pick a food from the list to preview.</p>
+        <p>{$_('food_detail_sheet_ext.pick_food_list_preview')}</p>
       </div>
     {/if}
   </div>

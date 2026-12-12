@@ -99,8 +99,8 @@
 <div class="section-body">
 
   <!-- Group: Visible Nutrients -->
-  <p class="settings-group-heading">Visible Nutrients</p>
-  <p class="settings-group-sub">Drag to reorder. Toggle off any nutrient you don't want shown in the diary and food editor.</p>
+  <p class="settings-group-heading">{$_('nutrients_ext.visible_nutrients')}</p>
+  <p class="settings-group-sub">{$_('nutrients_ext.drag_reorder_toggle_off_any')}</p>
   <!-- svelte-ignore a11y-no-static-element-interactions -->
   <div class="card settings-card drag-list"
     on:pointermove={onNutDragMove}
@@ -126,14 +126,14 @@
 
   <!-- Group: Custom Nutrients -->
   <p class="settings-group-heading">{$_('settings_stats.custom_nutrients')}</p>
-  <p class="settings-group-sub">Track nutrients not covered by the built-in list (e.g. Omega-3).</p>
+  <p class="settings-group-sub">{$_('nutrients_ext.track_nutrients_not_covered_built')}</p>
   <div class="card settings-card">
     {#each ($customNutriments || []) as cn, i}
       {#if i > 0}<div class="setting-divider"></div>{/if}
       <div class="setting-row">
         <span class="setting-label">{cn.label} ({cn.unit})</span>
         <button class="btn-icon" style="width:32px;height:32px;color:var(--danger)"
-          on:click={() => removeCustomNutrient(cn.id)} title="Remove nutrient">
+          on:click={() => removeCustomNutrient(cn.id)} title={$_('nutrients_ext.remove_nutrient')}>
           <span class="material-symbols-rounded" style="font-size:18px">delete</span>
         </button>
       </div>
@@ -146,21 +146,21 @@
       <button class="btn btn-secondary" style="height:36px;font-size:13px"
         on:click={() => showNutrientSheet = true}>
         <span class="material-symbols-rounded" style="font-size:18px">add</span>
-        Add custom nutrient
+        {$_('nutrients_ext.add_custom_nutrient')}
       </button>
     </div>
   </div>
 </div>
 
 <!-- Custom nutrient sheet -->
-<Sheet bind:open={showNutrientSheet} title="Add Custom Nutrient">
+<Sheet bind:open={showNutrientSheet} title={$_('nutrients_ext.add_custom_nutrient_2')}>
   <div style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
     <div class="form-group">
       <label class="form-label" for="cn-label">{$_('settings_custom_nutrient.name')}</label>
-      <input id="cn-label" class="input" placeholder="e.g. Omega-3" bind:value={newNutrient.label} />
+      <input id="cn-label" class="input" placeholder={$_('nutrients_ext.e_g_omega')} bind:value={newNutrient.label} />
     </div>
     <div class="form-group">
-      <label class="form-label" for="cn-unit">Unit</label>
+      <label class="form-label" for="cn-unit">{$_('routes_foods_ext.unit')}</label>
       <div class="select-wrap">
         <select id="cn-unit" class="select" bind:value={newNutrient.unit}>
           <option value="g">g</option>

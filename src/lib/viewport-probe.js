@@ -14,6 +14,7 @@
  * verbose logging off every listener returns before measuring anything.
  */
 import { isVerboseLogging } from './log-capture.js';
+import { i18nText } from './i18n-text.js';
 
 const TRACKED = {
   dock: '.bottom-dock',

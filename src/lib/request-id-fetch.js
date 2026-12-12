@@ -1,3 +1,5 @@
+import { i18nText } from './i18n-text.js';
+
 /**
  * Adds a correlation ID to browser/WebView requests sent to the configured
  * NutriTrace server. In verbose diagnostic mode, app and server logs can then
@@ -60,7 +62,7 @@ export function installRequestIdFetch() {
     }
 
     const method = String(init.method || (input instanceof Request ? input.method : 'GET')).toUpperCase();
-    const path = (() => { try { return new URL(rawUrl, window.location.href).pathname; } catch { return '[invalid URL]'; } })();
+    const path = (() => { try { return new URL(rawUrl, window.location.href).pathname; } catch { return i18nText('request-id-fetch_ext.invalid_url'); } })();
     const startedAt = Date.now();
 
     try {

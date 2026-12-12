@@ -26,16 +26,16 @@
   $: _hasWearable = $fitbitFamilyEnabled || $garminEnabled;
 
   const BODY_STATS = [
-    { id: 'weight',     label: 'Weight',     isBody: true },
-    { id: 'neck',       label: 'Neck',       isBody: true },
-    { id: 'waist',      label: 'Waist',      isBody: true },
-    { id: 'hips',       label: 'Hips',       isBody: true },
-    { id: 'chest',      label: 'Chest',      isBody: true },
-    { id: 'thighs',     label: 'Thighs',     isBody: true },
-    { id: 'biceps',     label: 'Biceps',     isBody: true },
-    { id: 'calves',     label: 'Calves',     isBody: true },
-    { id: 'body_fat',   label: 'Body Fat',   isBody: true, unit: '%' },
-    { id: 'body_water', label: 'Body Water', isBody: true, unit: '%' },
+    { id: 'weight',     label: $_('goals_ext.weight'),     isBody: true },
+    { id: 'neck',       label: $_('body_stats_widget_ext.neck'),       isBody: true },
+    { id: 'waist',      label: $_('body_stats_widget_ext.waist'),      isBody: true },
+    { id: 'hips',       label: $_('body_stats_widget_ext.hips'),       isBody: true },
+    { id: 'chest',      label: $_('body_stats_widget_ext.chest'),      isBody: true },
+    { id: 'thighs',     label: $_('body_stats_widget_ext.thighs'),     isBody: true },
+    { id: 'biceps',     label: $_('body_stats_widget_ext.biceps'),     isBody: true },
+    { id: 'calves',     label: $_('body_stats_widget_ext.calves'),     isBody: true },
+    { id: 'body_fat',   label: $_('goals_ext.body_fat'),   isBody: true, unit: '%' },
+    { id: 'body_water', label: $_('wellness_ext.body_water'), isBody: true, unit: '%' },
   ];
 
   $: wUnit = $weightUnit || 'kg';
@@ -57,19 +57,19 @@
   // Wellness goal fields (shown when wellness is enabled)
   const WELLNESS_GOALS = [
     // Fitbit — Movement
-    { id: 'steps',              label: 'Daily Steps',       unit: 'steps', isWellness: true },
-    { id: 'active_minutes',     label: 'Active Minutes',    unit: 'min',   isWellness: true },
-    { id: 'floors',             label: 'Floors Climbed',    unit: 'floors',isWellness: true },
-    { id: 'calories_out',       label: 'Calories Burned',   unit: 'kcal',  isWellness: true },
+    { id: 'steps',              label: $_('goals_ext.daily_steps'),       unit: 'steps', isWellness: true },
+    { id: 'active_minutes',     label: $_('goals_ext.active_minutes'),    unit: 'min',   isWellness: true },
+    { id: 'floors',             label: $_('goals_ext.floors_climbed'),    unit: 'floors',isWellness: true },
+    { id: 'calories_out',       label: $_('diary.activity.field_kcal'),   unit: 'kcal',  isWellness: true },
     // Fitbit — Sleep
-    { id: 'sleep_duration_min', label: 'Sleep Duration',    unit: 'min',   isWellness: true },
-    { id: 'sleep_efficiency',   label: 'Sleep Efficiency',  unit: '%',     isWellness: true },
+    { id: 'sleep_duration_min', label: $_('goals_ext.sleep_duration'),    unit: 'min',   isWellness: true },
+    { id: 'sleep_efficiency',   label: $_('goals_ext.sleep_efficiency'),  unit: '%',     isWellness: true },
     // Fitbit — Heart
-    { id: 'hrv_daily_rmssd',    label: 'HRV (RMSSD)',       unit: 'ms',    isWellness: true },
+    { id: 'hrv_daily_rmssd',    label: $_('goals_ext.hrv_rmssd'),       unit: 'ms',    isWellness: true },
     // Withings — Body
-    { id: 'weight_kg',          label: 'Target Weight',     unit: 'kg',    isWellness: true },
-    { id: 'body_fat_pct',       label: 'Target Body Fat',   unit: '%',     isWellness: true },
-    { id: 'muscle_mass_kg',     label: 'Target Muscle Mass',unit: 'kg',    isWellness: true },
+    { id: 'weight_kg',          label: $_('wizard_deep.target_weight'),     unit: 'kg',    isWellness: true },
+    { id: 'body_fat_pct',       label: $_('goals_ext.target_body_fat'),   unit: '%',     isWellness: true },
+    { id: 'muscle_mass_kg',     label: $_('goals_ext.target_muscle_mass'),unit: 'kg',    isWellness: true },
   ];
 
   // All fields for goal-setting: all body stats + all nutrients + wellness if enabled
@@ -458,7 +458,7 @@
 
   function deleteGoal() {
     if (!editStat) return;
-    if (!confirm(`Remove goal for ${editStat.label || editStat.id}?`)) return;
+    if (!confirm($_('routes_goals_ext.remove_goal', { values: { v0: editStat.label || editStat.id } }))) return;
     const storageId = _goalStorageId(editStat.id);
     goals.update(g => {
       const n = { ...g };
@@ -536,7 +536,7 @@
     // Format: "as of May 18" — concise, locale-aware.
     const dt = new Date(rec.date + 'T12:00:00');
     const label = dt.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-    return `as of ${label}`;
+    return $_('goals_ext.text', { values: { v0: label } });
   }
 
   // Row progress formatter — 'CUR / TGT UNIT' when there's a
@@ -605,18 +605,18 @@
     const out = [];
     const kcal = _effectiveCalGoal;
     if (kcal && kcal < 1200) {
-      out.push({ level: 'warn', msg: `Extreme calorie target (${kcal.toLocaleString()} kcal). Most guidelines suggest 1,200 kcal minimum.` });
+      out.push({ level: 'warn', msg: $_('goals_ext.extreme_calorie_target_kcal_most', { values: { v0: kcal.toLocaleString() } }) });
     } else if (kcal && kcal > 5000) {
-      out.push({ level: 'warn', msg: `Extreme calorie target (${kcal.toLocaleString()} kcal). Double-check this is intentional.` });
+      out.push({ level: 'warn', msg: $_('goals_ext.extreme_calorie_target_kcal_double', { values: { v0: kcal.toLocaleString() } }) });
     }
     if (_macroKcalSum > 0 && kcal > 0) {
       const tol = kcal * 0.05;
       if (Math.abs(_macroKcalSum - kcal) > tol) {
-        out.push({ level: 'info', msg: `Macros sum to ${Math.round(_macroKcalSum).toLocaleString()} kcal, calorie goal is ${kcal.toLocaleString()} kcal.` });
+        out.push({ level: 'info', msg: $_('goals_ext.macros_sum_kcal_calorie_goal', { values: { v0: Math.round(_macroKcalSum).toLocaleString(), v1: kcal.toLocaleString() } }) });
       }
     }
     if (_macroKcalSum <= 0) {
-      out.push({ level: 'info', msg: 'Set protein / carbs / fat goals to see the macro breakdown.' });
+      out.push({ level: 'info', msg: $_('goals_ext.set_protein_carbs_fat_goals') });
     }
     // TODO: weight-loss rate warning once body-weight timeline is available.
     return out;
@@ -646,7 +646,7 @@
         return MACRO_PRESET_LABELS[key];
       }
     }
-    return 'Custom';
+    return $_('goals_ext.custom');
   })();
   function applyMacroPreset(name) {
     const preset = MACRO_PRESETS[name];
@@ -661,7 +661,7 @@
       carbohydrates: { sharedGoal: true, isMin: false, showInDiary: true, showInStats: true, ...(g.carbohydrates || {}), isPercent: false, max: cG, min: undefined, days: Array(7).fill(cG) },
       fat:           { sharedGoal: true, isMin: false, showInDiary: true, showInStats: true, ...(g.fat           || {}), isPercent: false, max: fG, min: undefined, days: Array(7).fill(fG) },
     }));
-    showSuccess('Macros set');
+    showSuccess($_('routes_goals_ext.macros_set'));
   }
 
   // ── All-fields filter (desktop search input) ───────────────────────────
@@ -674,9 +674,9 @@
 
   // ── Reset-all-goals (rail button on desktop) ───────────────────────────
   function _resetAllGoals() {
-    if (!confirm('Remove ALL goals? This clears every configured goal and cannot be undone.')) return;
+    if (!confirm($_('routes_goals_ext.remove_all_goals_clears_every'))) return;
     goals.set({});
-    showSuccess('Goals cleared');
+    showSuccess($_('routes_goals_ext.goals_cleared'));
   }
 
   function getPct(stat, totals, bodyStats, wellness, recent) {
@@ -695,13 +695,13 @@
   <!-- Tabs -->
   <div class="tab-bar">
     <button class="tab-btn" class:active={activeTab==='yours'} on:click={() => activeTab='yours'}>
-      Your Goals
+      {$_('routes_goals_ext.goals')}
     </button>
     <button class="tab-btn" class:active={activeTab==='all'} on:click={() => activeTab='all'}>
-      All Fields
+      {$_('routes_goals_ext.all_fields')}
     </button>
     <button class="tab-btn" class:active={activeTab==='templates'} on:click={() => activeTab='templates'}>
-      Templates
+      {$_('routes_goals_ext.templates')}
     </button>
   </div>
 
@@ -713,18 +713,18 @@
 
     <!-- ─── LEFT RAIL (desktop only) ────────────────────────────────────── -->
     <aside class="goals-left-rail">
-      <div class="goals-rail-heading">Navigate</div>
+      <div class="goals-rail-heading">{$_('routes_goals_ext.navigate')}</div>
       <button class="goals-rail-nav" class:active={activeTab === 'yours'} on:click={() => activeTab = 'yours'}>
         <span class="material-symbols-rounded">flag</span>
-        Your Goals
+        {$_('routes_goals_ext.goals')}
       </button>
       <button class="goals-rail-nav" class:active={activeTab === 'all'} on:click={() => activeTab = 'all'}>
         <span class="material-symbols-rounded">list</span>
-        All Fields
+        {$_('routes_goals_ext.all_fields')}
       </button>
       <button class="goals-rail-nav" class:active={activeTab === 'templates'} on:click={() => activeTab = 'templates'}>
         <span class="material-symbols-rounded">bookmark</span>
-        Templates
+        {$_('routes_goals_ext.templates')}
       </button>
 
       <div class="goals-rail-heading" style="margin-top:16px">{$_('settings_goals.calorie_goal_mode')}</div>
@@ -733,7 +733,7 @@
           on:click={() => calorieGoalMode.set('fixed')}>{$_('settings_goals.mode_fixed')}</button>
         <button class="seg-opt" class:seg-active={$calorieGoalMode === 'dynamic'}
           disabled={!_hasWearable}
-          title={!_hasWearable ? 'Connect a wearable in Wellness first' : ''}
+          title={!_hasWearable ? $_('routes_goals_ext.connect_wearable_wellness_first') : ''}
           on:click={() => _hasWearable && calorieGoalMode.set('dynamic')}>{$_('settings_goals.mode_dynamic')}</button>
         <button class="seg-opt" class:seg-active={$calorieGoalMode === 'adaptive'}
           on:click={() => calorieGoalMode.set('adaptive')}>{$_('settings_goals.mode_adaptive')}</button>
@@ -748,20 +748,20 @@
       {/if}
 
       {#if $calorieGoalMode === 'adaptive' && _adaptiveLoaded}
-        <div class="goals-rail-heading" style="margin-top:12px">Adaptive TDEE</div>
+        <div class="goals-rail-heading" style="margin-top:12px">{$_('goals_page.adaptive.title')}</div>
         <div class="goals-rail-adaptive">
           {#if _adaptive?.ready}
             {@const _tdeeE = Nutrition.displayEnergy(_adaptive.tdee, $energyUnit)}
             <div class="goals-rail-adaptive-line">
-              <span class="text-3 text-sm">Learned TDEE</span>
+              <span class="text-3 text-sm">{$_('routes_goals_ext.learned_tdee')}</span>
               <strong>{_tdeeE.value.toLocaleString()} {_tdeeE.unit}</strong>
             </div>
             <div class="goals-rail-adaptive-line">
-              <span class="text-3 text-sm">Confidence</span>
+              <span class="text-3 text-sm">{$_('routes_goals_ext.confidence')}</span>
               <strong>{Math.round((_adaptive.confidence || 0) * 100)}%</strong>
             </div>
             <div class="goals-rail-adaptive-line">
-              <span class="text-3 text-sm">Weight source</span>
+              <span class="text-3 text-sm">{$_('goals_page.adaptive.weight_source')}</span>
               <strong style="text-transform:capitalize">{_adaptive.weightSource}</strong>
             </div>
           {:else}
@@ -770,7 +770,7 @@
                 style="width:{Math.min(100, ((_adaptive?.daysAvailable ?? 0) / (_adaptive?.daysRequired ?? 21)) * 100)}%"></div>
             </div>
             <p class="text-3 text-sm" style="margin:6px 0 0">
-              {_adaptive?.daysAvailable ?? 0} / {_adaptive?.daysRequired ?? 21} days
+              {$_('routes_goals_ext.days', { values: { v0: _adaptive?.daysAvailable ?? 0, v1: _adaptive?.daysRequired ?? 21 } })}
             </p>
           {/if}
         </div>
@@ -783,7 +783,7 @@
         </button>
         <button class="btn btn-ghost" on:click={_resetAllGoals}>
           <span class="material-symbols-rounded" style="font-size:16px;vertical-align:-3px">restart_alt</span>
-          Reset all
+          {$_('routes_goals_ext.reset_all')}
         </button>
       </div>
     </aside>
@@ -860,33 +860,33 @@
       <div class="card goals-macro-card">
         <div class="goals-macro-head">
           <div>
-            <div class="font-medium">Macros</div>
+            <div class="font-medium">{$_('routes_goals_ext.macros')}</div>
           </div>
         </div>
         <div class="goals-macro-grid">
-          <button class="goals-macro-cell" on:click={() => openEdit({ id: 'proteins',      label: 'Protein', unit: 'g' })}>
-            <span class="gm-lbl">Protein</span>
+          <button class="goals-macro-cell" on:click={() => openEdit({ id: 'proteins',      label: $_('goals_ext.protein'), unit: 'g' })}>
+            <span class="gm-lbl">{$_('day_summary_widget_ext.protein')}</span>
             <span class="gm-val">{_proteinGoalG ?? '—'}<span class="gm-u">g</span></span>
             <span class="gm-pct">{_macroPct.p}%</span>
           </button>
-          <button class="goals-macro-cell" on:click={() => openEdit({ id: 'carbohydrates', label: 'Carbohydrates', unit: 'g' })}>
-            <span class="gm-lbl">Carbs</span>
+          <button class="goals-macro-cell" on:click={() => openEdit({ id: 'carbohydrates', label: $_('goals_ext.carbohydrates'), unit: 'g' })}>
+            <span class="gm-lbl">{$_('day_summary_widget_ext.carbs')}</span>
             <span class="gm-val">{_carbsGoalG ?? '—'}<span class="gm-u">g</span></span>
             <span class="gm-pct">{_macroPct.c}%</span>
           </button>
-          <button class="goals-macro-cell" on:click={() => openEdit({ id: 'fat',           label: 'Fat', unit: 'g' })}>
-            <span class="gm-lbl">Fat</span>
+          <button class="goals-macro-cell" on:click={() => openEdit({ id: 'fat',           label: $_('goals_ext.fat'), unit: 'g' })}>
+            <span class="gm-lbl">{$_('day_summary_widget_ext.fat')}</span>
             <span class="gm-val">{_fatGoalG ?? '—'}<span class="gm-u">g</span></span>
             <span class="gm-pct">{_macroPct.f}%</span>
           </button>
         </div>
         <div class="goals-macro-presets">
-          <button class="chip" class:chip-active={_currentPreset === 'Balanced'} on:click={() => applyMacroPreset('balanced')}>Balanced 30/40/30</button>
-          <button class="chip" class:chip-active={_currentPreset === 'Keto'} on:click={() => applyMacroPreset('keto')}>Keto 25/5/70</button>
-          <button class="chip" class:chip-active={_currentPreset === 'High-Protein'} on:click={() => applyMacroPreset('high-protein')}>High-Protein 40/30/30</button>
+          <button class="chip" class:chip-active={_currentPreset === 'Balanced'} on:click={() => applyMacroPreset('balanced')}>{$_('routes_goals_ext.balanced')}</button>
+          <button class="chip" class:chip-active={_currentPreset === 'Keto'} on:click={() => applyMacroPreset('keto')}>{$_('routes_goals_ext.keto')}</button>
+          <button class="chip" class:chip-active={_currentPreset === 'High-Protein'} on:click={() => applyMacroPreset('high-protein')}>{$_('routes_goals_ext.high_protein')}</button>
           {#if _currentPreset}
-            <span class="goals-macro-current" title="Ratio matches this preset (±2% tolerance)">
-              Currently: <strong>{_currentPreset}</strong>
+            <span class="goals-macro-current" title={$_('routes_goals_ext.ratio_matches_preset_tolerance')}>
+              {$_('goals_ext.currently')} <strong>{_currentPreset}</strong>
             </span>
           {/if}
         </div>
@@ -928,7 +928,7 @@
                 </div>
                 {#if _statsIdForGoal(stat)}
                   <span class="goal-trend material-symbols-rounded" role="button" tabindex="0"
-                    title="View trend" aria-label="View trend in Statistics"
+                    title={$_('day_summary_widget_ext.view_trend')} aria-label={$_('routes_goals_ext.view_trend_statistics')}
                     on:click|stopPropagation={() => _openStatsForGoal(stat)}
                     on:keydown|stopPropagation={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); _openStatsForGoal(stat); } }}>trending_up</span>
                 {/if}
@@ -969,7 +969,7 @@
                 </div>
                 {#if _statsIdForGoal(stat)}
                   <span class="goal-trend material-symbols-rounded" role="button" tabindex="0"
-                    title="View trend" aria-label="View trend in Statistics"
+                    title={$_('day_summary_widget_ext.view_trend')} aria-label={$_('routes_goals_ext.view_trend_statistics')}
                     on:click|stopPropagation={() => _openStatsForGoal(stat)}
                     on:keydown|stopPropagation={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); _openStatsForGoal(stat); } }}>trending_up</span>
                 {/if}
@@ -993,7 +993,7 @@
             <span class="text-3 text-sm">{waterTodayDisplay.toLocaleString()} / {waterGoalDisplay.toLocaleString()} {$waterUnit}</span>
           </div>
           <span class="goal-trend material-symbols-rounded" role="button" tabindex="0"
-            title="View trend" aria-label="View trend in Statistics"
+            title={$_('day_summary_widget_ext.view_trend')} aria-label={$_('routes_goals_ext.view_trend_statistics')}
             on:click|stopPropagation={() => push('#/statistics?metric=water&range=1M')}
             on:keydown|stopPropagation={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); push('#/statistics?metric=water&range=1M'); } }}>trending_up</span>
           <span class="material-symbols-rounded text-3" style="font-size:18px">chevron_right</span>
@@ -1022,7 +1022,7 @@
               </div>
               {#if _statsIdForGoal(stat)}
                 <span class="goal-trend material-symbols-rounded" role="button" tabindex="0"
-                  title="View trend" aria-label="View trend in Statistics"
+                  title={$_('day_summary_widget_ext.view_trend')} aria-label={$_('routes_goals_ext.view_trend_statistics')}
                   on:click|stopPropagation={() => _openStatsForGoal(stat)}
                   on:keydown|stopPropagation={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); _openStatsForGoal(stat); } }}>trending_up</span>
               {/if}
@@ -1038,7 +1038,7 @@
 
       <div class="goals-all-filter">
         <span class="material-symbols-rounded">search</span>
-        <input type="search" placeholder="Filter nutrients…" bind:value={_allFieldsQuery} />
+        <input type="search" placeholder={$_('routes_goals_ext.filter_nutrients')} bind:value={_allFieldsQuery} />
       </div>
 
       <!-- Body Stats -->
@@ -1067,7 +1067,7 @@
             </div>
             {#if _statsIdForGoal(stat)}
               <span class="goal-trend material-symbols-rounded" role="button" tabindex="0"
-                title="View trend" aria-label="View trend in Statistics"
+                title={$_('day_summary_widget_ext.view_trend')} aria-label={$_('routes_goals_ext.view_trend_statistics')}
                 on:click|stopPropagation={() => _openStatsForGoal(stat)}
                 on:keydown|stopPropagation={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); _openStatsForGoal(stat); } }}>trending_up</span>
             {/if}
@@ -1098,7 +1098,7 @@
             </div>
             {#if _statsIdForGoal(stat)}
               <span class="goal-trend material-symbols-rounded" role="button" tabindex="0"
-                title="View trend" aria-label="View trend in Statistics"
+                title={$_('day_summary_widget_ext.view_trend')} aria-label={$_('routes_goals_ext.view_trend_statistics')}
                 on:click|stopPropagation={() => _openStatsForGoal(stat)}
                 on:keydown|stopPropagation={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); _openStatsForGoal(stat); } }}>trending_up</span>
             {/if}
@@ -1119,7 +1119,7 @@
             <span class="text-3 text-sm">{waterTodayDisplay.toLocaleString()} / {waterGoalDisplay.toLocaleString()} {$waterUnit}</span>
           </div>
           <span class="goal-trend material-symbols-rounded" role="button" tabindex="0"
-            title="View trend" aria-label="View trend in Statistics"
+            title={$_('day_summary_widget_ext.view_trend')} aria-label={$_('routes_goals_ext.view_trend_statistics')}
             on:click|stopPropagation={() => push('#/statistics?metric=water&range=1M')}
             on:keydown|stopPropagation={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); push('#/statistics?metric=water&range=1M'); } }}>trending_up</span>
           <span class="material-symbols-rounded text-3" style="font-size:18px">chevron_right</span>
@@ -1153,7 +1153,7 @@
               </div>
               {#if _statsIdForGoal(stat)}
                 <span class="goal-trend material-symbols-rounded" role="button" tabindex="0"
-                  title="View trend" aria-label="View trend in Statistics"
+                  title={$_('day_summary_widget_ext.view_trend')} aria-label={$_('routes_goals_ext.view_trend_statistics')}
                   on:click|stopPropagation={() => _openStatsForGoal(stat)}
                   on:keydown|stopPropagation={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); _openStatsForGoal(stat); } }}>trending_up</span>
               {/if}
@@ -1224,7 +1224,7 @@
 
     <!-- ─── RIGHT RAIL — live preview (desktop only) ─────────────────────── -->
     <aside class="goals-right-rail">
-      <div class="goals-rail-heading">Preview</div>
+      <div class="goals-rail-heading">{$_('routes_goals_ext.preview')}</div>
 
       <div class="goals-preview-ring">
         {#key `${_effectiveCalGoal}-${_proteinGoalG}-${_carbsGoalG}-${_fatGoalG}`}
@@ -1241,22 +1241,22 @@
         {/key}
       </div>
 
-      <div class="goals-preview-macrobar" title="Macro split by kcal">
+      <div class="goals-preview-macrobar" title={$_('routes_goals_ext.macro_split_kcal')}>
         {#if _macroKcalSum > 0}
-          <div class="gp-seg gp-p" style="width:{_macroPct.p}%" title="Protein {_macroPct.p}%"></div>
-          <div class="gp-seg gp-c" style="width:{_macroPct.c}%" title="Carbs {_macroPct.c}%"></div>
-          <div class="gp-seg gp-f" style="width:{_macroPct.f}%" title="Fat {_macroPct.f}%"></div>
+          <div class="gp-seg gp-p" style="width:{_macroPct.p}%" title={$_('routes_goals_ext.protein', { values: { v0: _macroPct.p } })}></div>
+          <div class="gp-seg gp-c" style="width:{_macroPct.c}%" title={$_('routes_goals_ext.carbs', { values: { v0: _macroPct.c } })}></div>
+          <div class="gp-seg gp-f" style="width:{_macroPct.f}%" title={$_('routes_goals_ext.fat', { values: { v0: _macroPct.f } })}></div>
         {:else}
           <div class="gp-seg gp-empty" style="width:100%"></div>
         {/if}
       </div>
       <div class="goals-preview-sum">
         P {_proteinGoalG ?? '—'}g · C {_carbsGoalG ?? '—'}g · F {_fatGoalG ?? '—'}g
-        {#if _macroKcalSum > 0}= {Math.round(_macroKcalSum).toLocaleString()} kcal{/if}
+        {#if _macroKcalSum > 0}{$_('routes_goals_ext.kcal', { values: { v0: Math.round(_macroKcalSum).toLocaleString() } })}{/if}
       </div>
 
       {#if _goalWarnings.length}
-        <div class="goals-rail-heading" style="margin-top:14px">Notes</div>
+        <div class="goals-rail-heading" style="margin-top:14px">{$_('routes_goals_ext.notes')}</div>
         <div class="goals-preview-warnings">
           {#each _goalWarnings as w}
             <div class="gp-warn gp-warn-{w.level}">

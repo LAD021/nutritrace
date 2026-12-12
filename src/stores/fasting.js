@@ -17,6 +17,7 @@
 import { writable, get } from 'svelte/store';
 import { NtApi } from '../lib/api.js';
 import { showSuccess, showError } from './toast.js';
+import { i18nText } from '../lib/i18n-text.js';
 
 export const activeFast = writable(null);
 export const fastHistory = writable([]);
@@ -73,10 +74,10 @@ export async function startFast(goal_hours) {
     const r = await NtApi.post('/api/fasts/start', { goal_hours });
     activeFast.set(r);
     _startTicking();
-    showSuccess(`Fasting started · goal ${goal_hours || 16}h`);
+    showSuccess(i18nText('fasting_ext.fasting_started_goal_h', { values: { v0: goal_hours || 16 } }));
     return r;
   } catch (e) {
-    showError(e?.message || 'Could not start fast');
+    showError(e?.message || i18nText('fasting_ext.could_not_start_fast'));
     return null;
   }
 }
@@ -92,10 +93,10 @@ export async function endFast() {
     // Prepend the now-completed fast to history
     fastHistory.update(list => [r, ...list]);
     const hours = ((new Date(r.end_at).getTime() - new Date(r.start_at).getTime()) / 3600000).toFixed(1);
-    showSuccess(`Fast ended · ${hours}h logged`);
+    showSuccess(i18nText('fasting_ext.fast_ended_h_logged', { values: { v0: hours } }));
     return r;
   } catch (e) {
-    showError(e?.message || 'Could not end fast');
+    showError(e?.message || i18nText('fasting_ext.could_not_end_fast'));
     return null;
   }
 }
@@ -105,9 +106,9 @@ export async function deleteFast(id) {
   try {
     await NtApi.del(`/api/fasts/${id}`);
     fastHistory.update(list => list.filter(f => f.id !== id));
-    showSuccess('Fast removed');
+    showSuccess(i18nText('fasting_ext.fast_removed'));
   } catch (e) {
-    showError(e?.message || 'Could not remove fast');
+    showError(e?.message || i18nText('fasting_ext.could_not_remove_fast'));
   }
 }
 

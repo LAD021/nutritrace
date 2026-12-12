@@ -1,5 +1,6 @@
 import { writable, get, derived } from 'svelte/store';
 import { DB } from '../lib/db.js';
+import { _ } from 'svelte-i18n';
 import { pickInitialLocale } from '../i18n/index.js';
 
 // Verbose settings sync logs gated on dev OR opt-in verbose mode
@@ -98,6 +99,7 @@ export const DEVICE_PREFS = new Set([
 const SERVER_SETTINGS = USER_PREFS;
 
 import { isNative, getServerUrl, getAuthToken, apiUrl } from '../lib/platform.js';
+import { i18nText } from '../lib/i18n-text.js';
 
 function _settingsUrl() {
   return apiUrl('/api/settings');
@@ -512,10 +514,20 @@ function createSettingStore(key, defaultValue) {
   };
 }
 
+// The four meal names a fresh account starts with, in the interface language.
+export function defaultMealNames() {
+  return ['breakfast', 'lunch', 'dinner', 'snacks'].map((meal) => i18nText('diary_ext.' + meal));
+}
+const storedMealNames = createSettingStore('mealNames', null);
 export const appearance       = createSettingStore('appearance',       'system');
 export const language          = createSettingStore('language',          pickInitialLocale());
 export const energyUnit        = createSettingStore('energyUnit',       'kcal');
-export const mealNames         = createSettingStore('mealNames',        ['Breakfast','Lunch','Dinner','Snacks']);
+// Meal names nobody has customised yet follow the interface language.
+export const mealNames = {
+  subscribe: derived([storedMealNames, _], ([$names]) => ($names?.length ? $names : defaultMealNames())).subscribe,
+  set(value) { storedMealNames.set(value); },
+  update(fn) { storedMealNames.update(fn); },
+};
 export const goals             = createSettingStore('goals',            {});
 export const goalTemplates     = createSettingStore('goalTemplates',    []);
 export const calorieGoalMode   = createSettingStore('calorieGoalMode',   'fixed');  // 'fixed' | 'dynamic' | 'adaptive'
@@ -795,8 +807,8 @@ export const tempUnit   = createSettingStore('tempUnit',   'F');  // 'F' | 'C'
 export const waterGoalMl      = createSettingStore('waterGoalMl',      2000);
 export const waterUnit         = createSettingStore('waterUnit',         'ml');
 export const waterContainers   = createSettingStore('waterContainers',   [
-  { id: '1', name: 'Small Bottle',    volumeMl: 250 },
-  { id: '2', name: 'Standard Bottle', volumeMl: 500 },
+  { id: '1', get name() { return i18nText('diary_ext.small_bottle'); },    volumeMl: 250 },
+  { id: '2', get name() { return i18nText('diary_ext.standard_bottle'); }, volumeMl: 500 },
 ]);
 export const waterShowInStats  = createSettingStore('waterShowInStats',  true);
 export const waterShowInDiary  = createSettingStore('waterShowInDiary',  true);

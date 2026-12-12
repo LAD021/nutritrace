@@ -13,6 +13,7 @@
    */
   import { slide } from 'svelte/transition';
   import { decimalInput, parseDecimal } from '../../lib/decimal-input.js';
+  import { _ } from 'svelte-i18n';
 
   export let logs         = [];
   export let totalMl      = 0;
@@ -82,10 +83,10 @@
 <section class="water-widget card">
   <header class="ww-header">
     <span class="material-symbols-rounded ww-icon">water_drop</span>
-    <span class="ww-title">Water</span>
-    <span class="ww-total">{displayTotal} <span class="ww-of">of {displayGoal}</span></span>
+    <span class="ww-title">{$_('water_widget_ext.water')}</span>
+    <span class="ww-total">{displayTotal} <span class="ww-of">{$_('macro_ring_ext.text', { values: { v0: displayGoal } })}</span></span>
     {#if onOpen}
-      <button class="ww-open" on:click={onOpen} title="Open water sheet" aria-label="Open water sheet">
+      <button class="ww-open" on:click={onOpen} title={$_('water_widget_ext.open_water_sheet')} aria-label={$_('water_widget_ext.open_water_sheet')}>
         <span class="material-symbols-rounded">open_in_full</span>
       </button>
     {/if}
@@ -104,7 +105,7 @@
       </button>
     {/each}
     <button class="ww-btn ww-btn-ghost ww-btn-full" on:click={openCustom} class:active={customOpen}>
-      + Custom
+      {$_('water_widget_ext.custom')}
     </button>
   </div>
 
@@ -120,7 +121,7 @@
         placeholder={unit === 'ml' ? 'ml' : unit === 'oz' ? 'fl oz' : unit}
         class="input ww-custom-input"
       />
-      <button class="ww-custom-save btn btn-primary" on:click={commitCustom}>Add</button>
+      <button class="ww-custom-save btn btn-primary" on:click={commitCustom}>{$_('quick_calories_sheet_ext.add')}</button>
     </div>
   {/if}
 
@@ -133,8 +134,8 @@
           <button
             class="ww-log-remove"
             on:click={() => onRemove(i)}
-            title="Remove this entry"
-            aria-label="Remove entry"
+            title={$_('water_widget_ext.remove_entry')}
+            aria-label={$_('diary.edit_item.remove_qc_entry')}
           >
             <span class="material-symbols-rounded">close</span>
           </button>

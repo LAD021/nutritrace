@@ -15,7 +15,7 @@
   import { currentDate, loadEntry } from './stores/diary.js';
   import { reloadSettingStores } from './stores/settings.js';
   import { navStyle, applyAccentColor, accentColor, applyAppearance, appearance, disableAnimations, sidebarPersistent, language, pageBanners, bannerStyle, bannerAnimation, forceMobileLayout } from './stores/settings.js';
-  import { locale, _ } from 'svelte-i18n';
+  import { locale, _, waitLocale } from 'svelte-i18n';
   import { currentUser, userMgmtActive, setupRequired, loadAuthState, handleOidcCallback } from './stores/auth.js';
   import { needsNativeSetup, isNative, getNativeMode, getServerUrl, apiUrl, getAuthToken } from './lib/platform.js';
   import { describeConnectionIssue } from './lib/connection-message.js';
@@ -449,7 +449,7 @@
             } else {
               lastBack = now;
               import('./stores/toast.js').then(({ showSuccess }) => {
-                showSuccess('Tap again to exit');
+                showSuccess($_('app_ext.tap_again_exit'));
               });
             }
           }
@@ -482,14 +482,14 @@
                   idTokenHint = data.id_token_hint || null;
                   providerId = data.provider_id != null ? String(data.provider_id) : null;
                 } catch (e) {
-                  import('./stores/toast.js').then(({ showError }) => showError(e?.message || 'Sign-in failed'));
+                  import('./stores/toast.js').then(({ showError }) => showError(e?.message || $_('app_ext.sign_failed')));
                   return;
                 }
               }
               if (errMsg) {
                 import('./stores/toast.js').then(({ showError }) => showError(decodeURIComponent(errMsg)));
               } else if (linked) {
-                import('./stores/toast.js').then(({ showSuccess }) => showSuccess('Linked'));
+                import('./stores/toast.js').then(({ showSuccess }) => showSuccess($_('app_ext.linked')));
                 await loadAuthState();
               } else if (token) {
                 const { setAuthToken } = await import('./lib/platform.js');
@@ -507,7 +507,7 @@
                     }));
                   } catch {}
                 }
-                import('./stores/toast.js').then(({ showSuccess }) => showSuccess('Signed in'));
+                import('./stores/toast.js').then(({ showSuccess }) => showSuccess($_('common.signed_in')));
                 await loadAuthState();
                 // Re-evaluate the NativeSetup gate. Without this the user
                 // completes OIDC from NativeSetup, gets a valid token, and
@@ -530,9 +530,9 @@
                 params.get('fitbit')        ? 'fitbit' :
                 params.get('google_health') ? 'google_health' :
                 params.get('withings')      ? 'withings' : 'garmin';
-              const label = provider === 'google_health' ? 'Google Health' :
+              const label = provider === 'google_health' ? $_('app_ext.google_health') :
                             provider.charAt(0).toUpperCase() + provider.slice(1);
-              import('./stores/toast.js').then(({ showSuccess }) => showSuccess(`${label} connected!`));
+              import('./stores/toast.js').then(({ showSuccess }) => showSuccess($_('app_ext.connected', { values: { v0: label } })));
               // Navigate to Wellness page to pick up new connection
               window.location.hash = '#/wellness';
             } else if (
@@ -745,16 +745,19 @@
       }
     }
 
-    // Migrate water containers: replace old defaults with current ones
-    const _wc = DB.getSetting('waterContainers', null);
-    if (!_wc || _wc.some(c => c.name === 'Small Glass' || c.name === '1 Gallon')) {
-      DB.setSetting('waterContainers', [
-        { id: '1', name: 'Small Bottle',    volumeMl: 250  },
-        { id: '2', name: 'Standard Bottle', volumeMl: 500  },
-        { id: '3', name: 'Large Bottle',    volumeMl: 1000 },
-        { id: '4', name: 'Gallon Jug',      volumeMl: 3785 },
-      ]);
-    }
+    // Migrate water containers: replace old defaults with current ones.
+    // Waits for the messages so the default names land in the interface language.
+    waitLocale().then(() => {
+      const _wc = DB.getSetting('waterContainers', null);
+      if (!_wc || _wc.some(c => c.name === 'Small Glass' || c.name === '1 Gallon')) {
+        DB.setSetting('waterContainers', [
+          { id: '1', name: $_('diary_ext.small_bottle'),    volumeMl: 250  },
+          { id: '2', name: $_('diary_ext.standard_bottle'), volumeMl: 500  },
+          { id: '3', name: $_('diary_ext.large_bottle'),    volumeMl: 1000 },
+          { id: '4', name: $_('diary_ext.gallon_jug'),      volumeMl: 3785 },
+        ]);
+      }
+    });
   });
 
   // Auth gate: bypass for password reset / invite pages
@@ -886,7 +889,7 @@
     <button
       class="hamburger"
       on:click={() => sidebarOpen = !sidebarOpen}
-      aria-label="Open menu"
+      aria-label={$_('app_ext.open_menu')}
     >
       <span class="material-symbols-rounded">menu</span>
       {#if (_syncModeActive && !_serverReachable) || _webOffline}

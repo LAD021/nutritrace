@@ -35,6 +35,7 @@
 import { dbGetFoods, dbGetMeals, dbGetAllDiary, getDb, dbInstallId, createKeyOf } from './db-native.js';
 import { DB } from './db.js';
 import { isNative, getServerUrl, getAuthToken } from './platform.js';
+import { i18nText } from './i18n-text.js';
 
 /**
  * Count local rows that would be uploaded. Returns
@@ -250,7 +251,7 @@ export async function uploadLocalToServer({ serverUrl, authToken, onProgress } =
         for (const r of part) summary.uploaded[t.table].push(r.id);
         summary.success[t.stage] += part.length;
       } catch (e) {
-        summary.errors.push({ stage: t.stage, name: `${part.length} rows`, message: e.message });
+        summary.errors.push({ stage: t.stage, name: i18nText('migrate_ext.rows', { values: { v0: part.length } }), message: e.message });
       }
     }
   }

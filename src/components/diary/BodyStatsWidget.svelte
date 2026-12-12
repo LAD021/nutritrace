@@ -13,6 +13,7 @@
    */
   import { slide } from 'svelte/transition';
   import { decimalInput, parseDecimal } from '../../lib/decimal-input.js';
+  import { _ } from 'svelte-i18n';
 
   export let currentWeight = null;
   export let weightUnit    = 'kg';
@@ -22,13 +23,13 @@
   export let onOpen        = () => {};
 
   const ROWS = [
-    { key: 'waist',  label: 'Waist'  },
-    { key: 'hips',   label: 'Hips'   },
-    { key: 'chest',  label: 'Chest'  },
-    { key: 'neck',   label: 'Neck'   },
-    { key: 'thighs', label: 'Thighs' },
-    { key: 'biceps', label: 'Biceps' },
-    { key: 'calves', label: 'Calves' },
+    { key: 'waist',  label: $_('body_stats_widget_ext.waist')  },
+    { key: 'hips',   label: $_('body_stats_widget_ext.hips')   },
+    { key: 'chest',  label: $_('body_stats_widget_ext.chest')  },
+    { key: 'neck',   label: $_('body_stats_widget_ext.neck')   },
+    { key: 'thighs', label: $_('body_stats_widget_ext.thighs') },
+    { key: 'biceps', label: $_('body_stats_widget_ext.biceps') },
+    { key: 'calves', label: $_('body_stats_widget_ext.calves') },
   ];
 
   $: measurementRows = ROWS
@@ -77,8 +78,8 @@
 <section class="bs-widget card">
   <header class="bs-header">
     <span class="material-symbols-rounded bs-icon">monitor_weight</span>
-    <span class="bs-title">Body Stats</span>
-    <button class="bs-open" on:click={onOpen} title="Open Body Stats sheet">
+    <span class="bs-title">{$_('diary_deep.body_stats')}</span>
+    <button class="bs-open" on:click={onOpen} title={$_('body_stats_widget_ext.open_body_stats_sheet')}>
       <span class="material-symbols-rounded">open_in_full</span>
     </button>
   </header>
@@ -91,12 +92,12 @@
           <span class="bs-w-num">{currentWeight}</span>
           <span class="bs-w-unit">{weightUnit}</span>
         </div>
-        <button class="bs-edit-inline" on:click={startEditWeight} title="Edit today's weight">
+        <button class="bs-edit-inline" on:click={startEditWeight} title={$_('body_stats_widget_ext.edit_today_s_weight')}>
           <span class="material-symbols-rounded">edit</span>
         </button>
       {:else}
-        <span class="bs-weight-empty">Weight not logged</span>
-        <button class="bs-quick-log" on:click={startEditWeight}>Log</button>
+        <span class="bs-weight-empty">{$_('body_stats_widget_ext.weight_not_logged')}</span>
+        <button class="bs-quick-log" on:click={startEditWeight}>{$_('body_stats_widget_ext.log')}</button>
       {/if}
     {:else}
       <div class="bs-edit-form" transition:slide={{ duration: 160 }}>
@@ -112,10 +113,10 @@
           disabled={saving}
         />
         <button class="btn btn-primary bs-save" on:click={commitWeight} disabled={saving}>
-          {saving ? '…' : 'Save'}
+          {saving ? '…' : $_('body_stats_widget_ext.save')}
         </button>
         <button class="btn btn-ghost bs-cancel" on:click={cancelWeight} disabled={saving}>
-          Cancel
+          {$_('body_stats_widget_ext.cancel')}
         </button>
       </div>
     {/if}
@@ -134,11 +135,11 @@
       {/each}
     </ul>
   {:else}
-    <div class="bs-empty">No measurements logged today</div>
+    <div class="bs-empty">{$_('body_stats_widget_ext.no_measurements_logged_today')}</div>
   {/if}
 
   <button class="btn btn-primary bs-log-btn" on:click={onOpen}>
-    Log Stats
+    {$_('body_stats_widget_ext.log_stats')}
   </button>
 </section>
 

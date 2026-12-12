@@ -325,7 +325,7 @@
       await loadUsers();
       showSuccess($_('settings.users.toast_user_deleted'));
     } catch (e) {
-      showError(e.message || 'Could not delete user');
+      showError(e.message || $_('settings_user_management_ext.could_not_delete_user'));
     }
     _delLoading = false;
   }
@@ -472,8 +472,8 @@
                     {:else}
                       <select class="um-role-select" value={u.role}
                         on:change={e => changeUserRole(u, e.target.value)}>
-                        <option value="user">user</option>
-                        <option value="admin">admin</option>
+                        <option value="user">{$_('settings_user_management_ext.user')}</option>
+                        <option value="admin">{$_('settings_user_management_ext.admin')}</option>
                       </select>
                     {/if}
                   </div>
@@ -577,7 +577,7 @@
               {:else}
                 <input class="input um-pw-input" type="password" bind:value={newPassword} placeholder={$_('settings.users.password_required')} autocomplete="new-password" passwordrules="minlength: 8; required: upper; required: lower; required: digit; required: special;" />
               {/if}
-              <button class="um-pw-eye" type="button" on:click={() => newShowPass = !newShowPass} aria-label={newShowPass ? 'Hide' : 'Show'}>
+              <button class="um-pw-eye" type="button" on:click={() => newShowPass = !newShowPass} aria-label={newShowPass ? $_('fasting_insights_ext.hide') : $_('fasting_insights_ext.show')}>
                 <span class="material-symbols-rounded">{newShowPass ? 'visibility_off' : 'visibility'}</span>
               </button>
             </div>
@@ -689,7 +689,7 @@
                 {:else}
                   <input class="input" style="flex:1;min-width:0" type="password" bind:value={enableAdminPass} placeholder={$_('settings.users.password_required')} autocomplete="new-password" passwordrules="minlength: 8; required: upper; required: lower; required: digit; required: special;" />
                 {/if}
-                <button class="btn-icon" on:click={() => enableShowPass = !enableShowPass} style="flex-shrink:0" aria-label={enableShowPass ? $_('common.hide') : 'Show password'}>
+                <button class="btn-icon" on:click={() => enableShowPass = !enableShowPass} style="flex-shrink:0" aria-label={enableShowPass ? $_('common.hide') : $_('settings_email.form.show_pass_aria')}>
                   <span class="material-symbols-rounded" style="font-size:18px">{enableShowPass ? 'visibility_off' : 'visibility'}</span>
                 </button>
               </div>
@@ -699,7 +699,7 @@
                 {:else}
                   <input class="input" style="flex:1;min-width:0" type="password" bind:value={enableAdminConf} placeholder={$_('settings.users.confirm_required')} autocomplete="new-password" passwordrules="minlength: 8; required: upper; required: lower; required: digit; required: special;" />
                 {/if}
-                <button class="btn-icon" on:click={() => enableShowPass = !enableShowPass} style="flex-shrink:0" aria-label={enableShowPass ? $_('common.hide') : 'Show password'}>
+                <button class="btn-icon" on:click={() => enableShowPass = !enableShowPass} style="flex-shrink:0" aria-label={enableShowPass ? $_('common.hide') : $_('settings_email.form.show_pass_aria')}>
                   <span class="material-symbols-rounded" style="font-size:18px">{enableShowPass ? 'visibility_off' : 'visibility'}</span>
                 </button>
               </div>
@@ -718,37 +718,37 @@
 <!-- Type-username-to-confirm delete-user dialog with cascade preview -->
 <Dialog
   bind:open={_delOpen}
-  title={_delTarget ? `Delete ${_delTarget.full_name || _delTarget.username}?` : 'Delete user?'}
+  title={_delTarget ? `Delete ${_delTarget.full_name || _delTarget.username}?` : $_('settings_user_management_ext.delete_user')}
   message=""
-  confirmText={_delLoading ? 'Deleting…' : 'Delete Permanently'}
-  cancelText="Cancel"
+  confirmText={_delLoading ? $_('settings_user_management_ext.deleting') : $_('settings_user_management_ext.delete_permanently')}
+  cancelText={$_('body_stats_widget_ext.cancel')}
   dangerous={true}
   manualClose={true}
   confirmDisabled={!_delTarget || _delTyped.trim() !== _delTarget.username || _delLoading}
   on:cancel={_cancelDeleteUser}
   on:confirm={_confirmDeleteUser}>
   {#if _delTarget}
-    <p class="del-intro">This will permanently delete the account and everything it owns. This cannot be undone.</p>
+    <p class="del-intro">{$_('settings_user_management_ext.permanently_delete_account_everything_owns')}</p>
     {#if !_delCounts}
-      <div class="del-counts-loading">Loading data preview…</div>
+      <div class="del-counts-loading">{$_('settings_user_management_ext.loading_data_preview')}</div>
     {:else if _delCounts.error}
-      <div class="del-error">Couldn't load data preview: {_delCounts.error}</div>
+      <div class="del-error">{$_('settings_user_management_ext.couldn_t_load_data_preview', { values: { v0: _delCounts.error } })}</div>
     {:else}
       <ul class="del-counts">
-        {#if _delCounts.foods         > 0}<li><strong>{_delCounts.foods.toLocaleString()}</strong> {_delCounts.foods === 1 ? 'food' : 'foods'}</li>{/if}
-        {#if _delCounts.meals         > 0}<li><strong>{_delCounts.meals.toLocaleString()}</strong> {_delCounts.meals === 1 ? 'meal' : 'meals'}</li>{/if}
-        {#if _delCounts.recipes       > 0}<li><strong>{_delCounts.recipes.toLocaleString()}</strong> {_delCounts.recipes === 1 ? 'recipe' : 'recipes'}</li>{/if}
-        {#if _delCounts.diary_days    > 0}<li><strong>{_delCounts.diary_days.toLocaleString()}</strong> diary {_delCounts.diary_days === 1 ? 'day' : 'days'}</li>{/if}
-        {#if _delCounts.activities    > 0}<li><strong>{_delCounts.activities.toLocaleString()}</strong> manual {_delCounts.activities === 1 ? 'activity' : 'activities'}</li>{/if}
-        {#if _delCounts.workouts      > 0}<li><strong>{_delCounts.workouts.toLocaleString()}</strong> {_delCounts.workouts === 1 ? 'workout' : 'workouts'}</li>{/if}
-        {#if _delCounts.wellness_data > 0}<li><strong>{_delCounts.wellness_data.toLocaleString()}</strong> wellness data points</li>{/if}
+        {#if _delCounts.foods         > 0}<li><strong>{_delCounts.foods.toLocaleString()}</strong> {_delCounts.foods === 1 ? $_('server_connection_ext.food') : $_('server_connection_ext.foods')}</li>{/if}
+        {#if _delCounts.meals         > 0}<li><strong>{_delCounts.meals.toLocaleString()}</strong> {_delCounts.meals === 1 ? $_('routes_foods_ext.meal') : $_('server_connection_ext.meals')}</li>{/if}
+        {#if _delCounts.recipes       > 0}<li><strong>{_delCounts.recipes.toLocaleString()}</strong> {_delCounts.recipes === 1 ? $_('routes_foods_ext.recipe') : $_('server_connection_ext.recipes')}</li>{/if}
+        {#if _delCounts.diary_days    > 0}<li><strong>{_delCounts.diary_days.toLocaleString()}</strong> {$_('server_connection_ext.diary', { values: { v0: (_delCounts.diary_days === 1 ? $_('server_connection_ext.day') : $_('server_connection_ext.days')) } })}</li>{/if}
+        {#if _delCounts.activities    > 0}<li><strong>{_delCounts.activities.toLocaleString()}</strong> {$_('settings_user_management_ext.manual', { values: { v0: (_delCounts.activities === 1 ? $_('settings_user_management_ext.activity') : $_('settings_user_management_ext.activities')) } })}</li>{/if}
+        {#if _delCounts.workouts      > 0}<li><strong>{_delCounts.workouts.toLocaleString()}</strong> {_delCounts.workouts === 1 ? $_('settings_user_management_ext.workout') : $_('settings_user_management_ext.workouts')}</li>{/if}
+        {#if _delCounts.wellness_data > 0}<li><strong>{_delCounts.wellness_data.toLocaleString()}</strong> {$_('settings_user_management_ext.wellness_data_points')}</li>{/if}
         {#if !_delCounts.foods && !_delCounts.meals && !_delCounts.recipes && !_delCounts.diary_days && !_delCounts.activities && !_delCounts.workouts && !_delCounts.wellness_data}
-          <li class="del-empty">No data attached to this account.</li>
+          <li class="del-empty">{$_('settings_user_management_ext.no_data_attached_account')}</li>
         {/if}
       </ul>
     {/if}
     <label class="del-confirm-label" for="del-confirm-input">
-      Type <code>{_delTarget.username}</code> to confirm:
+      {$_('settings_user_management_ext.type')} <code>{_delTarget.username}</code> {$_('settings_user_management_ext.confirm')}
     </label>
     <input id="del-confirm-input" class="input del-confirm-input" type="text"
       autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
@@ -756,7 +756,7 @@
       placeholder={_delTarget.username}
       class:matched={_delTyped.trim() === _delTarget.username} />
     {#if _delTyped.trim() !== _delTarget.username}
-      <p class="del-hint">Confirm button enables once the username matches exactly.</p>
+      <p class="del-hint">{$_('settings_user_management_ext.confirm_button_enables_once_username')}</p>
     {/if}
   {/if}
 </Dialog>

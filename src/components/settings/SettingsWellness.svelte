@@ -59,16 +59,16 @@
   }
 
   function _formatRelative(iso) {
-    if (!iso) return 'Never';
+    if (!iso) return $_('settings_wellness_ext.never');
     const then = new Date(iso).getTime();
-    if (!Number.isFinite(then)) return 'Never';
+    if (!Number.isFinite(then)) return $_('settings_wellness_ext.never');
     const mins = Math.max(0, Math.round((Date.now() - then) / 60000));
-    if (mins < 1)   return 'Just now';
-    if (mins < 60)  return `${mins} min ago`;
+    if (mins < 1)   return $_('settings_wellness_ext.just_now');
+    if (mins < 60)  return $_('settings_wellness_ext.min_ago', { values: { v0: mins } });
     const hrs = Math.round(mins / 60);
-    if (hrs < 24)   return `${hrs} hr ago`;
+    if (hrs < 24)   return $_('settings_wellness_ext.hr_ago', { values: { v0: hrs } });
     const days = Math.round(hrs / 24);
-    return `${days} day${days === 1 ? '' : 's'} ago`;
+    return $_('settings_wellness_ext.other_ago_2', { values: { v0: days } });
   }
 
   // Auto-load config when component mounts (in case parent didn't call loadWellnessConfig)
@@ -76,97 +76,97 @@
 
   // ── Wellness metric visibility (per integration, alphabetical by label) ──
   const FITBIT_METRICS = [
-    { id: 'active_minutes',       label: 'Active Min'       },
-    { id: 'active_zone_minutes',  label: 'Active Zone Min'  },
-    { id: 'calories_out',         label: 'Calories'         },
-    { id: 'sleep_deep_min',       label: 'Deep Sleep'       },
-    { id: 'distance_km',          label: 'Distance'         },
-    { id: 'floors',               label: 'Floors'           },
+    { id: 'active_minutes',       label: $_('settings_wellness_ext.active_min')       },
+    { id: 'active_zone_minutes',  label: $_('wellness_ext.active_zone_min')  },
+    { id: 'calories_out',         label: $_('settings_wellness_ext.calories')         },
+    { id: 'sleep_deep_min',       label: $_('wellness_ext.deep_sleep')       },
+    { id: 'distance_km',          label: $_('wellness_ext.distance')         },
+    { id: 'floors',               label: $_('settings_wellness_ext.floors')           },
     { id: 'hrv_daily_rmssd',      label: 'HRV'              },
-    { id: 'sleep_light_min',      label: 'Light Sleep'      },
-    { id: 'sleep_rem_min',        label: 'REM Sleep'        },
-    { id: 'respiratory_rate',     label: 'Resp. Rate'       },
-    { id: 'resting_hr',           label: 'Resting HR'       },
-    { id: 'sleep_duration_min',   label: 'Sleep Duration'   },
-    { id: 'sleep_efficiency',     label: 'Sleep Efficiency' },
-    { id: 'skin_temp_variation',  label: 'Skin Temp Var.'   },
-    { id: 'sleep_score',          label: 'Sleep Score'      },
+    { id: 'sleep_light_min',      label: $_('wellness_ext.light_sleep')      },
+    { id: 'sleep_rem_min',        label: $_('wellness_ext.rem_sleep')        },
+    { id: 'respiratory_rate',     label: $_('settings_wellness_ext.resp_rate')       },
+    { id: 'resting_hr',           label: $_('wellness_deep.resting_hr')       },
+    { id: 'sleep_duration_min',   label: $_('goals_ext.sleep_duration')   },
+    { id: 'sleep_efficiency',     label: $_('goals_ext.sleep_efficiency') },
+    { id: 'skin_temp_variation',  label: $_('wellness_ext.skin_temp_var')   },
+    { id: 'sleep_score',          label: $_('wellness_ext.sleep_score')      },
     { id: 'spo2_avg',             label: 'SpO2'             },
-    { id: 'steps',                label: 'Steps'            },
-    { id: 'vo2_max',              label: 'Cardio Fitness'   },
-    { id: 'sleep_wake_min',       label: 'Wake Time'        },
+    { id: 'steps',                label: $_('routes_statistics_ext.steps')            },
+    { id: 'vo2_max',              label: $_('wellness_ext.cardio_fitness')   },
+    { id: 'sleep_wake_min',       label: $_('settings_wellness_ext.wake_time')        },
   ];
   const GARMIN_METRICS = [
-    { id: 'active_minutes',         label: 'Active Min'          },
-    { id: 'body_battery_high',      label: 'Battery High'        },
-    { id: 'body_battery_low',       label: 'Battery Low'         },
-    { id: 'calories_out',           label: 'Calories'            },
-    { id: 'sleep_deep_min',         label: 'Deep Sleep'          },
-    { id: 'distance_km',            label: 'Distance'            },
-    { id: 'floors',                 label: 'Floors'              },
+    { id: 'active_minutes',         label: $_('settings_wellness_ext.active_min')          },
+    { id: 'body_battery_high',      label: $_('settings_wellness_ext.battery_high')        },
+    { id: 'body_battery_low',       label: $_('settings_wellness_ext.battery_low')         },
+    { id: 'calories_out',           label: $_('settings_wellness_ext.calories')            },
+    { id: 'sleep_deep_min',         label: $_('wellness_ext.deep_sleep')          },
+    { id: 'distance_km',            label: $_('wellness_ext.distance')            },
+    { id: 'floors',                 label: $_('settings_wellness_ext.floors')              },
     { id: 'hrv_daily_rmssd',        label: 'HRV'                 },
-    { id: 'sleep_light_min',        label: 'Light Sleep'         },
-    { id: 'max_hr',                 label: 'Max HR'              },
-    { id: 'moderate_intensity_min', label: 'Moderate Intensity'  },
-    { id: 'sleep_rem_min',          label: 'REM Sleep'           },
-    { id: 'respiratory_rate',       label: 'Resp. Rate'          },
-    { id: 'resting_hr',             label: 'Resting HR'          },
-    { id: 'sleep_duration_min',     label: 'Sleep Duration'      },
-    { id: 'sleep_score',            label: 'Sleep Score'         },
+    { id: 'sleep_light_min',        label: $_('wellness_ext.light_sleep')         },
+    { id: 'max_hr',                 label: $_('settings_wellness_ext.max_hr')              },
+    { id: 'moderate_intensity_min', label: $_('wellness_ext.moderate_intensity')  },
+    { id: 'sleep_rem_min',          label: $_('wellness_ext.rem_sleep')           },
+    { id: 'respiratory_rate',       label: $_('settings_wellness_ext.resp_rate')          },
+    { id: 'resting_hr',             label: $_('wellness_deep.resting_hr')          },
+    { id: 'sleep_duration_min',     label: $_('goals_ext.sleep_duration')      },
+    { id: 'sleep_score',            label: $_('wellness_ext.sleep_score')         },
     { id: 'spo2_avg',               label: 'SpO2'                },
-    { id: 'steps',                  label: 'Steps'               },
-    { id: 'stress_avg',             label: 'Stress'              },
-    { id: 'vigorous_intensity_min', label: 'Vigorous Intensity'  },
-    { id: 'sleep_wake_min',         label: 'Wake Time'           },
+    { id: 'steps',                  label: $_('routes_statistics_ext.steps')               },
+    { id: 'stress_avg',             label: $_('settings_wellness_ext.stress')              },
+    { id: 'vigorous_intensity_min', label: $_('wellness_ext.vigorous_intensity')  },
+    { id: 'sleep_wake_min',         label: $_('settings_wellness_ext.wake_time')           },
   ];
   const WITHINGS_METRICS = [
-    { id: 'ecg_afib',            label: 'AFib'               },
-    { id: 'basal_metabolic_rate',     label: 'Basal Metabolic Rate' },
-    { id: 'body_fat_pct',        label: 'Body Fat'           },
-    { id: 'body_water_pct',      label: 'Body Water'         },
-    { id: 'bone_mass_kg',        label: 'Bone Mass'          },
-    { id: 'eda_feet',                 label: 'EDA Score'           },
-    { id: 'ecg_heart_rate',           label: 'Heart Rate'          },
-    { id: 'extracellular_water_kg',   label: 'Extracell. Water'    },
-    { id: 'fat_mass_kg',              label: 'Fat Mass'            },
-    { id: 'intracellular_water_kg',   label: 'Intracell. Water'    },
-    { id: 'lean_mass_kg',             label: 'Lean Mass'           },
-    { id: 'metabolic_age',            label: 'Metabolic Age'       },
-    { id: 'muscle_mass_kg',           label: 'Muscle Mass'         },
-    { id: 'nerve_health_score',       label: 'Nerve Health'        },
-    { id: 'pulse_wave_velocity', label: 'Pulse Wave'         },
-    { id: 'segmental_analysis',  label: 'Segmental Analysis' },
-    { id: 'vascular_age',        label: 'Vascular Age'       },
-    { id: 'visceral_fat',             label: 'Visceral Fat'        },
-    { id: 'visceral_fat_index',       label: 'Visceral Fat Index'  },
-    { id: 'weight_kg',                label: 'Weight'              },
+    { id: 'ecg_afib',            label: $_('settings_wellness_ext.afib')               },
+    { id: 'basal_metabolic_rate',     label: $_('wellness_ext.basal_metabolic_rate') },
+    { id: 'body_fat_pct',        label: $_('goals_ext.body_fat')           },
+    { id: 'body_water_pct',      label: $_('wellness_ext.body_water')         },
+    { id: 'bone_mass_kg',        label: $_('wellness_ext.bone_mass')          },
+    { id: 'eda_feet',                 label: $_('settings_wellness_ext.eda_score')           },
+    { id: 'ecg_heart_rate',           label: $_('wellness_ext.heart_rate')          },
+    { id: 'extracellular_water_kg',   label: $_('settings_wellness_ext.extracell_water')    },
+    { id: 'fat_mass_kg',              label: $_('wellness_ext.fat_mass')            },
+    { id: 'intracellular_water_kg',   label: $_('settings_wellness_ext.intracell_water')    },
+    { id: 'lean_mass_kg',             label: $_('wellness_ext.lean_mass')           },
+    { id: 'metabolic_age',            label: $_('wellness_ext.metabolic_age')       },
+    { id: 'muscle_mass_kg',           label: $_('wellness_ext.muscle_mass')         },
+    { id: 'nerve_health_score',       label: $_('settings_wellness_ext.nerve_health')        },
+    { id: 'pulse_wave_velocity', label: $_('settings_wellness_ext.pulse_wave')         },
+    { id: 'segmental_analysis',  label: $_('wellness_deep.segmental_analysis') },
+    { id: 'vascular_age',        label: $_('wellness_ext.vascular_age')       },
+    { id: 'visceral_fat',             label: $_('wellness_ext.visceral_fat')        },
+    { id: 'visceral_fat_index',       label: $_('wellness_ext.visceral_fat_index')  },
+    { id: 'weight_kg',                label: $_('goals_ext.weight')              },
   ];
   const HC_METRICS = [
-    { id: 'active_calories',           label: 'Active Calories'     },
-    { id: 'active_minutes',            label: 'Active Min'          },
-    { id: 'avg_heart_rate',            label: 'Avg Heart Rate'      },
-    { id: 'basal_metabolic_rate',      label: 'Basal Metabolic Rate'},
-    { id: 'blood_pressure_systolic',   label: 'Blood Pressure (Sys)'},
-    { id: 'blood_pressure_diastolic',  label: 'Blood Pressure (Dia)'},
-    { id: 'body_fat_pct',             label: 'Body Fat'            },
-    { id: 'body_temperature',          label: 'Body Temperature'    },
-    { id: 'bone_mass_kg',             label: 'Bone Mass'           },
-    { id: 'calories_out',             label: 'Calories'            },
-    { id: 'distance_km',              label: 'Distance'            },
-    { id: 'floors',                   label: 'Floors'              },
-    { id: 'lean_mass_kg',             label: 'Lean Mass'           },
-    { id: 'resting_hr',               label: 'Resting HR'          },
-    { id: 'respiratory_rate',          label: 'Resp. Rate'          },
-    { id: 'sleep_duration_min',        label: 'Sleep Duration'      },
-    { id: 'sleep_deep_min',           label: 'Deep Sleep'          },
-    { id: 'sleep_light_min',          label: 'Light Sleep'         },
-    { id: 'sleep_rem_min',            label: 'REM Sleep'           },
-    { id: 'sleep_wake_min',           label: 'Wake Time'           },
+    { id: 'active_calories',           label: $_('settings_wellness_ext.active_calories')     },
+    { id: 'active_minutes',            label: $_('settings_wellness_ext.active_min')          },
+    { id: 'avg_heart_rate',            label: $_('settings_wellness_ext.avg_heart_rate')      },
+    { id: 'basal_metabolic_rate',      label: $_('wellness_ext.basal_metabolic_rate')},
+    { id: 'blood_pressure_systolic',   label: $_('settings_wellness_ext.blood_pressure_sys')},
+    { id: 'blood_pressure_diastolic',  label: $_('settings_wellness_ext.blood_pressure_dia')},
+    { id: 'body_fat_pct',             label: $_('goals_ext.body_fat')            },
+    { id: 'body_temperature',          label: $_('settings_wellness_ext.body_temperature')    },
+    { id: 'bone_mass_kg',             label: $_('wellness_ext.bone_mass')           },
+    { id: 'calories_out',             label: $_('settings_wellness_ext.calories')            },
+    { id: 'distance_km',              label: $_('wellness_ext.distance')            },
+    { id: 'floors',                   label: $_('settings_wellness_ext.floors')              },
+    { id: 'lean_mass_kg',             label: $_('wellness_ext.lean_mass')           },
+    { id: 'resting_hr',               label: $_('wellness_deep.resting_hr')          },
+    { id: 'respiratory_rate',          label: $_('settings_wellness_ext.resp_rate')          },
+    { id: 'sleep_duration_min',        label: $_('goals_ext.sleep_duration')      },
+    { id: 'sleep_deep_min',           label: $_('wellness_ext.deep_sleep')          },
+    { id: 'sleep_light_min',          label: $_('wellness_ext.light_sleep')         },
+    { id: 'sleep_rem_min',            label: $_('wellness_ext.rem_sleep')           },
+    { id: 'sleep_wake_min',           label: $_('settings_wellness_ext.wake_time')           },
     { id: 'spo2_avg',                 label: 'SpO2'                },
-    { id: 'steps',                    label: 'Steps'               },
-    { id: 'vo2_max',                  label: 'Cardio Fitness'      },
-    { id: 'water_ml',                 label: 'Hydration'           },
-    { id: 'weight_kg',                label: 'Weight'              },
+    { id: 'steps',                    label: $_('routes_statistics_ext.steps')               },
+    { id: 'vo2_max',                  label: $_('wellness_ext.cardio_fitness')      },
+    { id: 'water_ml',                 label: $_('settings_wellness_ext.hydration')           },
+    { id: 'weight_kg',                label: $_('goals_ext.weight')              },
   ];
 
   function isWellnessMetricVisible(id) {
@@ -208,29 +208,29 @@
   let hcSyncWindowEndVal        = DB.getSetting('healthConnectSyncWindowEnd',    '');
 
   const SYNC_INTERVALS = [
-    { value: 30,   label: 'Every 30 min' },
-    { value: 60,   label: 'Every hour' },
-    { value: 120,  label: 'Every 2 hours' },
-    { value: 180,  label: 'Every 3 hours' },
-    { value: 360,  label: 'Every 6 hours' },
-    { value: 720,  label: 'Every 12 hours' },
-    { value: 1440, label: 'Once a day' },
+    { value: 30,   label: $_('settings_wellness_ext.every_min') },
+    { value: 60,   label: $_('settings_wellness_ext.every_hour') },
+    { value: 120,  label: $_('settings_notifications.reminders.interval_2h') },
+    { value: 180,  label: $_('settings_notifications.reminders.interval_3h') },
+    { value: 360,  label: $_('settings_wellness_ext.every_hours') },
+    { value: 720,  label: $_('settings_wellness_ext.every_hours_2') },
+    { value: 1440, label: $_('settings_wellness_ext.once_day') },
   ];
 
   // Recommended range options shown first — safe for any device API
   const SYNC_RANGE_RECOMMENDED = [
-    { value: 1,   label: '1 day'   },
-    { value: 7,   label: '1 week'  },
-    { value: 30,  label: '1 month' },
-    { value: 90,  label: '3 months'},
+    { value: 1,   label: $_('settings_wellness_ext.day')   },
+    { value: 7,   label: $_('settings_wellness_ext.week')  },
+    { value: 30,  label: $_('settings_wellness_ext.month') },
+    { value: 90,  label: $_('settings_wellness_ext.months')},
   ];
   // Advanced range options — per device, since each API has different limits
   // Fitbit: 6m + 1y allowed (rate limited but workable)
   // Garmin: 6m only (API doesn't reliably deliver beyond ~6 months)
   // Withings: 6m + 1y allowed (most generous historical depth)
-  const SYNC_RANGE_ADVANCED_FITBIT   = [ { value: 180, label: '6 months' }, { value: 365, label: '1 year' } ];
-  const SYNC_RANGE_ADVANCED_GARMIN   = [ { value: 180, label: '6 months' } ];
-  const SYNC_RANGE_ADVANCED_WITHINGS = [ { value: 180, label: '6 months' }, { value: 365, label: '1 year' } ];
+  const SYNC_RANGE_ADVANCED_FITBIT   = [ { value: 180, label: $_('settings_wellness_ext.months_2') }, { value: 365, label: $_('settings_wellness_ext.year') } ];
+  const SYNC_RANGE_ADVANCED_GARMIN   = [ { value: 180, label: $_('settings_wellness_ext.months_2') } ];
+  const SYNC_RANGE_ADVANCED_WITHINGS = [ { value: 180, label: $_('settings_wellness_ext.months_2') }, { value: 365, label: $_('settings_wellness_ext.year') } ];
 
   // All known options for "is this a known chip?" check (controls input-active highlight)
   const SYNC_RANGE_ALL_VALUES = new Set([1, 7, 30, 90, 180, 365]);
@@ -286,12 +286,12 @@
     if (!isoStr) return null;
     const diff = Date.now() - new Date(isoStr).getTime();
     const mins = Math.floor(diff / 60000);
-    if (mins < 2)   return 'just now';
-    if (mins < 60)  return `${mins} minutes ago`;
+    if (mins < 2)   return $_('sync.time.just_now');
+    if (mins < 60)  return $_('settings_wellness_ext.minutes_ago', { values: { v0: mins } });
     const hrs = Math.floor(mins / 60);
-    if (hrs < 24)   return `${hrs} hour${hrs !== 1 ? 's' : ''} ago`;
+    if (hrs < 24)   return $_('settings_wellness_ext.other_ago', { values: { v0: hrs } });
     const days = Math.floor(hrs / 24);
-    return `${days} day${days !== 1 ? 's' : ''} ago`;
+    return $_('settings_wellness_ext.other_ago_2', { values: { v0: days } });
   }
 
   export async function loadWellnessConfig() {
@@ -442,14 +442,14 @@
       const dayResult = r?.results?.[today];
       if (dayResult?.ok) {
         lastSyncResult = { ok: true, count: dayResult.count, date: today };
-        showSuccess(`Synced ${dayResult.count} metrics for ${today}`);
+        showSuccess($_('settings_wellness_ext.synced_metrics', { values: { v0: dayResult.count, v1: today } }));
       } else {
         lastSyncResult = { ok: false, error: dayResult?.error || 'Unknown error' };
-        showError(`Sync failed: ${lastSyncResult.error}`);
+        showError($_('settings_wellness_ext.sync_failed', { values: { v0: lastSyncResult.error } }));
       }
     } catch (e) {
       lastSyncResult = { ok: false, error: e.message };
-      showError('Sync failed: ' + e.message);
+      showError($_('server_connection_ext.sync_failed') + ' ' + e.message);
     }
     syncingFitbit = false;
   }
@@ -461,9 +461,9 @@
       const today = _todayStr();
       const r = await NtApi.post('/api/wellness/withings/sync', { from: today, to: today });
       const count = r?.count ?? r?.results?.[today]?.count ?? 0;
-      showSuccess(`Synced ${count} Withings metric${count === 1 ? '' : 's'} for ${today}`);
+      showSuccess($_('settings_wellness_ext.synced_withings_other', { values: { v0: count, v1: today } }));
     } catch (e) {
-      showError('Withings sync failed: ' + (e?.message || 'Unknown error'));
+      showError($_('settings_wellness.withings.sync_failed') + ' ' + (e?.message || $_('barcode_scanner.toast.unknown_error')));
     }
     syncingWithings = false;
   }
@@ -475,9 +475,9 @@
       const today = _todayStr();
       const r = await NtApi.post('/api/wellness/garmin/sync', { from: today, to: today });
       const count = r?.count ?? r?.results?.[today]?.count ?? 0;
-      showSuccess(`Synced ${count} Garmin metric${count === 1 ? '' : 's'} for ${today}`);
+      showSuccess($_('settings_wellness_ext.synced_garmin_other', { values: { v0: count, v1: today } }));
     } catch (e) {
-      showError('Garmin sync failed: ' + (e?.message || 'Unknown error'));
+      showError($_('settings_wellness.garmin.sync_failed') + ' ' + (e?.message || $_('barcode_scanner.toast.unknown_error')));
     }
     syncingGarmin = false;
   }
@@ -490,9 +490,9 @@
       const today = _todayStr();
       const result = await syncHealthConnect(today);
       const count = result?.count ?? 0;
-      showSuccess(`Synced ${count} Health Connect metric${count === 1 ? '' : 's'} for ${today}`);
+      showSuccess($_('settings_wellness_ext.synced_health_connect_other', { values: { v0: count, v1: today } }));
     } catch (e) {
-      showError('Health Connect sync failed: ' + (e?.message || 'Unknown error'));
+      showError($_('settings_wellness.hc.sync_failed') + ' ' + (e?.message || $_('barcode_scanner.toast.unknown_error')));
     }
     syncingHc = false;
   }
@@ -591,8 +591,8 @@
       <div class="setting-divider"></div>
       <div class="setting-row">
         <div>
-          <span class="setting-label">Mirror wellness weight to Body Stats</span>
-          <div class="setting-desc">Also write scale readings from Health Connect into that day's Body Stats weight so the Weight goal on Goals and the Body Stats widget on Diary reflect your scale. Manual Body Stats entries are never overwritten. Withings applies this by default independently of this toggle.</div>
+          <span class="setting-label">{$_('settings_wellness_ext.mirror_wellness_weight_body_stats')}</span>
+          <div class="setting-desc">{$_('settings_wellness_ext.also_write_scale_readings_health')}</div>
         </div>
         <Toggle checked={mirrorWellnessWeightVal}
           on:change={e => { mirrorWellnessWeightVal = e.detail; mirrorWellnessWeight.set(e.detail); }} />
@@ -617,10 +617,10 @@
         >
           <svelte:fragment slot="action">
             <button class="status-retest" on:click={syncFitbitNow} disabled={syncingFitbit}>
-              {syncingFitbit ? 'Syncing…' : 'Sync'}
+              {syncingFitbit ? $_('wellness_ext.syncing') : $_('wellness_ext.sync')}
             </button>
             <button class="status-retest status-danger" on:click={disconnectFitbitFromSettings} disabled={disconnectingFitbit}>
-              {disconnectingFitbit ? 'Disconnecting…' : 'Disconnect'}
+              {disconnectingFitbit ? $_('settings_wellness_ext.disconnecting') : $_('settings_wellness_ext.disconnect')}
             </button>
           </svelte:fragment>
         </ConnectionStatus>
@@ -680,10 +680,10 @@
                   value={wellnessSyncRangeVal}
                   on:change={e => { const v = Math.max(1, Math.min(CUSTOM_MAX_FITBIT, parseInt(e.target.value)||1)); wellnessSyncRangeVal = v; wellnessSyncRange.set(v); }}
                   placeholder={$_('settings_wellness.common.custom_days_ph')} title={$_('settings_wellness.common.custom_days_title', { values: { max: CUSTOM_MAX_FITBIT } })} />
-                <span class="setting-desc" style="margin:0">days</span>
+                <span class="setting-desc" style="margin:0">{$_('settings_wellness_ext.days')}</span>
               </div>
             </div>
-            <div class="setting-desc" style="font-size:11px;opacity:0.75">⚠ Long ranges may take several minutes and approach Fitbit API rate limits.</div>
+            <div class="setting-desc" style="font-size:11px;opacity:0.75">{$_('settings_wellness.fitbit.long_range_warn')}</div>
           </div>
         </div>
         <div class="setting-divider"></div>
@@ -737,18 +737,12 @@
             <div>
               <span class="setting-label">{$_('settings_wellness.fitbit_deep.relink_label')}</span>
               <div class="setting-desc" style="line-height:1.5">
-                Fitbit data now flows through Google's new Health API.
-                NutriTrace is removing the legacy Fitbit Web API code path
-                on <strong>May 31, 2026</strong> (about four months before Google's
-                own cutoff in September) to keep things current.
-                Your existing connection still works until then, but
-                re-link via Google Cloud now to avoid an interruption.
-                No data is lost — your charts and history stay intact.
+                {$_('settings_wellness_ext.fitbit_data_now_flows_through')} <strong>May 31, 2026</strong> {$_('settings_wellness_ext.about_four_months_before_google')}
               </div>
             </div>
             <button class="btn btn-primary" style="height:32px;padding:0 12px;font-size:13px"
               on:click={() => { fitbitEditingCreds = true; fitbitConnectionStatus = { connected: false, configured: false }; }}>
-              Re-link Fitbit
+              {$_('settings_wellness.fitbit.relink_button')}
             </button>
           </div>
         {/if}
@@ -760,9 +754,9 @@
           {#if lastSyncResult}
             <div class="text-3 text-sm" style="padding:6px 12px;background:var(--surface-2);border-bottom:1px solid var(--border)">
               {#if lastSyncResult.ok}
-                <span style="color:var(--macro-carbs)">✓ Synced {lastSyncResult.count} metrics for {lastSyncResult.date}</span>
+                <span style="color:var(--macro-carbs)">{$_('settings_wellness_ext.synced_metrics_2', { values: { v0: lastSyncResult.count, v1: lastSyncResult.date } })}</span>
               {:else}
-                <span style="color:#FF7070">Sync error: {lastSyncResult.error}</span>
+                <span style="color:#FF7070">{$_('settings_wellness_ext.sync_error', { values: { v0: lastSyncResult.error } })}</span>
               {/if}
             </div>
           {/if}
@@ -864,10 +858,10 @@
         >
           <svelte:fragment slot="action">
             <button class="status-retest" on:click={syncGarminNow} disabled={syncingGarmin}>
-              {syncingGarmin ? 'Syncing…' : 'Sync'}
+              {syncingGarmin ? $_('wellness_ext.syncing') : $_('wellness_ext.sync')}
             </button>
             <button class="status-retest status-danger" on:click={disconnectGarminFromSettings} disabled={disconnectingGarmin}>
-              {disconnectingGarmin ? 'Disconnecting…' : 'Disconnect'}
+              {disconnectingGarmin ? $_('settings_wellness_ext.disconnecting') : $_('settings_wellness_ext.disconnect')}
             </button>
           </svelte:fragment>
         </ConnectionStatus>
@@ -885,7 +879,7 @@
           <span class="setting-label">{$_('settings_wellness.garmin.enable')}</span>
           <div class="setting-desc">
             {$_('settings_wellness.garmin_deep.metrics_desc')}
-            <a href="https://developer.garmin.com/gc-developer-program/health-api/" target="_blank" rel="noopener" class="about-link">Apply for access →</a>
+            <a href="https://developer.garmin.com/gc-developer-program/health-api/" target="_blank" rel="noopener" class="about-link">{$_('settings_wellness.garmin.apply_link')}</a>
           </div>
         </div>
         <Toggle checked={garminEnabledVal} on:change={e => { garminEnabledVal = e.detail; garminEnabled.set(e.detail); loadWellnessConfig(); }} />
@@ -919,10 +913,10 @@
                   value={garminSyncRangeVal}
                   on:change={e => { const v = Math.max(1, Math.min(CUSTOM_MAX_GARMIN, parseInt(e.target.value)||1)); garminSyncRangeVal = v; garminSyncRange.set(v); }}
                   placeholder={$_('settings_wellness.common.custom_days_ph')} title={$_('settings_wellness.common.custom_days_title', { values: { max: CUSTOM_MAX_GARMIN } })} />
-                <span class="setting-desc" style="margin:0">days</span>
+                <span class="setting-desc" style="margin:0">{$_('settings_wellness_ext.days')}</span>
               </div>
             </div>
-            <div class="setting-desc" style="font-size:11px;opacity:0.75">⚠ Garmin's API caps reliable historical data near 6 months. Longer ranges may return incomplete results.</div>
+            <div class="setting-desc" style="font-size:11px;opacity:0.75">{$_('settings_wellness_ext.garmin_s_api_caps_reliable')}</div>
           </div>
         </div>
         <div class="setting-divider"></div>
@@ -993,8 +987,8 @@
             <div>
               <span class="setting-label">{$_('settings_wellness.common.api_credentials')}</span>
               <div class="setting-desc" style="line-height:1.4">
-                OAuth 1.0a credentials from your approved Garmin Health API app. Redirect URI must match exactly.
-                <a href="https://developer.garmin.com/gc-developer-program/health-api/" target="_blank" rel="noopener" class="about-link">Get API credentials →</a>
+                {$_('settings_wellness.garmin.creds_desc')}
+                <a href="https://developer.garmin.com/gc-developer-program/health-api/" target="_blank" rel="noopener" class="about-link">{$_('settings_wellness.garmin.creds_link')}</a>
               </div>
             </div>
             <div style="width:100%;display:flex;flex-direction:column;gap:8px">
@@ -1024,7 +1018,7 @@
                   <button class="btn-icon" title={$_('settings_wellness.common.use_suggested')} on:click={() => garminRedirectUri = garminRedirectSuggested}><span class="material-symbols-rounded">auto_awesome</span></button>
                   <button class="btn-icon" on:click={copyGarminRedirectUri} title={$_('settings_wellness.common.copy_uri')}><span class="material-symbols-rounded">content_copy</span></button>
                 </div>
-                <div class="setting-desc" style="font-size:11px;margin-top:2px">Format: <code style="font-size:11px">https://your-domain.com/api/wellness/garmin/callback</code></div>
+                <div class="setting-desc" style="font-size:11px;margin-top:2px">{$_('settings_wellness_ext.format')} <code style="font-size:11px">https://your-domain.com/api/wellness/garmin/callback</code></div>
               </div>
               <button class="btn btn-primary" style="align-self:flex-end" on:click={saveGarminConfig}>{garminEditingCreds ? $_('settings_wellness.common.save') : $_('settings_wellness.common.save_and_connect')}</button>
             </div>
@@ -1057,10 +1051,10 @@
         >
           <svelte:fragment slot="action">
             <button class="status-retest" on:click={syncWithingsNow} disabled={syncingWithings}>
-              {syncingWithings ? 'Syncing…' : 'Sync'}
+              {syncingWithings ? $_('wellness_ext.syncing') : $_('wellness_ext.sync')}
             </button>
             <button class="status-retest status-danger" on:click={disconnectWithingsFromSettings} disabled={disconnectingWithings}>
-              {disconnectingWithings ? 'Disconnecting…' : 'Disconnect'}
+              {disconnectingWithings ? $_('settings_wellness_ext.disconnecting') : $_('settings_wellness_ext.disconnect')}
             </button>
           </svelte:fragment>
         </ConnectionStatus>
@@ -1077,8 +1071,8 @@
         <div>
           <span class="setting-label">{$_('settings_wellness.withings.enable')}</span>
           <div class="setting-desc">
-            Body composition from scales (weight, fat %, muscle, bone mass, and more).
-            <a href="https://developer.withings.com/dashboard/" target="_blank" rel="noopener" class="about-link">Developer dashboard →</a>
+            {$_('settings_wellness.withings.enable_desc')}
+            <a href="https://developer.withings.com/dashboard/" target="_blank" rel="noopener" class="about-link">{$_('settings_wellness.withings.dashboard_link')}</a>
           </div>
         </div>
         <Toggle checked={withingsEnabledVal} on:change={e => { withingsEnabledVal = e.detail; withingsEnabled.set(e.detail); }} />
@@ -1112,10 +1106,10 @@
                   value={withingsSyncRangeVal}
                 on:change={e => { const v = Math.max(1, Math.min(CUSTOM_MAX_WITHINGS, parseInt(e.target.value)||1)); withingsSyncRangeVal = v; withingsSyncRange.set(v); }}
                 placeholder={$_('settings_wellness.common.custom_days_ph')} title={$_('settings_wellness.common.custom_days_title', { values: { max: CUSTOM_MAX_WITHINGS } })} />
-              <span class="setting-desc" style="margin:0">days</span>
+              <span class="setting-desc" style="margin:0">{$_('settings_wellness_ext.days')}</span>
             </div>
             </div>
-            <div class="setting-desc" style="font-size:11px;opacity:0.75">⚠ Long ranges may take several minutes and approach Withings API rate limits.</div>
+            <div class="setting-desc" style="font-size:11px;opacity:0.75">{$_('settings_wellness.withings.long_range_warn')}</div>
           </div>
         </div>
         <div class="setting-divider"></div>
@@ -1187,14 +1181,14 @@
             <div>
               <span class="setting-label">{$_('settings_wellness.common.api_credentials')}</span>
               <div class="setting-desc" style="line-height:1.4">
-                Create a Withings developer account and a new application of type "Personal use" or "Public Cloud Partner". Then paste the Client ID + Secret here and add the redirect URI below to your app's authorized list.
-                <a href="https://developer.withings.com/dashboard/" target="_blank" rel="noopener" class="about-link">Withings developer dashboard →</a>
+                {$_('settings_wellness_ext.create_withings_developer_account_new')}
+                <a href="https://developer.withings.com/dashboard/" target="_blank" rel="noopener" class="about-link">{$_('settings_wellness_ext.withings_developer_dashboard')}</a>
               </div>
             </div>
             <div style="width:100%;display:flex;flex-direction:column;gap:8px">
               <div class="form-group" style="margin:0">
                 <label class="form-label">{$_('settings_wellness.common.client_id')}</label>
-                <input class="input" type="text" autocomplete="off" placeholder="e.g. abc123def456"
+                <input class="input" type="text" autocomplete="off" placeholder={$_('settings_wellness.withings.client_id_placeholder')}
                   bind:value={withingsClientId} />
               </div>
               <div class="form-group" style="margin:0">
@@ -1212,13 +1206,13 @@
               </div>
               <div class="form-group" style="margin:0">
                 <label class="form-label">{$_('settings_wellness.common.redirect_uri')}</label>
-                <div class="setting-desc" style="margin-bottom:4px">Add this exact URI to your Withings app's redirect URL list</div>
+                <div class="setting-desc" style="margin-bottom:4px">{$_('settings_wellness.withings.redirect_help')}</div>
                 <div style="display:flex;gap:6px">
                   <input class="input" type="url" placeholder={withingsRedirectSuggested} bind:value={withingsRedirectUri} style="flex:1;font-size:12px" />
                   <button class="btn-icon" title={$_('settings_wellness.common.use_suggested')} on:click={() => withingsRedirectUri = withingsRedirectSuggested}><span class="material-symbols-rounded">auto_awesome</span></button>
                   <button class="btn-icon" on:click={copyWithingsRedirectUri} title={$_('settings_wellness.common.copy_uri')}><span class="material-symbols-rounded">content_copy</span></button>
                 </div>
-                <div class="setting-desc" style="font-size:11px;margin-top:2px">Format: <code style="font-size:11px">https://your-domain.com/api/wellness/withings/callback</code></div>
+                <div class="setting-desc" style="font-size:11px;margin-top:2px">{$_('settings_wellness_ext.format')} <code style="font-size:11px">https://your-domain.com/api/wellness/withings/callback</code></div>
               </div>
               <button class="btn btn-primary" style="align-self:flex-end" on:click={saveWithingsConfig}>{withingsEditingCreds ? $_('settings_wellness.common.save') : $_('settings_wellness.common.save_and_connect')}</button>
             </div>
@@ -1251,7 +1245,7 @@
           >
             <svelte:fragment slot="action">
               <button class="status-retest" on:click={syncHcNow} disabled={syncingHc}>
-                {syncingHc ? 'Syncing…' : 'Sync'}
+                {syncingHc ? $_('wellness_ext.syncing') : $_('wellness_ext.sync')}
               </button>
             </svelte:fragment>
           </ConnectionStatus>

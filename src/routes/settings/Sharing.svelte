@@ -130,8 +130,8 @@
       ]);
       // Persist for next time — the form should remember its last state.
       await _saveBulkState();
-      showSuccess('Sharing updated');
-    } catch(e) { showError('Could not apply: ' + e.message); }
+      showSuccess($_('sharing_ext.sharing_updated'));
+    } catch(e) { showError($_('sharing_ext.could_not_apply') + ' ' + e.message); }
     bulkApplying = false;
   }
 
@@ -145,12 +145,12 @@
     {#if $currentUser?.role === 'admin'}
       <!-- Group: Admin -->
       <p class="settings-group-heading">{$_('settings_integrations.admin_section')}</p>
-      <p class="settings-group-sub">Server-wide sharing switch. When off, group members can't share items with each other.</p>
+      <p class="settings-group-sub">{$_('sharing_ext.server_wide_sharing_switch_off')}</p>
       <div class="card settings-card">
         <div class="setting-row">
           <div>
             <span class="setting-label">{$_('settings_integrations.enable_sharing')}</span>
-            <span class="setting-desc">Allow group members to share foods, meals, and recipes with each other</span>
+            <span class="setting-desc">{$_('sharing_ext.allow_group_members_share_foods')}</span>
           </div>
           <Toggle checked={adminSharingEnabled} on:change={e => saveAdminSharingEnabled(e.detail)} />
         </div>
@@ -162,11 +162,11 @@
          authenticated user sees this, not just admins. Server-side
          enforcement in server/lib/default-visibility.js backstops
          the toggle when admin disables sharing globally. -->
-    <p class="settings-group-heading">Auto Share</p>
-    <p class="settings-group-sub">Applied automatically to new foods, meals, and recipes you create. Existing items are left alone; use Bulk Share below to update those.</p>
+    <p class="settings-group-heading">{$_('sharing_ext.auto_share')}</p>
+    <p class="settings-group-sub">{$_('sharing_ext.applied_automatically_new_foods_meals')}</p>
     <div class="card settings-card">
       <div class="setting-row">
-        <span class="setting-label">Visibility</span>
+        <span class="setting-label">{$_('sharing_ext.visibility')}</span>
         <div class="select-wrap" style="width:160px">
           <select class="select sel-sm"
             value={$defaultShareVisibility}
@@ -180,12 +180,12 @@
 
     <!-- Group: Bulk Share -->
     <p class="settings-group-heading">{$_('settings_integrations.bulk_share')}</p>
-    <p class="settings-group-sub">Set who can see your existing items. Each category has its own visibility, so changing one doesn't affect the others.</p>
+    <p class="settings-group-sub">{$_('sharing_ext.set_who_can_see_existing')}</p>
     <div class="card settings-card" style="gap:0">
       {#each [
-        { key: 'foods',   label: 'Foods'   },
-        { key: 'meals',   label: 'Meals'   },
-        { key: 'recipes', label: 'Recipes' },
+        { key: 'foods',   label: $_('sharing_ext.foods')   },
+        { key: 'meals',   label: $_('sharing_ext.meals')   },
+        { key: 'recipes', label: $_('sharing_ext.recipes') },
       ] as cat, ci}
         {#if ci > 0}<div class="setting-divider"></div>{/if}
         {@const _vis    = cat.key === 'foods' ? bulkVisFoods   : cat.key === 'meals' ? bulkVisMeals   : bulkVisRecipes}
@@ -209,7 +209,7 @@
         </div>
         {#if _vis === 'specific'}
           <div style="padding:0 16px 12px">
-            <div class="setting-desc" style="margin-bottom:8px">Members who can see your {cat.label.toLowerCase()}:</div>
+            <div class="setting-desc" style="margin-bottom:8px">{$_('sharing_ext.members_who_can_see', { values: { v0: cat.label.toLowerCase() } })}</div>
             <div style="display:flex;flex-wrap:wrap;gap:8px">
               {#each bulkUsers as u}
                 <button class="chip" class:chip-active={_users.includes(u.id)}
@@ -218,14 +218,14 @@
                   {u.name}
                 </button>
               {/each}
-              {#if !bulkUsersLoaded}<span class="setting-desc">Loading…</span>{/if}
+              {#if !bulkUsersLoaded}<span class="setting-desc">{$_('barcode_scanner_ext.loading')}</span>{/if}
             </div>
           </div>
         {/if}
       {/each}
       <div style="padding:8px 16px 12px">
         <button class="btn btn-secondary w-full" on:click={applyBulkShare} disabled={bulkApplying}>
-          {bulkApplying ? 'Applying…' : 'Apply to Existing Items'}
+          {bulkApplying ? $_('sharing_ext.applying') : $_('sharing_ext.apply_existing_items')}
         </button>
       </div>
     </div>

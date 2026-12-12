@@ -4,12 +4,13 @@
   import { cubicOut } from 'svelte/easing';
   import { createEventDispatcher } from 'svelte';
   import { portal } from '../../lib/portal.js';
+  import { _ } from 'svelte-i18n';
 
   export let open    = false;
   export let title   = '';
   export let message = '';
   export let confirmText = 'OK';
-  export let cancelText  = 'Cancel';
+  export let cancelText  = $_('dialog_ext.cancel');
   export let dangerous   = false;
   export let confirmDisabled = false;
   /** When true, dispatches 'confirm' but doesn't auto-close — caller controls

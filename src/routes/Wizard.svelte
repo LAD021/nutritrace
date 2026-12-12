@@ -200,11 +200,11 @@
   let waterGoal = 0; // ml
 
   const ACTIVITY_LEVELS = [
-    { value: 'sedentary',   label: 'Sedentary',          desc: 'Little or no exercise' },
-    { value: 'light',       label: 'Lightly Active',      desc: 'Light exercise 1–3 days/week' },
-    { value: 'moderate',    label: 'Moderately Active',   desc: 'Moderate exercise 3–5 days/week' },
-    { value: 'active',      label: 'Very Active',         desc: 'Hard exercise 6–7 days/week' },
-    { value: 'very_active', label: 'Extremely Active',    desc: 'Very hard exercise & physical job' },
+    { value: 'sedentary',   label: $_('wizard_ext.sedentary'),          desc: $_('wizard_ext.little_no_exercise') },
+    { value: 'light',       label: $_('wizard_ext.lightly_active'),      desc: $_('wizard_ext.light_exercise_days_week') },
+    { value: 'moderate',    label: $_('wizard_ext.moderately_active'),   desc: $_('wizard_ext.moderate_exercise_days_week') },
+    { value: 'active',      label: $_('wizard_ext.very_active'),         desc: $_('wizard_ext.hard_exercise_days_week') },
+    { value: 'very_active', label: $_('wizard_ext.extremely_active'),    desc: $_('wizard_ext.very_hard_exercise_physical_job') },
   ];
 
   $: wUnit = $weightUnit || 'kg';
@@ -481,8 +481,8 @@
         {#each Array(14) as _, i}<span class="conf c{i % 7}" style:--i={i}></span>{/each}
       </div>
       <span class="material-symbols-rounded wizard-done-icon">emoji_events</span>
-      <h2 class="wizard-done-title">You're All Set!</h2>
-      <p class="wizard-done-sub">Welcome to NutriTrace. Loading your diary…</p>
+      <h2 class="wizard-done-title">{$_('wizard_ext.you_re_all_set')}</h2>
+      <p class="wizard-done-sub">{$_('wizard_ext.welcome_nutritrace_loading_diary')}</p>
     </div>
   {:else}
   <!-- Skip button -->
@@ -561,8 +561,8 @@
 
             <div class="form-row-2">
               <div class="form-group">
-                <label class="form-label">Password *</label>
-                <input class="input" type="password" bind:value={adminPassword} autocomplete="new-password" passwordrules="minlength: 8; required: upper; required: lower; required: digit; required: special;" placeholder="8+ chars, upper, lower, number, symbol" />
+                <label class="form-label">{$_('wizard_ext.password')}</label>
+                <input class="input" type="password" bind:value={adminPassword} autocomplete="new-password" passwordrules="minlength: 8; required: upper; required: lower; required: digit; required: special;" placeholder={$_('reset_password.password_placeholder')} />
                 {#if adminPassword}
                   {@const pwScore = passwordStrength(adminPassword)}
                   <div class="pw-strength" class:s-0={pwScore.score === 0} class:s-1={pwScore.score === 1} class:s-2={pwScore.score === 2} class:s-3={pwScore.score === 3} class:s-4={pwScore.score === 4}>
@@ -572,10 +572,10 @@
                 {/if}
               </div>
               <div class="form-group">
-                <label class="form-label">Confirm *</label>
+                <label class="form-label">{$_('wizard_ext.confirm')}</label>
                 <input class="input" type="password" bind:value={adminConfirm} autocomplete="new-password" passwordrules="minlength: 8; required: upper; required: lower; required: digit; required: special;" />
                 {#if adminConfirm && adminPassword !== adminConfirm}
-                  <p class="pw-mismatch">Passwords don't match</p>
+                  <p class="pw-mismatch">{$_('wizard_ext.passwords_don_t_match')}</p>
                 {/if}
               </div>
             </div>
@@ -594,7 +594,7 @@
           <p class="step-desc">{$_('wizard.welcome.desc')}</p>
           {#if !(_forceAccountCreation && !$userMgmtActive)}
             <button type="button" class="skip-setup-link" on:click={() => skipSetupConfirm = true}>
-              I'll do this later
+              {$_('wizard_ext.i_ll_do_later')}
             </button>
           {/if}
         </div>
@@ -643,11 +643,11 @@
         <h2 class="step-title">{$_('wizard.gender.title')}</h2>
         <p class="step-desc">{$_('wizard.gender.desc')}</p>
         <div class="gender-cards">
-          {#each [['male','man','Male'],['female','woman','Female']] as [val, icon, lbl]}
+          {#each [['male','man','wizard.gender.male'],['female','woman','wizard.gender.female']] as [val, icon, lbl]}
             <button class="option-card" class:selected={gender === val}
               on:click={() => gender = val}>
               <span class="material-symbols-rounded" style="font-size:48px">{icon}</span>
-              <span class="option-label">{lbl}</span>
+              <span class="option-label">{$_(lbl)}</span>
               {#if gender === val}
                 <span class="material-symbols-rounded check">check_circle</span>
               {/if}
@@ -689,14 +689,14 @@
       <!-- ── Current Weight ── -->
       {:else if currentStepName === 'weight'}
         <h2 class="step-title">{$_('wizard.weight.title')}</h2>
-        <p class="step-desc">Your current body weight ({wUnit}).</p>
+        <p class="step-desc">{$_('wizard_ext.current_body_weight', { values: { v0: wUnit } })}</p>
         <input class="input" type="text" inputmode="decimal" use:decimalInput
           bind:value={weight} style="margin-top:24px;font-size:16px" />
 
       <!-- ── Target Weight ── -->
       {:else if currentStepName === 'target'}
         <h2 class="step-title">{$_('wizard.target.title')}</h2>
-        <p class="step-desc">Your goal weight ({wUnit}). Defaults to your current weight — change it if you're trying to lose or gain.</p>
+        <p class="step-desc">{$_('wizard_ext.goal_weight_defaults_current_weight', { values: { v0: wUnit } })}</p>
         <input class="input" type="text" inputmode="decimal" use:decimalInput
           bind:value={targetW} on:input={() => _targetTouched = true}
           style="margin-top:24px;font-size:16px" />
@@ -734,7 +734,7 @@
               <div class="int-card-icon">🥫</div>
               <div class="int-card-info">
                 <div class="int-card-title">{$_('wizard.integrations_cards.off')}</div>
-                <div class="int-card-sub">Search the global crowd-sourced food database. An account is only needed to upload edits.</div>
+                <div class="int-card-sub">{$_('wizard_ext.search_global_crowd_sourced_food')}</div>
               </div>
               {#if intSkipped.off}
                 <button class="int-restore-btn" on:click={() => intSkipped = {...intSkipped, off: false}}>{$_('wizard.integrations_cards.configure')}</button>
@@ -744,7 +744,7 @@
             </div>
             {#if !intSkipped.off}
               <div class="int-fields">
-                <a href="https://world.openfoodfacts.org/cgi/user.pl" target="_blank" rel="noopener" class="about-link" style="font-size:13px">Create an OFF account →</a>
+                <a href="https://world.openfoodfacts.org/cgi/user.pl" target="_blank" rel="noopener" class="about-link" style="font-size:13px">{$_('settings.connected_services.off.account_create_link')}</a>
                 <input class="input" type="text"     placeholder={$_('wizard_deep.off_user_ph')} bind:value={intOFFUser}  autocomplete="username" />
                 <input class="input" type="password" placeholder={$_('wizard_deep.off_pass_ph')} bind:value={intOFFPass}  autocomplete="current-password" />
               </div>
@@ -767,7 +767,7 @@
             </div>
             {#if !intSkipped.usda}
               <div class="int-fields">
-                <a href="https://fdc.nal.usda.gov/api-key-signup" target="_blank" rel="noopener" class="about-link" style="font-size:13px">Get a free API key →</a>
+                <a href="https://fdc.nal.usda.gov/api-key-signup" target="_blank" rel="noopener" class="about-link" style="font-size:13px">{$_('wizard_ext.get_free_api_key')}</a>
                 <input class="input" type="text" placeholder={$_('wizard_deep.usda_key_ph')} bind:value={intUSDARKey} />
               </div>
             {/if}
@@ -779,7 +779,7 @@
               <div class="int-card-icon">🍽️</div>
               <div class="int-card-info">
                 <div class="int-card-title">{$_('wizard.integrations_cards.mealie')}</div>
-                <div class="int-card-sub">Import recipes from your self-hosted Mealie instance</div>
+                <div class="int-card-sub">{$_('wizard_ext.import_recipes_self_hosted_mealie')}</div>
               </div>
               {#if intSkipped.mealie}
                 <button class="int-restore-btn" on:click={() => intSkipped = {...intSkipped, mealie: false}}>{$_('wizard.integrations_cards.configure')}</button>
@@ -813,7 +813,7 @@
                 <div class="int-card-icon">🤖</div>
                 <div class="int-card-info">
                   <div class="int-card-title">{$_('wizard.integrations_cards.ai')}</div>
-                  <div class="int-card-sub">Trace, your AI nutrition assistant — bring your own API key</div>
+                  <div class="int-card-sub">{$_('wizard_ext.trace_ai_nutrition_assistant_bring')}</div>
                 </div>
                 {#if intSkipped.ai}
                   <button class="int-restore-btn" on:click={() => intSkipped = {...intSkipped, ai: false}}>{$_('wizard.integrations_cards.configure')}</button>
@@ -824,9 +824,9 @@
               {#if !intSkipped.ai}
                 <div class="int-fields">
                   <select class="input" bind:value={intAIProvider}>
-                    <option value="claude">Anthropic (Claude)</option>
-                    <option value="openai">OpenAI (ChatGPT)</option>
-                    <option value="gemini">Google (Gemini)</option>
+                    <option value="claude">{$_('wizard_ext.anthropic_claude')}</option>
+                    <option value="openai">{$_('wizard_ext.openai_chatgpt')}</option>
+                    <option value="gemini">{$_('wizard_ext.google_gemini')}</option>
                   </select>
                   <input class="input" type="password" placeholder={$_('wizard_deep.api_key_ph')} bind:value={intAIKey} autocomplete="off" />
                 </div>
@@ -853,16 +853,16 @@
           {#if _configured.length > 0}
             <div class="int-summary-row">
               <span class="material-symbols-rounded" style="font-size:16px;color:var(--accent)">check_circle</span>
-              <span>Configured: <strong>{_configured.join(', ')}</strong></span>
+              <span>{$_('wizard_ext.configured')} <strong>{_configured.join(', ')}</strong></span>
             </div>
           {/if}
           {#if _skipped.length > 0}
             <div class="int-summary-row int-summary-skip">
               <span class="material-symbols-rounded" style="font-size:16px">remove_circle</span>
-              <span>Skipped: {_skipped.join(', ')}</span>
+              <span>{$_('wizard_ext.skipped', { values: { v0: _skipped.join(', ') } })}</span>
             </div>
           {/if}
-          <div class="int-summary-hint">You can change these anytime in Settings.</div>
+          <div class="int-summary-hint">{$_('wizard_ext.you_can_change_these_anytime')}</div>
         </div>
 
       <!-- ── Notifications ── -->
@@ -900,7 +900,7 @@
               <div class="int-card-icon">🔔</div>
               <div class="int-card-info">
                 <div class="int-card-title">{$_('wizard_deep.enable_notifications')}</div>
-                <div class="int-card-sub">Reminders, goal celebrations, and health alerts</div>
+                <div class="int-card-sub">{$_('wizard_ext.reminders_goal_celebrations_health_alerts')}</div>
               </div>
               <Toggle checked={notifEnabled} on:change={e => notifEnabled = e.detail} />
             </div>
@@ -912,7 +912,7 @@
                 <div class="int-card-icon">💧</div>
                 <div class="int-card-info">
                   <div class="int-card-title">{$_('wizard_deep.hydration_reminders')}</div>
-                  <div class="int-card-sub">Periodic reminders to drink water (8am–10pm)</div>
+                  <div class="int-card-sub">{$_('wizard_ext.periodic_reminders_drink_water_am')}</div>
                 </div>
                 <Toggle checked={notifWater} on:change={e => notifWater = e.detail} />
               </div>
@@ -923,7 +923,7 @@
                 <div class="int-card-icon">🍽️</div>
                 <div class="int-card-info">
                   <div class="int-card-title">{$_('wizard_deep.meal_reminders')}</div>
-                  <div class="int-card-sub">Daily reminders to log breakfast, lunch, and dinner</div>
+                  <div class="int-card-sub">{$_('wizard_ext.daily_reminders_log_breakfast_lunch')}</div>
                 </div>
                 <Toggle checked={notifMeals} on:change={e => notifMeals = e.detail} />
               </div>
@@ -934,7 +934,7 @@
                 <div class="int-card-icon">🎯</div>
                 <div class="int-card-info">
                   <div class="int-card-title">{$_('wizard_deep.goal_celebrations')}</div>
-                  <div class="int-card-sub">Celebrate when you hit your daily nutrition, water, or step goals</div>
+                  <div class="int-card-sub">{$_('wizard_ext.celebrate_you_hit_daily_nutrition')}</div>
                 </div>
                 <Toggle checked={notifGoals} on:change={e => notifGoals = e.detail} />
               </div>
@@ -945,7 +945,7 @@
                 <div class="int-card-icon">⚠️</div>
                 <div class="int-card-info">
                   <div class="int-card-title">{$_('wizard_deep.wellness_alerts')}</div>
-                  <div class="int-card-sub">Alerts when HRV drops, sleep declines, or heart rate spikes</div>
+                  <div class="int-card-sub">{$_('wizard_ext.alerts_hrv_drops_sleep_declines')}</div>
                 </div>
                 <Toggle checked={notifWellness} on:change={e => notifWellness = e.detail} />
               </div>
@@ -960,23 +960,23 @@
         <h2 class="step-title">{$_('wizard.summary.title')}</h2>
         <p class="step-desc">{$_('wizard.summary.desc')}</p>
         {@const _goalFactor = goalKcal === tdee ? 1.0 : goalKcal < tdee ? 0.8 : 1.2}
-        {@const _factorLabel = _goalFactor === 0.8 ? 'Lose −20%' : _goalFactor === 1.2 ? 'Gain +20%' : 'Maintain'}
+        {@const _factorLabel = _goalFactor === 0.8 ? $_('wizard_ext.lose') : _goalFactor === 1.2 ? $_('wizard_ext.gain') : $_('wizard_ext.maintain')}
         <div class="summary-card">
           <div class="tdee-row">
             <div class="tdee-label">{$_('wizard_deep.starting_tdee')}</div>
             <div class="tdee-value">{_tdeeDisp.value.toLocaleString()}</div>
-            <div class="tdee-unit">{_tdeeDisp.unit} / day</div>
-            <div class="tdee-help">Total Daily Energy Expenditure · Mifflin-St Jeor + activity level</div>
+            <div class="tdee-unit">{$_('wizard_ext.day', { values: { v0: _tdeeDisp.unit } })}</div>
+            <div class="tdee-help">{$_('wizard_ext.total_daily_energy_expenditure_mifflin')}</div>
           </div>
           <hr style="border:none;border-top:1px solid var(--border);margin:16px 0" />
           <div class="summary-rows">
             <div class="summary-row">
-              <span class="text-3">{$energyUnit === 'kJ' ? 'Energy goal' : 'Calorie goal'}<br><span style="font-size:11px;opacity:0.7">{_factorLabel} ({Math.round(_goalFactor * 100)}% of TDEE)</span></span>
-              <strong>{_goalDisp.value.toLocaleString()} {_goalDisp.unit}/day</strong>
+              <span class="text-3">{$energyUnit === 'kJ' ? $_('wizard_ext.energy_goal') : $_('wizard_ext.calorie_goal')}<br><span style="font-size:11px;opacity:0.7">{$_('wizard_ext.tdee', { values: { v0: _factorLabel, v1: Math.round(_goalFactor * 100) } })}</span></span>
+              <strong>{$_('wizard_ext.day_2', { values: { v0: _goalDisp.value.toLocaleString(), v1: _goalDisp.unit } })}</strong>
             </div>
             <div class="summary-row">
               <span class="text-3">{$_('wizard_deep.water_goal')}</span>
-              <strong>{waterGoal >= 1000 ? (waterGoal / 1000).toFixed(1) + ' L' : waterGoal + ' ml'}/day</strong>
+              <strong>{$_('wizard_ext.day_3', { values: { v0: waterGoal >= 1000 ? (waterGoal / 1000).toFixed(1) + ' L' : waterGoal + ' ml' } })}</strong>
             </div>
             <div class="summary-row">
               <span class="text-3">{$_('wizard_deep.current_weight')}</span>

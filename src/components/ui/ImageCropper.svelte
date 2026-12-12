@@ -3,12 +3,13 @@
   import { createEventDispatcher } from 'svelte';
   import { portal } from '../../lib/portal.js';
   import { centeredSquareCrop, moveSquareCrop, resizeSquareCrop } from '../../lib/crop-geometry.js';
+  import { _ } from 'svelte-i18n';
 
   export let src = '';
-  export let title = 'Crop Photo';
-  export let hint = 'Drag to reposition; drag the corner to resize';
-  export let confirmLabel = 'Crop & Use';
-  export let cancelLabel = 'Cancel';
+  export let title = $_('food_editor.crop_photo');
+  export let hint = $_('image_cropper_ext.drag_reposition_drag_corner_resize');
+  export let confirmLabel = $_('image_cropper_ext.crop_use');
+  export let cancelLabel = $_('dialog_ext.cancel');
   export let outputSize = null;
 
   const dispatch = createEventDispatcher();
@@ -104,14 +105,14 @@
           on:pointerdown={(event) => startInteraction(event, 'move')}
           role="button"
           tabindex="0"
-          aria-label="Drag to reposition crop"
+          aria-label={$_('image_cropper_ext.drag_reposition_crop')}
           on:keydown={() => {}}
         >
           <button
             type="button"
             class="crop-resize-handle"
             on:pointerdown|stopPropagation={(event) => startInteraction(event, 'resize')}
-            aria-label="Drag to resize crop"
+            aria-label={$_('image_cropper_ext.drag_resize_crop')}
           ></button>
         </div>
       {/if}

@@ -300,7 +300,7 @@
     if (editItem.type === 'quick_calories') {
       const raw = parseDecimal(editKcalDisplay);
       if (!Number.isFinite(raw) || raw <= 0) {
-        showError(`Enter a positive ${$energyUnit === 'kJ' ? 'kJ' : 'kcal'} value.`);
+        showError($_('routes_diary_ext.enter_positive_value', { values: { v0: $energyUnit === 'kJ' ? 'kJ' : 'kcal' } }));
         return;
       }
       const kcal = $energyUnit === 'kJ' ? Math.round(raw / 4.184) : Math.round(raw);
@@ -839,7 +839,7 @@
   function _onDropMealOnWeekDay(targetIso, mealIdx) {
     if (mealIdx == null || mealIdx < 0) return;
     if (targetIso === $currentDate) {
-      showInfo("Can't copy a meal onto the same day.");
+      showInfo($_('routes_diary_ext.can_t_copy_meal_onto'));
       return;
     }
     // Open the same Copy sheet the meal ⋮ menu uses, pre-populated
@@ -1134,10 +1134,10 @@
     saveAsMealSaving = true;
     try {
       await NtApi.createMeal({ name, notes: '', categories: [], items, imgUrl: '' });
-      showSuccess(`Saved "${name}" to Meals`);
+      showSuccess($_('routes_diary_ext.saved_meals', { values: { v0: name } }));
       showSaveAsMeal = false;
     } catch (err) {
-      showError(err?.message || 'Save failed');
+      showError(err?.message || $_('common.errors.save_failed'));
     } finally {
       saveAsMealSaving = false;
     }
@@ -1150,11 +1150,11 @@
     const from = actionMealIdx;
     if (targetIdx == null || from == null) return;
     try {
-      if (targetIdx === from) { showInfo('Already in that meal'); return; }
+      if (targetIdx === from) { showInfo($_('routes_diary_ext.already_meal')); return; }
       const n = await moveMealItems(from, targetIdx);
-      if (n) showSuccess(`Moved ${n} item${n === 1 ? '' : 's'} to ${meals[targetIdx]}`);
+      if (n) showSuccess($_('routes_diary_ext.moved_other', { values: { v0: n, v1: meals[targetIdx] } }));
     } catch (err) {
-      showError(err?.message || 'Action failed');
+      showError(err?.message || $_('routes_diary_ext.action_failed'));
     }
   }
 
@@ -1162,9 +1162,9 @@
     if (actionMealIdx == null) return;
     try {
       const n = await clearMealItems(actionMealIdx);
-      if (n) showSuccess(`Cleared ${n} item${n === 1 ? '' : 's'} from ${meals[actionMealIdx]}`);
+      if (n) showSuccess($_('routes_diary_ext.cleared_other', { values: { v0: n, v1: meals[actionMealIdx] } }));
     } catch (err) {
-      showError(err?.message || 'Clear failed');
+      showError(err?.message || $_('routes_diary_ext.clear_failed'));
     }
   }
 
@@ -1371,7 +1371,7 @@
       deleted_uuids: { items: removedUuids, water: [] },
     }));
     await loadEntry($currentDate);
-    showSuccess(`${count} item${count !== 1 ? 's' : ''} removed`);
+    showSuccess($_('diary_ext.other_removed', { values: { v0: count } }));
     exitSelectMode();
   }
 
@@ -1440,9 +1440,9 @@
         if (from == null) return;
         const n = await copyMealToDate(from, copyDate, targetMeal);
         if (n) showSuccess(sameDay
-          ? `Copied ${n} item${n === 1 ? '' : 's'} to ${mealLabel}`
-          : `Copied ${n} item${n === 1 ? '' : 's'} to ${mealLabel} on ${copyDate}`);
-        else showInfo('Nothing to copy');
+          ? $_('routes_diary_ext.copied_other', { values: { v0: n, v1: mealLabel } })
+          : $_('routes_diary_ext.copied_other_2', { values: { v0: n, v1: mealLabel, v2: copyDate } }));
+        else showInfo($_('routes_diary_ext.nothing_copy'));
       } else {
         if (!actionItem) return;
         const { addDiaryItem } = await import('../stores/diary.js');
@@ -1452,12 +1452,12 @@
         const { _i, id, ...rest } = actionItem;
         await addDiaryItem(rest, targetMeal, copyDate);
         showSuccess(sameDay
-          ? `Copied to ${mealLabel}`
-          : `Copied to ${mealLabel} on ${copyDate}`);
+          ? $_('routes_diary_ext.copied', { values: { v0: mealLabel } })
+          : $_('routes_diary_ext.copied_2', { values: { v0: mealLabel, v1: copyDate } }));
       }
       showCopySheet = false;
     } catch (err) {
-      showError(err?.message || 'Copy failed');
+      showError(err?.message || $_('routes_diary_ext.copy_failed'));
     } finally {
       copyBusy = false;
     }
@@ -1471,13 +1471,13 @@
     if (!item || item._i == null) return;
     const ok = await splitRecipeItem(item._i);
     if (ok) {
-      showSuccess('Recipe split into ingredients');
+      showSuccess($_('routes_diary_ext.recipe_split_into_ingredients'));
       // Auto-expand the just-split parent so the user immediately sees
       // what was unpacked and can act on individual ingredients.
       _splitExpanded.add(item._i);
       _splitExpanded = _splitExpanded;
     } else {
-      showError("Couldn't split — no ingredients found on this item");
+      showError($_('routes_diary_ext.couldn_t_split_no_ingredients'));
     }
   }
 
@@ -1526,17 +1526,17 @@
     if (!actionItem || mealIdx == null) return;
     await updateDiaryItem(actionItem._i, { meal: mealIdx });
     showMoveToMeal = false;
-    showSuccess('Moved to ' + (meals[mealIdx] || 'meal'));
+    showSuccess($_('routes_diary_ext.moved') + ' ' + (meals[mealIdx] || 'meal'));
   }
 
   // ── Water ──────────────────────────────────────────────────────────────────
   let _waterGoalMl      = DB.getSetting('waterGoalMl',      2000);
   let _waterUnit        = DB.getSetting('waterUnit',        'ml');
   let _waterContainers  = DB.getSetting('waterContainers',  [
-    { id: '1', name: 'Small Bottle',     volumeMl: 250  },
-    { id: '2', name: 'Standard Bottle', volumeMl: 500  },
-    { id: '3', name: 'Large Bottle',    volumeMl: 1000 },
-    { id: '4', name: 'Gallon Jug',       volumeMl: 3785 },
+    { id: '1', name: $_('diary_ext.small_bottle'),     volumeMl: 250  },
+    { id: '2', name: $_('diary_ext.standard_bottle'), volumeMl: 500  },
+    { id: '3', name: $_('diary_ext.large_bottle'),    volumeMl: 1000 },
+    { id: '4', name: $_('diary_ext.gallon_jug'),       volumeMl: 3785 },
   ]);
   let _waterShowInDiary = DB.getSetting('waterShowInDiary', true);
 
@@ -1735,7 +1735,7 @@
             deleted_uuids: { items: removedUuid ? [removedUuid] : [], water: [] },
           }));
           await loadEntry($currentDate);
-          showSuccess('Item replaced');
+          showSuccess($_('routes_diary_ext.item_replaced'));
         }
       } catch (e) {
         console.warn('[diary] replace cleanup failed:', e.message);
@@ -1820,15 +1820,15 @@
        "put the hide button inside DaySummary's header" approach
        so DaySummary can go back to just %/g toggle + open_in_full. -->
   <header class="rail-title">
-    <span class="rail-title-text">Overview</span>
+    <span class="rail-title-text">{$_('routes_diary_ext.overview')}</span>
     <div class="rail-title-actions">
       {#if _railMode === 'pinned'}
         <button
           type="button"
           class="rail-ctrl-btn"
           on:click={railHide}
-          aria-label="Hide widget panel"
-          title="Hide widgets (edge tab reopens)"
+          aria-label={$_('routes_diary_ext.hide_widget_panel')}
+          title={$_('routes_diary_ext.hide_widgets_edge_tab_reopens')}
         >
           <span class="material-symbols-rounded">right_panel_close</span>
         </button>
@@ -1837,8 +1837,8 @@
           type="button"
           class="rail-ctrl-btn"
           on:click={railPin}
-          aria-label="Pin widget panel"
-          title="Pin widgets"
+          aria-label={$_('routes_diary_ext.pin_widget_panel')}
+          title={$_('routes_diary_ext.pin_widgets')}
         >
           <span class="material-symbols-rounded">push_pin</span>
         </button>
@@ -1846,8 +1846,8 @@
           type="button"
           class="rail-ctrl-btn"
           on:click={() => _railOverlay = false}
-          aria-label="Close widget panel"
-          title="Close"
+          aria-label={$_('routes_diary_ext.close_widget_panel')}
+          title={$_('routes_diary_ext.close')}
         >
           <span class="material-symbols-rounded">close</span>
         </button>
@@ -1912,7 +1912,7 @@
         placeholder={$_('diary.notes_placeholder')}
         rows="3"></textarea>
       <div class="rn-meta">
-        <span class="text-3 text-sm">{_notesSaving ? 'Saving…' : (_notesText ? `${_notesText.length} characters` : '')}</span>
+        <span class="text-3 text-sm">{_notesSaving ? $_('diary_ext.saving') : (_notesText ? `${_notesText.length} characters` : '')}</span>
       </div>
     </section>
   {/if}
@@ -1947,7 +1947,7 @@
   <!-- Standard page-header — identical to every other page -->
   <header bind:this={_diaryHeaderEl} class="page-header diary-header" class:banner-gradient={$bannerStyle === 'gradient' && !selectMode} class:banner-animated={$bannerStyle === 'animated' && !selectMode}>
     {#if selectMode}
-      <h1 class="select-mode-title">{selectedItems.size} selected</h1>
+      <h1 class="select-mode-title">{$_('diary_ext.selected', { values: { v0: selectedItems.size } })}</h1>
     {:else}
       <h1>{$_('routes.diary.title')}</h1>
     {/if}
@@ -1966,10 +1966,10 @@
       <span class="date-label">
         {formatDate($currentDate)}
         {#if $diaryShowNotes && (entry?.notes || '').trim()}
-          <span class="material-symbols-rounded date-note-indicator" title="Has notes">edit_note</span>
+          <span class="material-symbols-rounded date-note-indicator" title={$_('routes_diary_ext.has_notes')}>edit_note</span>
         {/if}
         {#if $diaryShowCompletion && _dayIsComplete}
-          <span class="material-symbols-rounded date-complete-indicator" title="Day marked complete" aria-label="Day marked complete">task_alt</span>
+          <span class="material-symbols-rounded date-complete-indicator" title={$_('diary.day_complete.marked_toast')} aria-label={$_('diary.day_complete.marked_toast')}>task_alt</span>
         {/if}
       </span>
       <span class="date-sub">{formatDateSub($currentDate, $dateFormat)}</span>
@@ -2157,21 +2157,21 @@
               {_mealEnergy.value.toLocaleString()} {_mealEnergy.unit}
             </span>
           {/if}
-          <button class="btn-icon ml-auto meal-menu-btn" on:click={() => openMealActionSheet(mealIdx)} aria-label="Meal actions for {meal}" title="Meal actions">
+          <button class="btn-icon ml-auto meal-menu-btn" on:click={() => openMealActionSheet(mealIdx)} aria-label={$_('diary_ext.meal_actions', { values: { v0: meal } })} title={$_('diary_ext.meal_actions_2')}>
             <span class="material-symbols-rounded">more_vert</span>
           </button>
           {#if $showQuickCalories}
-            <button class="btn-icon meal-quick-btn" on:click={() => openQuickCalories(mealIdx)} aria-label="Quick calories for {meal}" title="Quick Calories">
+            <button class="btn-icon meal-quick-btn" on:click={() => openQuickCalories(mealIdx)} aria-label={$_('diary_ext.quick_calories', { values: { v0: meal } })} title={$_('diary.quick_calories.title')}>
               <span class="material-symbols-rounded">bolt</span>
             </button>
           {/if}
-          <button class="btn-icon accent" on:click={() => openAddFood(mealIdx)} aria-label="Add food to {meal}" title="Add food to {meal}">
+          <button class="btn-icon accent" on:click={() => openAddFood(mealIdx)} aria-label={$_('diary_ext.add_food', { values: { v0: meal } })} title={$_('diary_ext.add_food', { values: { v0: meal } })}>
             <span class="material-symbols-rounded">add</span>
           </button>
         </div>
 
         {#if items.length === 0}
-          <button type="button" class="meal-empty" on:click={() => openAddFood(mealIdx)} aria-label="Add food to {meal}">
+          <button type="button" class="meal-empty" on:click={() => openAddFood(mealIdx)} aria-label={$_('diary_ext.add_food', { values: { v0: meal } })}>
             <span class="material-symbols-rounded meal-empty-icon" style="color:{mealColor(mealIdx)}">add_circle</span>
             <span class="meal-empty-text">{$_('diary.empty.tap_to_add_food')}</span>
           </button>
@@ -2194,7 +2194,7 @@
                 on:touchend={onItemTouchEnd}
                 on:contextmenu|preventDefault={() => { if (!selectMode) { actionItem = item; _lockAndOpen(() => showItemAction = true); } }}>
                 {#if selectMode}
-                  <button class="item-select-btn" on:click={() => toggleItemSelect(item)} aria-label="Toggle selection">
+                  <button class="item-select-btn" on:click={() => toggleItemSelect(item)} aria-label={$_('diary_ext.toggle_selection')}>
                     <span class="item-check material-symbols-rounded" class:item-check-on={selectedItems.has(item._i)}>
                       {selectedItems.has(item._i) ? 'check_circle' : 'radio_button_unchecked'}
                     </span>
@@ -2226,8 +2226,8 @@
                 </button>
                 {#if Array.isArray(item._splitItems) && item._splitItems.length > 0}
                   <button type="button" class="split-toggle" on:click|stopPropagation={() => toggleSplitExpand(item._i)}
-                    aria-label={_splitExpanded.has(item._i) ? 'Collapse ingredients' : 'Expand ingredients'}
-                    title={_splitExpanded.has(item._i) ? 'Collapse ingredients' : 'Expand ingredients'}>
+                    aria-label={_splitExpanded.has(item._i) ? $_('diary_ext.collapse_ingredients') : $_('diary_ext.expand_ingredients')}
+                    title={_splitExpanded.has(item._i) ? $_('diary_ext.collapse_ingredients') : $_('diary_ext.expand_ingredients')}>
                     <span class="material-symbols-rounded split-chevron" class:split-chevron-open={_splitExpanded.has(item._i)}>expand_more</span>
                   </button>
                 {/if}
@@ -2238,7 +2238,7 @@
                     {@const _ce = Nutrition.displayEnergy((Nutrition.calculate(child).calories || 0), $energyUnit)}
                     <div class="split-child">
                       <button type="button" class="split-child-btn" on:click={() => openEditChild(item._i, ci, child)}
-                        aria-label="Edit {child.name}" title="Edit serving size">
+                        aria-label={$_('diary_ext.edit', { values: { v0: child.name } })} title={$_('diary_ext.edit_serving_size')}>
                         <span class="split-child-name truncate">{child.name}</span>
                         <span class="split-child-meta text-3 text-sm">
                           {amountAndUnit(Math.round((child.portion || 100) * (child.quantity || 1) * 10) / 10, child.unit)} · {_ce.value.toLocaleString()} {_ce.unit}
@@ -2265,7 +2265,7 @@
                     class:item-selected={selectMode && selectedItems.has(qItem._i)}
                     on:contextmenu|preventDefault={() => { if (!selectMode) { actionItem = qItem; _lockAndOpen(() => showItemAction = true); } }}>
                     {#if selectMode}
-                      <button class="item-select-btn" on:click={() => toggleItemSelect(qItem)} aria-label="Toggle selection">
+                      <button class="item-select-btn" on:click={() => toggleItemSelect(qItem)} aria-label={$_('diary_ext.toggle_selection')}>
                         <span class="item-check material-symbols-rounded" class:item-check-on={selectedItems.has(qItem._i)}>
                           {selectedItems.has(qItem._i) ? 'check_circle' : 'radio_button_unchecked'}
                         </span>
@@ -2278,7 +2278,7 @@
                         </div>
                       {/if}
                       <div class="item-info">
-                        <span class="item-name truncate">{qItem.name || 'Quick Calories'}</span>
+                        <span class="item-name truncate">{qItem.name || $_('diary.quick_calories.title')}</span>
                         <span class="item-meta text-3 text-sm">
                           {_qE.value.toLocaleString()} {_qE.unit}
                           {#if $diaryShowTimestamps && qItem.addedAt} · {formatTime(qItem.addedAt)}{/if}
@@ -2300,7 +2300,7 @@
                   on:contextmenu|preventDefault={() => { if (!selectMode && _single) { actionItem = _quickItems[0]; _lockAndOpen(() => showItemAction = true); } }}>
                   <button class="diary-item-btn"
                     on:click={() => _single ? openEditItem(_quickItems[0]) : toggleQuickCalExpand(mealIdx)}
-                    aria-label={_single ? 'Edit Quick Calories entry' : (_expanded ? 'Collapse Quick Calorie entries' : 'Expand Quick Calorie entries')}>
+                    aria-label={_single ? $_('diary_ext.edit_quick_calories_entry') : (_expanded ? 'Collapse Quick Calorie entries' : 'Expand Quick Calorie entries')}>
                     {#if $diaryShowThumbnails}
                       <div class="item-thumb-placeholder">
                         <span class="material-symbols-rounded" style="font-size:18px;color:var(--accent)">bolt</span>
@@ -2308,18 +2308,18 @@
                     {/if}
                     <div class="item-info">
                       <span class="item-name truncate">
-                        {#if _single}{_quickItems[0]?.name || 'Quick Calories'}{:else}Quick Calories × {_quickItems.length}{/if}
+                        {#if _single}{_quickItems[0]?.name || $_('diary.quick_calories.title')}{:else}{$_('diary_ext.quick_calories_2', { values: { v0: _quickItems.length } })}{/if}
                       </span>
                       <span class="item-meta text-3 text-sm">
                         {_quickTotalEnergy.value.toLocaleString()} {_quickTotalEnergy.unit}
-                        {#if _quickItems.length > 1} · tap to {_expanded ? 'collapse' : 'expand'}{/if}
+                        {#if _quickItems.length > 1} {$_('diary_ext.tap', { values: { v0: (_expanded ? $_('diary_ext.collapse') : $_('diary_ext.expand')) } })}{/if}
                       </span>
                     </div>
                   </button>
                   {#if _quickItems.length > 1}
                     <button type="button" class="split-toggle" on:click|stopPropagation={() => toggleQuickCalExpand(mealIdx)}
-                      aria-label={_expanded ? 'Collapse Quick Calorie entries' : 'Expand Quick Calorie entries'}
-                      title={_expanded ? 'Collapse Quick Calorie entries' : 'Expand Quick Calorie entries'}>
+                      aria-label={_expanded ? $_('diary_ext.collapse_quick_calorie_entries') : $_('diary_ext.expand_quick_calorie_entries')}
+                      title={_expanded ? $_('diary_ext.collapse_quick_calorie_entries') : $_('diary_ext.expand_quick_calorie_entries')}>
                       <span class="material-symbols-rounded split-chevron" class:split-chevron-open={_expanded}>expand_more</span>
                     </button>
                   {/if}
@@ -2331,8 +2331,8 @@
                       <div class="split-child">
                         <button type="button" class="split-child-btn" on:click={() => openEditItem(qItem)}
                           on:contextmenu|preventDefault={() => { if (!selectMode) { actionItem = qItem; _lockAndOpen(() => showItemAction = true); } }}
-                          aria-label="Edit {qItem.name || 'Quick Calories'}" title="Edit entry">
-                          <span class="split-child-name truncate">{qItem.name || 'Quick Calories'}</span>
+                          aria-label={$_('diary_ext.edit', { values: { v0: qItem.name || $_('diary.quick_calories.title') } })} title={$_('diary_ext.edit_entry')}>
+                          <span class="split-child-name truncate">{qItem.name || $_('diary.quick_calories.title')}</span>
                           <span class="split-child-meta text-3 text-sm">
                             {_qcE.value.toLocaleString()} {_qcE.unit}
                             {#if $diaryShowTimestamps && qItem.addedAt} · {formatTime(qItem.addedAt)}{/if}
@@ -2361,11 +2361,11 @@
           {#if mt}
             {@const _mtEnergy = Nutrition.displayEnergy(mt.cal, $energyUnit)}
             <button type="button" class="meal-macro-footer" on:click={() => mealTotalsIdx = mealIdx}
-              aria-label="Show {meal} nutrition totals" title="Show nutrition totals">
+              aria-label={$_('diary_ext.show_nutrition_totals', { values: { v0: meal } })} title={$_('diary_ext.show_nutrition_totals_2')}>
               <div class="meal-macro-bar">
-                <div class="mmb-p" style="width:{mt.p}%" title="Protein {mt.p}%"></div>
-                <div class="mmb-c" style="width:{mt.c}%" title="Carbs {mt.c}%"></div>
-                <div class="mmb-f" style="width:{mt.f}%" title="Fat {mt.f}%"></div>
+                <div class="mmb-p" style="width:{mt.p}%" title={$_('diary_ext.protein', { values: { v0: mt.p } })}></div>
+                <div class="mmb-c" style="width:{mt.c}%" title={$_('diary_ext.carbs', { values: { v0: mt.c } })}></div>
+                <div class="mmb-f" style="width:{mt.f}%" title={$_('diary_ext.fat', { values: { v0: mt.f } })}></div>
               </div>
               <span class="meal-macro-text text-3 text-sm"><span style="color:var(--macro-protein)">{mt.p}% P</span> · <span style="color:var(--macro-carbs)">{mt.c}% C</span> · <span style="color:var(--macro-fat)">{mt.f}% F</span> · <span style="color:var(--macro-calories)">{_mtEnergy.value.toLocaleString()} {_mtEnergy.unit}</span></span>
             </button>
@@ -2434,7 +2434,7 @@
                   <div class="item-info">
                     <span class="item-name truncate">{a.name}</span>
                     <span class="item-meta text-3 text-sm">
-                      {#if a.duration_min}{a.duration_min} min{/if}{#if a.duration_min && a.distance} | {/if}{#if a.distance}{@const _dStr = String(a.distance).trim()}{_dStr}{#if /^\d+(\.\d+)?$/.test(_dStr)} {$distUnit || 'mi'}{/if}{/if}{#if (a.duration_min || a.distance)} | {/if}<span style="color:#4FFFB0">−{_aEnergy.value.toLocaleString()} {_aEnergy.unit}</span>{#if a.source === 'ai_estimated'} | <span class="text-3" title="Estimated by Trace">{$_('diary.activity.estimated_short')}</span>{/if}
+                      {#if a.duration_min}{a.duration_min} min{/if}{#if a.duration_min && a.distance} | {/if}{#if a.distance}{@const _dStr = String(a.distance).trim()}{_dStr}{#if /^\d+(\.\d+)?$/.test(_dStr)} {$distUnit || 'mi'}{/if}{/if}{#if (a.duration_min || a.distance)} | {/if}<span style="color:#4FFFB0">−{_aEnergy.value.toLocaleString()} {_aEnergy.unit}</span>{#if a.source === 'ai_estimated'} | <span class="text-3" title={$_('diary_ext.estimated_trace')}>{$_('diary.activity.estimated_short')}</span>{/if}
                     </span>
                   </div>
                 </button>
@@ -2482,7 +2482,7 @@
               placeholder={$_('diary.notes_placeholder')}
               rows="3"></textarea>
             <div class="diary-notes-meta">
-              <span class="text-3 text-sm">{_notesSaving ? 'Saving…' : (_notesText ? `${_notesText.length} characters` : '')}</span>
+              <span class="text-3 text-sm">{_notesSaving ? $_('diary_ext.saving_2') : (_notesText ? `${_notesText.length} characters` : '')}</span>
             </div>
           </div>
         {/if}
@@ -2507,9 +2507,9 @@
         type="button"
         class="rail-edge-tab"
         on:click={railToggleOverlay}
-        aria-label={_railOverlay ? 'Close widget panel' : 'Open widget panel'}
+        aria-label={_railOverlay ? $_('routes_diary_ext.close_widget_panel') : $_('diary_ext.open_widget_panel')}
         aria-expanded={_railOverlay}
-        title={_railOverlay ? 'Close widgets' : 'Show widgets'}
+        title={_railOverlay ? $_('diary_ext.close_widgets') : $_('diary_ext.show_widgets')}
       >
         <span class="material-symbols-rounded" style="pointer-events:none">
           {_railOverlay ? 'chevron_right' : 'chevron_left'}
@@ -2567,7 +2567,7 @@
   <!-- Calorie progress strip -->
   <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
   <div class="dbb-progress" on:click={() => barExpanded = !barExpanded}
-    title="Calories: {Math.round(calPct)}%">
+    title={$_('diary_ext.calories', { values: { v0: Math.round(calPct) } })}>
     <div class="dbb-progress-fill"
       class:celebrating={_calGoalCelebrating}
       style="width:{_barsMounted ? calPct : 0}%;{calPct >= 100 ? 'background:var(--danger)' : ''}"></div>
@@ -2575,15 +2575,15 @@
   <!-- Macro proportion bar — outside button so title tooltips work on hover -->
   <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
   <div class="dbb-macro-bar" on:click={() => barExpanded = !barExpanded}>
-    <div class="dbb-mb-p" style="width:{_barsMounted ? _mp.protein : 0}%" title="Protein {_mp.protein}%"></div>
-    <div class="dbb-mb-c" style="width:{_barsMounted ? _mp.carbs : 0}%"   title="Carbs {_mp.carbs}%"></div>
-    <div class="dbb-mb-f" style="width:{_barsMounted ? _mp.fat : 0}%"     title="Fat {_mp.fat}%"></div>
+    <div class="dbb-mb-p" style="width:{_barsMounted ? _mp.protein : 0}%" title={$_('diary_ext.protein', { values: { v0: _mp.protein } })}></div>
+    <div class="dbb-mb-c" style="width:{_barsMounted ? _mp.carbs : 0}%"   title={$_('diary_ext.carbs', { values: { v0: _mp.carbs } })}></div>
+    <div class="dbb-mb-f" style="width:{_barsMounted ? _mp.fat : 0}%"     title={$_('diary_ext.fat', { values: { v0: _mp.fat } })}></div>
   </div>
   <!-- Water progress strip (collapsed, always visible) -->
   {#if _waterShowInDiary}
     <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
     <div class="dbb-water-strip" on:click={() => barExpanded = !barExpanded}
-      title="Water: {_waterPct}%">
+      title={$_('diary_ext.water', { values: { v0: _waterPct } })}>
       <div class="dbb-water-strip-fill"
         class:celebrating={_waterGoalCelebrating}
         style="width:{_barsMounted ? _waterPct : 0}%"></div>
@@ -2592,7 +2592,7 @@
 
   <!-- Text summary row — taps to expand/collapse -->
   <button class="dbb-summary-row" on:click={() => barExpanded = !barExpanded}
-    aria-label="{barExpanded ? 'Collapse' : 'Expand'} nutrition panel">
+    aria-label={$_('diary_ext.nutrition_panel', { values: { v0: (barExpanded ? $_('diary_ext.collapse_2') : $_('diary_ext.expand_2')) } })}>
     <span class="dbb-summary-text"><span style="color:var(--macro-protein)">{_mp.protein}% P</span> · <span style="color:var(--macro-carbs)">{_mp.carbs}% C</span> · <span style="color:var(--macro-fat)">{_mp.fat}% F</span> · <span style="color:var(--macro-calories)">{_sumEnergy.value.toLocaleString()} {_sumEnergy.unit}</span>{#if _waterShowInDiary} · <span style="color:var(--water-blue)"><span class="material-symbols-rounded" style="font-size:14px;vertical-align:middle">water_drop</span> {_waterDisplay(_waterTotal)}</span>{/if}</span>
     <span class="dbb-chevron material-symbols-rounded">{barExpanded ? 'expand_more' : 'expand_less'}</span>
   </button>
@@ -2603,7 +2603,7 @@
       <!-- Consumed / Remaining toggle -->
       <div class="dbb-toggle-row">
         <button class="dbb-toggle-pill" on:click|stopPropagation={toggleTotalsMode}
-          aria-label="Toggle consumed/remaining">
+          aria-label={$_('diary_ext.toggle_consumed_remaining')}>
           <span class="dbb-tp-opt" class:dbb-tp-active={_totalsMode === 'consumed'}>{$_('diary_deep.consumed')}</span>
           <span class="dbb-tp-opt" class:dbb-tp-active={_totalsMode === 'remaining'}>{$_('diary_deep.remaining')}</span>
         </button>
@@ -2614,25 +2614,25 @@
           {#if _totalsMode === 'remaining'}
             {@const _remEnergy = Nutrition.displayEnergy(caloriesGoalAdjusted - Math.round($_calTween), $energyUnit)}
             <span class="dbb-num">{_remEnergy.value.toLocaleString()}</span>
-            <span class="dbb-unit">{#if $calorieGoalMode === 'dynamic' && _dynamicCaloriesOut != null}⚡ {:else if $calorieGoalMode === 'adaptive' && _adaptiveTdee != null}📈 {/if}{#if _effectiveActive > 0}<span class="material-symbols-rounded dbb-activity-cue" title="Adjusted for activity">directions_run</span> {/if}{_remEnergy.unit} left</span>
+            <span class="dbb-unit">{#if $calorieGoalMode === 'dynamic' && _dynamicCaloriesOut != null}⚡ {:else if $calorieGoalMode === 'adaptive' && _adaptiveTdee != null}📈 {/if}{#if _effectiveActive > 0}<span class="material-symbols-rounded dbb-activity-cue" title={$_('diary_ext.adjusted_activity')}>directions_run</span> {/if}{$_('diary_ext.left', { values: { v0: _remEnergy.unit } })}</span>
           {:else}
             {@const _eatEnergy = Nutrition.displayEnergy($_calTween, $energyUnit)}
             <span class="dbb-num">{_eatEnergy.value.toLocaleString()}</span>
-            <span class="dbb-unit">{#if $calorieGoalMode === 'dynamic' && _dynamicCaloriesOut != null}⚡ {:else if $calorieGoalMode === 'adaptive' && _adaptiveTdee != null}📈 {/if}{_eatEnergy.unit} eaten</span>
+            <span class="dbb-unit">{#if $calorieGoalMode === 'dynamic' && _dynamicCaloriesOut != null}⚡ {:else if $calorieGoalMode === 'adaptive' && _adaptiveTdee != null}📈 {/if}{$_('diary_ext.eaten', { values: { v0: _eatEnergy.unit } })}</span>
           {/if}
         </div>
         <div class="dbb-macros">
           <span class="dbb-macro" style="color:var(--macro-protein)">
             {#if _totalsMode === 'remaining' && protGoal != null}{Math.round((protGoal - $_protTween)*10)/10}{:else}{Math.round($_protTween*10)/10}{/if}
-            <span class="dbb-mlabel">g Protein</span>
+            <span class="dbb-mlabel">{$_('diary_ext.g_protein')}</span>
           </span>
           <span class="dbb-macro" style="color:var(--macro-carbs)">
             {#if _totalsMode === 'remaining' && carbGoal != null}{Math.round((carbGoal - $_carbTween)*10)/10}{:else}{Math.round($_carbTween*10)/10}{/if}
-            <span class="dbb-mlabel">g Carbs</span>
+            <span class="dbb-mlabel">{$_('diary_ext.g_carbs')}</span>
           </span>
           <span class="dbb-macro" style="color:var(--macro-fat)">
             {#if _totalsMode === 'remaining' && fatGoal != null}{Math.round((fatGoal - $_fatTween)*10)/10}{:else}{Math.round($_fatTween*10)/10}{/if}
-            <span class="dbb-mlabel">g Fat</span>
+            <span class="dbb-mlabel">{$_('diary_ext.g_fat')}</span>
           </span>
         </div>
       </div>
@@ -2641,7 +2641,7 @@
         {@const _aE = Nutrition.displayEnergy(_effectiveActive, $energyUnit)}
         {@const _adjE = Nutrition.displayEnergy(caloriesGoalAdjusted, $energyUnit)}
         <div class="dbb-activity-breakdown text-3 text-sm">
-          Goal {_gE.value.toLocaleString()} <span style="color:#4FFFB0">+ Activity {_aE.value.toLocaleString()}</span> = {_adjE.value.toLocaleString()} {_adjE.unit}
+          {$_('diary_ext.goal', { values: { v0: _gE.value.toLocaleString() } })} <span style="color:#4FFFB0">{$_('diary_ext.activity', { values: { v0: _aE.value.toLocaleString() } })}</span> = {_adjE.value.toLocaleString()} {_adjE.unit}
         </div>
       {/if}
       <!-- Water row -->
@@ -2654,7 +2654,7 @@
             </div>
             <span class="dbb-water-text">
               {#if _totalsMode === 'remaining'}
-                {_waterDisplay(Math.max(0, _waterGoalMl - _waterTotal))} left
+                {$_('diary_ext.left', { values: { v0: _waterDisplay(Math.max(0, _waterGoalMl - _waterTotal)) } })}
               {:else}
                 {_waterDisplay(_waterTotal)}
               {/if}
@@ -2705,7 +2705,7 @@
       <div class="wc-bottle-wrap" class:wc-overflowing={_waterOverflow}>
         <svg class="wc-bottle-svg" class:wc-overflowing={_waterOverflow}
           viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg"
-          aria-label="Water bottle, {_waterRawPct}% full">
+          aria-label={$_('diary_ext.water_bottle_full', { values: { v0: _waterRawPct } })}>
           <defs>
             <clipPath id="wc-clip-d">
               <path d="M 46 16 L 46 38 C 32 44 22 56 22 68 L 22 168 Q 22 184 37 184 L 83 184 Q 98 184 98 168 L 98 68 C 98 56 88 44 74 38 L 74 16 Z" />
@@ -2789,7 +2789,7 @@
 
     <!-- Today's log -->
     {#if _waterLogs.length > 0}
-      <p class="section-title" style="padding:12px 0 8px">Today's Log</p>
+      <p class="section-title" style="padding:12px 0 8px">{$_('diary_ext.today_s_log')}</p>
       <div class="card wc-log-card">
         {#each _waterLogs as log, i}
           {#if i > 0}<div class="wc-divider"></div>{/if}
@@ -2804,10 +2804,10 @@
                 on:keydown={e => { if (e.key === 'Enter') _saveWaterEdit(i); if (e.key === 'Escape') _waterEditIndex = -1; }}
                 autofocus />
               <span class="text-3 text-sm">{_waterUnit}</span>
-              <button class="btn-icon" on:click={() => _saveWaterEdit(i)} title="Save">
+              <button class="btn-icon" on:click={() => _saveWaterEdit(i)} title={$_('diary_ext.save')}>
                 <span class="material-symbols-rounded" style="font-size:18px;color:var(--accent)">check</span>
               </button>
-              <button class="btn-icon" on:click={() => _waterEditIndex = -1} title="Cancel">
+              <button class="btn-icon" on:click={() => _waterEditIndex = -1} title={$_('diary_ext.cancel')}>
                 <span class="material-symbols-rounded" style="font-size:18px;color:var(--text-3)">close</span>
               </button>
             </div>
@@ -2815,7 +2815,7 @@
             <div class="wc-log-row" role="button" tabindex="0"
               on:click={() => _startWaterEdit(i)}
               on:keydown={e => e.key === 'Enter' && _startWaterEdit(i)}
-              title="Tap to edit">
+              title={$_('diary_ext.tap_edit')}>
               <span class="material-symbols-rounded wc-log-icon">water_drop</span>
               <div class="wc-log-info">
                 <span class="font-medium">{_waterDisplay(log.amount)}</span>
@@ -2849,7 +2849,7 @@
              macros + optional name). No Serving Size / Unit / Number of
              Servings because the entry has no portion concept. -->
         {@const _qcUnit = $energyUnit === 'kJ' ? 'kJ' : 'kcal'}
-        <label class="form-label" for="qce-name">Name (optional)</label>
+        <label class="form-label" for="qce-name">{$_('fasting.name_ph')}</label>
         <input id="qce-name" class="input" type="text" maxlength="60"
                placeholder={$_('diary_deep.qce_name_ph')}
                bind:value={editName} />
@@ -2906,7 +2906,7 @@
           <input class="input" type="text" inputmode="decimal" use:decimalInput bind:value={editPortion} data-field="portion" style="width:100%" />
         </div>
         <div style="width:100px">
-          <label class="form-label" style="font-size:11px;color:var(--text-3);display:block;margin-bottom:4px">Unit</label>
+          <label class="form-label" style="font-size:11px;color:var(--text-3);display:block;margin-bottom:4px">{$_('diary_ext.unit')}</label>
           <UnitPicker bind:value={editUnit} />
         </div>
       </div>
@@ -2933,11 +2933,11 @@
         </div>
         <div class="edit-macro-pill" style="background:var(--macro-protein-dim)">
           <span class="edit-macro-val" style="color:var(--macro-protein)">{Math.round((editCalc.proteins || 0) * 10)/10}g</span>
-          <span class="edit-macro-label">protein</span>
+          <span class="edit-macro-label">{$_('diary_ext.protein_2')}</span>
         </div>
         <div class="edit-macro-pill" style="background:var(--macro-carbs-dim)">
           <span class="edit-macro-val" style="color:var(--macro-carbs)">{Math.round((editCalc.carbohydrates || 0) * 10)/10}g</span>
-          <span class="edit-macro-label">carbs</span>
+          <span class="edit-macro-label">{$_('diary_ext.carbs_2')}</span>
         </div>
         <div class="edit-macro-pill" style="background:var(--macro-fat-dim)">
           <span class="edit-macro-val" style="color:var(--macro-fat)">{Math.round((editCalc.fat || 0) * 10)/10}g</span>
@@ -2957,8 +2957,8 @@
 <Dialog
   bind:open={showDeleteDialog}
   title={$_('diary.confirm.remove_item', { values: { name: actionItem?.name || $_('diary.confirm.remove_fallback') } })}
-  message="This will remove it from your diary."
-  confirmText="Remove"
+  message={$_('diary_ext.remove_diary')}
+  confirmText={$_('diary_ext.remove')}
   dangerous
   on:confirm={doDelete}
 />
@@ -2966,9 +2966,9 @@
 <!-- Multi-delete confirm dialog -->
 <Dialog
   bind:open={showMultiDeleteDialog}
-  title="Delete {selectedItems.size} item{selectedItems.size !== 1 ? 's' : ''}?"
-  message="This will permanently remove the selected items from your diary."
-  confirmText="Delete"
+  title={$_('diary_ext.delete_other', { values: { v0: selectedItems.size } })}
+  message={$_('diary_ext.permanently_remove_selected_items_diary')}
+  confirmText={$_('diary_ext.delete')}
   dangerous
   on:confirm={doDeleteSelected}
 />
@@ -2978,13 +2978,13 @@
   bind:open={showItemAction}
   title={actionItem?.name || ''}
   actions={[
-    { label: 'Edit',            icon: 'edit',          value: 'edit'        },
-    { label: 'Replace',         icon: 'find_replace',  value: 'replace'     },
-    { label: 'Move to Meal',    icon: 'swap_horiz',    value: 'move'        },
-    { label: 'Copy',            icon: 'content_copy',  value: 'copy_to'     },
-    { label: 'Select Multiple', icon: 'checklist',     value: 'select'      },
-    ...(_actionItemIsRecipe ? [{ label: 'Split Recipe', icon: 'call_split', value: 'split' }] : []),
-    { label: 'Delete',          icon: 'delete',        value: 'delete', danger: true },
+    { label: $_('diary_ext.edit_2'),            icon: 'edit',          value: 'edit'        },
+    { label: $_('diary_ext.replace'),         icon: 'find_replace',  value: 'replace'     },
+    { label: $_('diary_ext.move_meal'),    icon: 'swap_horiz',    value: 'move'        },
+    { label: $_('diary_ext.copy_3'),            icon: 'content_copy',  value: 'copy_to'     },
+    { label: $_('diary_ext.select_multiple'), icon: 'checklist',     value: 'select'      },
+    ...(_actionItemIsRecipe ? [{ label: $_('diary_ext.split_recipe'), icon: 'call_split', value: 'split' }] : []),
+    { label: $_('diary_ext.delete_2'),          icon: 'delete',        value: 'delete', danger: true },
   ]}
   on:select={onItemAction}
 />
@@ -2992,7 +2992,7 @@
 <!-- Move to meal action sheet -->
 <ActionSheet
   bind:open={showMoveToMeal}
-  title="Move to Meal"
+  title={$_('diary_ext.move_meal')}
   actions={meals.map((m, i) => ({ label: m, icon: mealIcon(m), value: i }))}
   on:select={moveItemToMeal}
 />
@@ -3005,12 +3005,12 @@
     bind:open={showMealAction}
     title={meals[actionMealIdx] + (_hasItems ? ` · ${_mealItems.length} item${_mealItems.length === 1 ? '' : 's'}` : ' · empty')}
     actions={_hasItems ? [
-      { label: 'Move Items to…', icon: 'swap_horiz',   value: 'move'      },
-      { label: 'Copy',           icon: 'content_copy', value: 'copy_to'   },
-      { label: 'Save as Meal…',  icon: 'bookmark_add', value: 'save_meal' },
-      { label: 'Clear All Items', icon: 'delete_sweep', value: 'clear', danger: true },
+      { label: $_('diary_ext.move_items'), icon: 'swap_horiz',   value: 'move'      },
+      { label: $_('diary_ext.copy_3'),           icon: 'content_copy', value: 'copy_to'   },
+      { label: $_('diary_ext.save_meal'),  icon: 'bookmark_add', value: 'save_meal' },
+      { label: $_('diary_ext.clear_all_items'), icon: 'delete_sweep', value: 'clear', danger: true },
     ] : [
-      { label: 'Add Food', icon: 'add', value: 'add' },
+      { label: $_('diary.add_food'), icon: 'add', value: 'add' },
     ]}
     on:select={(e) => {
       if (e.detail?.value === 'add') openAddFood(actionMealIdx);
@@ -3022,7 +3022,7 @@
 <!-- Meal target picker (for copy/move items to…) -->
 <ActionSheet
   bind:open={showMealTargetPicker}
-  title="Move to meal"
+  title={$_('diary_ext.move_meal_2')}
   actions={meals.map((m, i) => ({ label: m, icon: mealIcon(m), value: i }))}
   on:select={onMealTargetPick}
 />
@@ -3043,13 +3043,13 @@
     on:click={() => { if (!_sheetLock) showCopySheet = false; }} on:keydown={() => {}}>
     <div class="bs-sheet copy-date-sheet" on:click|stopPropagation on:keydown={() => {}}>
       <div class="sheet-handle"></div>
-      <p class="sheet-title">Copy "{copySourceName}" to…</p>
+      <p class="sheet-title">{$_('diary_ext.copy', { values: { v0: copySourceName } })}</p>
       <label class="copy-date-label">
-        <span>Date</span>
+        <span>{$_('diary_ext.date')}</span>
         <DateInput bind:value={copyDate} />
       </label>
       <label class="copy-date-label">
-        <span>Meal</span>
+        <span>{$_('diary_ext.meal')}</span>
         <select bind:value={copyMeal} class="select sel-sm" style="width:100%">
           {#each meals as m, i}
             <option value={i}>{m}</option>
@@ -3059,7 +3059,7 @@
       <div class="copy-date-actions">
         <button class="btn btn-ghost" on:click={() => showCopySheet = false} disabled={copyBusy}>{$_('diary_deep.cancel')}</button>
         <button class="btn btn-primary" on:click={onConfirmCopy} disabled={!copyDate || copyBusy}>
-          {copyBusy ? 'Copying…' : 'Copy'}
+          {copyBusy ? $_('diary_ext.copying') : $_('diary_ext.copy_2')}
         </button>
       </div>
     </div>
@@ -3070,8 +3070,8 @@
 <Dialog
   bind:open={showClearMealDialog}
   title={$_('diary.confirm.clear_all_meal', { values: { meal: actionMealIdx != null ? meals[actionMealIdx] : $_('diary.confirm.clear_all_fallback') } })}
-  message="This will remove every item in this meal from your diary for {$currentDate}. This can't be undone."
-  confirmText="Clear"
+  message={$_('diary_ext.remove_every_item_meal_diary', { values: { v0: $currentDate } })}
+  confirmText={$_('diary_ext.clear')}
   dangerous
   on:confirm={doClearMeal}
 />
@@ -3082,20 +3082,20 @@
     on:click={() => { if (!_sheetLock && !saveAsMealSaving) showSaveAsMeal = false; }} use:closeOnBack={() => { if (!saveAsMealSaving) showSaveAsMeal = false; }} on:keydown={() => {}}>
     <div class="bs-sheet copy-date-sheet" on:click|stopPropagation on:keydown={() => {}}>
       <div class="sheet-handle"></div>
-      <p class="sheet-title">Save {actionMealIdx != null ? meals[actionMealIdx] : 'meal'} to library</p>
+      <p class="sheet-title">{$_('diary_ext.save_library', { values: { v0: actionMealIdx != null ? meals[actionMealIdx] : $_('diary_ext.meal_2') } })}</p>
       <label class="copy-date-label">
         <span>{$_('diary_deep.meal_name')}</span>
         <input type="text" bind:value={saveAsMealName} bind:this={saveAsMealNameInput}
-          class="copy-date-input" placeholder="e.g. Usual breakfast" />
+          class="copy-date-input" placeholder={$_('diary_ext.e_g_usual_breakfast')} />
       </label>
       <p class="text-3 text-sm" style="margin:8px 0 0">
-        {#if actionMealIdx != null}{getMealItems(entry.items, actionMealIdx).length} item{getMealItems(entry.items, actionMealIdx).length === 1 ? '' : 's'} will be saved{/if}
+        {#if actionMealIdx != null}{$_('diary_ext.other_saved', { values: { v0: getMealItems(entry.items, actionMealIdx).length } })}{/if}
       </p>
       <div class="copy-date-actions">
         <button class="btn btn-ghost" disabled={saveAsMealSaving}
           on:click={() => showSaveAsMeal = false}>{$_('diary_deep.cancel')}</button>
         <button class="btn btn-primary" disabled={saveAsMealSaving || !saveAsMealName.trim()}
-          on:click={doSaveAsMeal}>{saveAsMealSaving ? 'Saving…' : 'Save'}</button>
+          on:click={doSaveAsMeal}>{saveAsMealSaving ? $_('diary_ext.saving_2') : $_('diary_ext.save')}</button>
       </div>
     </div>
   </div>
@@ -3120,7 +3120,7 @@
       <div class="sheet-handle"></div>
       <div class="sheet-header-row">
         <h3 class="sheet-title">{$_('diary_deep.body_stats')}</h3>
-        <button class="btn-icon sheet-close-btn" on:click={() => diaryShowBodyStats.set(false)} aria-label="Close" title="Close">
+        <button class="btn-icon sheet-close-btn" on:click={() => diaryShowBodyStats.set(false)} aria-label={$_('diary_ext.close')} title={$_('diary_ext.close')}>
           <span class="material-symbols-rounded">close</span>
         </button>
       </div>
@@ -3128,43 +3128,43 @@
       <div class="bs-sheet-body">
         <div class="bs-grid">
           {#if !($hiddenBodyStats||[]).includes('weight')}
-          <div><label class="form-label">Weight ({$weightUnit||'kg'})</label>
+          <div><label class="form-label">{$_('diary_ext.weight', { values: { v0: $weightUnit||'kg' } })}</label>
             <input class="input" type="text" inputmode="decimal" use:decimalInput bind:value={bodyStatsData.weight} bind:this={weightInput} /></div>
           {/if}
           {#if !($hiddenBodyStats||[]).includes('body_fat')}
-          <div><label class="form-label">Body Fat %</label>
+          <div><label class="form-label">{$_('wellness_ext.body_fat')}</label>
             <input class="input" type="text" inputmode="decimal" use:decimalInput max="100" bind:value={bodyStatsData.body_fat} /></div>
           {/if}
           {#if !($hiddenBodyStats||[]).includes('body_water')}
-          <div><label class="form-label">Body Water %</label>
+          <div><label class="form-label">{$_('body_stats_ext.body_water')}</label>
             <input class="input" type="text" inputmode="decimal" use:decimalInput max="100" bind:value={bodyStatsData.body_water} /></div>
           {/if}
           {#if !($hiddenBodyStats||[]).includes('neck')}
-          <div><label class="form-label">Neck ({$lengthUnit||'in'})</label>
+          <div><label class="form-label">{$_('diary_ext.neck', { values: { v0: $lengthUnit||'in' } })}</label>
             <input class="input" type="text" inputmode="decimal" use:decimalInput bind:value={bodyStatsData.neck} /></div>
           {/if}
           {#if !($hiddenBodyStats||[]).includes('waist')}
-          <div><label class="form-label">Waist ({$lengthUnit||'in'})</label>
+          <div><label class="form-label">{$_('diary_ext.waist', { values: { v0: $lengthUnit||'in' } })}</label>
             <input class="input" type="text" inputmode="decimal" use:decimalInput bind:value={bodyStatsData.waist} /></div>
           {/if}
           {#if !($hiddenBodyStats||[]).includes('hips')}
-          <div><label class="form-label">Hips ({$lengthUnit||'in'})</label>
+          <div><label class="form-label">{$_('diary_ext.hips', { values: { v0: $lengthUnit||'in' } })}</label>
             <input class="input" type="text" inputmode="decimal" use:decimalInput bind:value={bodyStatsData.hips} /></div>
           {/if}
           {#if !($hiddenBodyStats||[]).includes('chest')}
-          <div><label class="form-label">Chest ({$lengthUnit||'in'})</label>
+          <div><label class="form-label">{$_('diary_ext.chest', { values: { v0: $lengthUnit||'in' } })}</label>
             <input class="input" type="text" inputmode="decimal" use:decimalInput bind:value={bodyStatsData.chest} /></div>
           {/if}
           {#if !($hiddenBodyStats||[]).includes('thighs')}
-          <div><label class="form-label">Thighs ({$lengthUnit||'in'})</label>
+          <div><label class="form-label">{$_('diary_ext.thighs', { values: { v0: $lengthUnit||'in' } })}</label>
             <input class="input" type="text" inputmode="decimal" use:decimalInput bind:value={bodyStatsData.thighs} /></div>
           {/if}
           {#if !($hiddenBodyStats||[]).includes('biceps')}
-          <div><label class="form-label">Biceps ({$lengthUnit||'in'})</label>
+          <div><label class="form-label">{$_('diary_ext.biceps', { values: { v0: $lengthUnit||'in' } })}</label>
             <input class="input" type="text" inputmode="decimal" use:decimalInput bind:value={bodyStatsData.biceps} /></div>
           {/if}
           {#if !($hiddenBodyStats||[]).includes('calves')}
-          <div><label class="form-label">Calves ({$lengthUnit||'in'})</label>
+          <div><label class="form-label">{$_('diary_ext.calves', { values: { v0: $lengthUnit||'in' } })}</label>
             <input class="input" type="text" inputmode="decimal" use:decimalInput bind:value={bodyStatsData.calves} /></div>
           {/if}
         </div>
@@ -3188,7 +3188,7 @@
         <h3 class="sheet-title">{$_('diary_deep.nutrition_summary')}</h3>
         <div style="display:flex;align-items:center;gap:8px">
           <span class="text-3 text-sm">{formatDateSub($currentDate, $dateFormat)}</span>
-          <button class="btn-icon sheet-close-btn" on:click={() => diaryShowNutritionSummary.set(false)} aria-label="Close" title="Close">
+          <button class="btn-icon sheet-close-btn" on:click={() => diaryShowNutritionSummary.set(false)} aria-label={$_('diary_ext.close')} title={$_('diary_ext.close')}>
             <span class="material-symbols-rounded">close</span>
           </button>
         </div>
@@ -3205,8 +3205,8 @@
           <button
             class="ns-legend-toggle"
             on:click={() => macroLegendMode.set($macroLegendMode === 'grams' ? 'percent' : 'grams')}
-            aria-label="Toggle macro display between percent and grams"
-            title="Toggle percent / grams">
+            aria-label={$_('day_summary_widget_ext.toggle_macro_display_between_percent')}
+            title={$_('day_summary_widget_ext.toggle_percent_grams')}>
             <span class="ns-lt-opt" class:ns-lt-active={$macroLegendMode === 'percent'}>%</span>
             <span class="ns-lt-opt" class:ns-lt-active={$macroLegendMode === 'grams'}>g</span>
           </button>
@@ -3257,15 +3257,15 @@
             {#if isOpen && _nsContributors}
               <div class="ns-contrib" transition:slide={{ duration: 160 }}>
                 <div class="ns-contrib-head">
-                  {_nsContributors.allShown ? 'All Contributors' : 'Top Contributors'}
+                  {_nsContributors.allShown ? $_('diary_ext.all_contributors') : $_('diary_ext.top_contributors')}
                 </div>
                 {#if _nsContributors.visible.length === 0}
-                  <div class="ns-contrib-empty">No items contribute to this nutrient.</div>
+                  <div class="ns-contrib-empty">{$_('diary_ext.no_items_contribute_nutrient')}</div>
                 {:else}
                   {#each _nsContributors.visible as c}
                     <div class="ns-contrib-row">
                       <span class="ns-contrib-name">
-                        {c.name}{#if c.portion}<span class="ns-contrib-meta"> — {c.portion}</span>{/if}{#if c.isQuick}<span class="ns-contrib-meta"> (Quick entry)</span>{/if}
+                        {c.name}{#if c.portion}<span class="ns-contrib-meta"> — {c.portion}</span>{/if}{#if c.isQuick}<span class="ns-contrib-meta"> {$_('diary_ext.quick_entry')}</span>{/if}
                       </span>
                       <span class="ns-contrib-val">{(Math.round(c.value*10)/10).toLocaleString()} {n.unit}</span>
                     </div>
@@ -3275,14 +3275,14 @@
                          on:click|stopPropagation={() => _nsShowAll = true}
                          on:keydown|stopPropagation={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); _nsShowAll = true; } }}>
                       <span class="ns-contrib-name">
-                        + {_nsContributors.hiddenCount} more {_nsContributors.hiddenCount === 1 ? 'item' : 'items'}
-                        <span class="ns-contrib-meta">(tap to expand)</span>
+                        {$_('diary_ext.more', { values: { v0: _nsContributors.hiddenCount, v1: (_nsContributors.hiddenCount === 1 ? $_('diary_ext.item') : $_('diary_ext.items')) } })}
+                        <span class="ns-contrib-meta">{$_('diary_ext.tap_expand')}</span>
                       </span>
                       <span class="ns-contrib-val">{(Math.round(_nsContributors.hiddenSum*10)/10).toLocaleString()} {n.unit}</span>
                     </div>
                   {:else if _nsContributors.allShown && _nsContributors.visible.length > 5}
                     <button class="ns-contrib-collapse" on:click|stopPropagation={() => _nsShowAll = false}>
-                      Show top 5
+                      {$_('diary_ext.show_top')}
                     </button>
                   {/if}
                 {/if}
@@ -3327,7 +3327,7 @@
       {/each}
     </div>
     <div class="text-3 text-sm" style="text-align:center;padding:8px 0 4px">
-      {_mealTotalsItems.length} {_mealTotalsItems.length === 1 ? 'item' : 'items'}
+      {_mealTotalsItems.length} {_mealTotalsItems.length === 1 ? $_('diary_ext.item') : $_('diary_ext.items')}
     </div>
   </div>
 </Sheet>

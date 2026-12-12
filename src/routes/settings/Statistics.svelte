@@ -38,26 +38,26 @@
       key: n.id, label: n.label, group: 'nutrient',
     }));
     const bodyAll = [
-      { key:'weight', label:'Weight' }, { key:'neck', label:'Neck' }, { key:'waist', label:'Waist' },
-      { key:'hips', label:'Hips' }, { key:'chest', label:'Chest' }, { key:'thighs', label:'Thighs' },
-      { key:'biceps', label:'Biceps' }, { key:'calves', label:'Calves' },
-      { key:'body_fat', label:'Body Fat %' }, { key:'body_water', label:'Body Water %' },
+      { key:'weight', label:$_('goals_ext.weight') }, { key:'neck', label:$_('body_stats_widget_ext.neck') }, { key:'waist', label:$_('body_stats_widget_ext.waist') },
+      { key:'hips', label:$_('body_stats_widget_ext.hips') }, { key:'chest', label:$_('body_stats_widget_ext.chest') }, { key:'thighs', label:$_('body_stats_widget_ext.thighs') },
+      { key:'biceps', label:$_('body_stats_widget_ext.biceps') }, { key:'calves', label:$_('body_stats_widget_ext.calves') },
+      { key:'body_fat', label:$_('wellness_ext.body_fat') }, { key:'body_water', label:$_('body_stats_ext.body_water') },
     ].filter(b => !($hiddenBodyStats||[]).includes(b.key)).map(b => ({ ...b, group: 'body' }));
     const water = ($waterShowInStats ?? DB.getSetting('waterShowInStats', true))
-      ? [{ key: 'water', label: 'Water', group: 'water' }]
+      ? [{ key: 'water', label: $_('routes_statistics_ext.water'), group: 'water' }]
       : [];
     const hasWellness = $fitbitFamilyEnabled || $garminEnabled;
     const wellness = [
       ...(hasWellness ? [
-        ...(_wlVisibleForStats('steps')             ? [{ key:'wl_steps',  label:'Steps' }] : []),
-        ...(_wlVisibleForStats('active_minutes')    ? [{ key:'wl_active', label:'Active Minutes' }] : []),
-        ...(_wlVisibleForStats('sleep_duration_min')? [{ key:'wl_sleep',  label:'Sleep' }] : []),
-        ...(_wlVisibleForStats('resting_hr')        ? [{ key:'wl_rhr',    label:'Resting HR' }] : []),
+        ...(_wlVisibleForStats('steps')             ? [{ key:'wl_steps',  label:$_('routes_statistics_ext.steps') }] : []),
+        ...(_wlVisibleForStats('active_minutes')    ? [{ key:'wl_active', label:$_('goals_ext.active_minutes') }] : []),
+        ...(_wlVisibleForStats('sleep_duration_min')? [{ key:'wl_sleep',  label:$_('routes_statistics_ext.sleep') }] : []),
+        ...(_wlVisibleForStats('resting_hr')        ? [{ key:'wl_rhr',    label:$_('wellness_deep.resting_hr') }] : []),
         ...(_wlVisibleForStats('hrv_daily_rmssd')   ? [{ key:'wl_hrv',    label:'HRV' }] : []),
         ...(_wlVisibleForStats('spo2_avg')          ? [{ key:'wl_spo2',   label:'SpO2' }] : []),
       ] : []),
       ...(($withingsEnabled || $fitbitFamilyEnabled) && _wlVisibleForStats('muscle_mass_kg')
-        ? [{ key:'wl_muscle', label:'Muscle Mass' }] : []),
+        ? [{ key:'wl_muscle', label:$_('wellness_ext.muscle_mass') }] : []),
     ].map(w => ({ ...w, group: 'wellness' }));
     return [...nut, ...bodyAll, ...water, ...wellness];
   })();
@@ -124,21 +124,21 @@
 <div class="section-body">
 
   <!-- Group: Chart Options -->
-  <p class="settings-group-heading">Chart Options</p>
-  <p class="settings-group-sub">Default chart type and overlays applied across the Statistics page.</p>
+  <p class="settings-group-heading">{$_('routes_settings_statistics_ext.chart_options')}</p>
+  <p class="settings-group-sub">{$_('routes_settings_statistics_ext.default_chart_type_overlays_applied')}</p>
   <div class="card settings-card">
     <div class="setting-row">
       <span class="setting-label">{$_('settings_stats.default_chart')}</span>
       <div class="select-wrap" style="width:110px">
         <select class="select sel-sm" bind:value={statsChartType}>
-          <option value="bar">Bar</option>
-          <option value="line">Line</option>
+          <option value="bar">{$_('routes_settings_statistics_ext.bar')}</option>
+          <option value="line">{$_('routes_settings_statistics_ext.line')}</option>
         </select>
       </div>
     </div>
     <div class="setting-divider"></div>
     <div class="setting-row">
-      <div><span class="setting-label">Lock Y-Axis To Zero</span><div class="setting-desc">Body stats (weight, HRV, RHR, etc.) always auto-fit. This toggle applies to nutrient and counted-metric charts.</div></div>
+      <div><span class="setting-label">{$_('routes_settings_statistics_ext.lock_y_axis_zero')}</span><div class="setting-desc">{$_('routes_settings_statistics_ext.body_stats_weight_hrv_rhr')}</div></div>
       <Toggle checked={statsYZero} on:change={e => { statsYZero = e.detail; set('statsYZero', e.detail); }} />
     </div>
     <div class="setting-divider"></div>
@@ -151,7 +151,7 @@
     <div class="setting-row">
       <div>
         <span class="setting-label">{$_('settings_stats.include_today')}</span>
-        <div class="setting-desc">For cumulative metrics (calories, water, steps, etc.) today is partial until the day ends. Off by default — the chart looks cleaner. Statistics page also has an inline toggle for one-off overrides.</div>
+        <div class="setting-desc">{$_('routes_settings_statistics_ext.cumulative_metrics_calories_water_steps')}</div>
       </div>
       <Toggle checked={statsIncludeTodayLocal} on:change={e => { statsIncludeTodayLocal = e.detail; set('statsIncludeToday', e.detail); }} />
     </div>
@@ -159,7 +159,7 @@
     <div class="setting-row">
       <div>
         <span class="setting-label">{$_('settings_stats.show_empty_days')}</span>
-        <div class="setting-desc">Keep every date in the chart's range visible even when nothing was logged that day. Lets gaps in logging show up rather than collapsing into a denser chart that hides them. Applies to both bar and line charts.</div>
+        <div class="setting-desc">{$_('routes_settings_statistics_ext.keep_every_date_chart_s')}</div>
       </div>
       <Toggle checked={statsShowEmptyDaysLocal} on:change={e => { statsShowEmptyDaysLocal = e.detail; set('statsShowEmptyDays', e.detail); }} />
     </div>
@@ -190,7 +190,7 @@
       </div>
     {/each}
     {#if orderedStatsMetrics.length === 0}
-      <div class="setting-row"><span class="text-3 text-sm">No metrics available.</span></div>
+      <div class="setting-row"><span class="text-3 text-sm">{$_('routes_settings_statistics_ext.no_metrics_available')}</span></div>
     {/if}
   </div>
 </div>

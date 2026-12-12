@@ -119,8 +119,8 @@
     const diffDays = Math.round((target - today) / 86400000);
     const time = _fmtTime(d);
     if (diffDays === 0) return time;
-    if (diffDays === 1) return `Tomorrow ${time}`;
-    if (diffDays === -1) return `Yesterday ${time}`;
+    if (diffDays === 1) return $_('fasting_widget_ext.tomorrow', { values: { v0: time } });
+    if (diffDays === -1) return $_('fasting_widget_ext.yesterday', { values: { v0: time } });
     // Beyond ±1 day, render the date in the user's chosen format.
     const fmt = $dateFormat || 'natural';
     const m  = String(d.getMonth() + 1).padStart(2, '0');
@@ -136,17 +136,17 @@
 
   function _fmtAgo(ms) {
     const min = Math.floor(ms / 60000);
-    if (min < 60) return min <= 1 ? 'just now' : `${min}m ago`;
+    if (min < 60) return min <= 1 ? $_('sync.time.just_now') : $_('fasting_widget_ext.m_ago', { values: { v0: min } });
     const h = Math.floor(min / 60);
-    if (h < 24) return `${h}h ago`;
+    if (h < 24) return $_('fasting_widget_ext.h_ago', { values: { v0: h } });
     const d = Math.floor(h / 24);
-    return d === 1 ? 'yesterday' : `${d}d ago`;
+    return d === 1 ? 'yesterday' : $_('fasting_widget_ext.d_ago', { values: { v0: d } });
   }
 
   async function _onStart() {
     const hrs = _showCustom ? parseDecimal(_customHours) : _selectedHours;
     if (!Number.isFinite(hrs) || hrs <= 0) {
-      showError('Enter a goal between 1 and 168 hours.');
+      showError($_('fasting_widget_ext.enter_goal_between_hours'));
       return;
     }
     fastingDefaultHours.set(hrs);
@@ -157,8 +157,8 @@
 
   async function _onEnd() {
     const ok = await confirmDialog({
-      title: 'End your fast?',
-      message: `You've been fasting for ${_fmtElapsed($elapsedMs)}.`,
+      title: $_('fasting_widget_ext.end_fast'),
+      message: $_('fasting_widget_ext.you_ve_been_fasting', { values: { v0: _fmtElapsed($elapsedMs) } }),
       confirmText: 'End Fast',
     });
     if (!ok) return;
@@ -168,14 +168,14 @@
   function _saveCustomPreset() {
     const hrs = parseDecimal(_customHours);
     if (!Number.isFinite(hrs) || hrs <= 0 || hrs > 168) {
-      showError('Enter a valid goal between 1 and 168 hours.');
+      showError($_('fasting_widget_ext.enter_valid_goal_between_hours'));
       return;
     }
     const name = (_customName || `${hrs}h`).trim().slice(0, 20);
     const next = [...($fastingCustomPresets || []), { name, hours: hrs }].slice(-3);
     fastingCustomPresets.set(next);
     _customName = '';
-    showSuccess(`Saved "${name}" as a preset`);
+    showSuccess($_('fasting_widget_ext.saved_preset', { values: { v0: name } }));
   }
 
   async function _removeCustomPreset(idx) {
@@ -198,17 +198,17 @@
     const [yy, mm, dd] = _editStartDate.split('-').map(n => parseInt(n));
     const [hh, mi]     = _editStartTime.split(':').map(n => parseInt(n));
     const newStart = new Date(yy, mm - 1, dd, hh, mi, 0, 0);
-    if (isNaN(newStart.getTime())) { showError('Invalid date/time'); return; }
-    if (newStart.getTime() > Date.now()) { showError('Start time can\'t be in the future'); return; }
+    if (isNaN(newStart.getTime())) { showError($_('fasting_widget_ext.invalid_date_time')); return; }
+    if (newStart.getTime() > Date.now()) { showError($_('fasting_widget_ext.start_time_can_t_future')); return; }
     if (newStart.getTime() < Date.now() - 7 * 24 * 3600 * 1000) {
-      showError('Start time too far in the past (max 7 days ago)'); return;
+      showError($_('fasting_widget_ext.start_time_too_far_past')); return;
     }
     try {
       await NtApi.patch(`/api/fasts/${_active.id}`, { start_at: newStart.toISOString() });
       await loadFasting();
       _editingStart = false;
-      showSuccess('Start time updated');
-    } catch (e) { showError(e?.message || 'Could not update'); }
+      showSuccess($_('fasting_widget_ext.start_time_updated'));
+    } catch (e) { showError(e?.message || $_('fasting_widget_ext.could_not_update')); }
   }
 </script>
 
@@ -221,7 +221,7 @@
         <div class="fast-idle-title">{$_('fasting.start_fasting')}</div>
         {#if _lastFast}
           <div class="fast-last-hint">
-            Last fast: <strong>{_lastFastDuration.toFixed(1)}h</strong> · ended {_lastFastAgo}
+            {$_('fasting_widget_ext.last_fast')} <strong>{_lastFastDuration.toFixed(1)}h</strong> {$_('fasting_widget_ext.ended', { values: { v0: _lastFastAgo } })}
           </div>
         {/if}
         <div class="fast-idle-presets">
@@ -240,25 +240,25 @@
                   _removeCustomPreset(i);
                 }
               }}
-              title="Long-press to remove">
+              title={$_('fasting_widget_ext.long_press_remove')}>
               {p.name}
             </button>
           {/each}
           <button class="fast-preset" class:active={_showCustom}
             on:click={() => { _showCustom = true; if (!_customHours) _customHours = String(_selectedHours); }}>
-            Custom
+            {$_('fasting_widget_ext.custom')}
           </button>
         </div>
         {#if _showCustom}
           <div class="fast-custom" transition:slide={{ duration: 140 }}>
             <input class="input" type="text" inputmode="decimal" use:decimalInput bind:value={_customHours}
               placeholder={$_('fasting.hours_ph')} />
-            <span class="fast-custom-suffix">hours</span>
+            <span class="fast-custom-suffix">{$_('fasting_widget_ext.hours')}</span>
             {#if ($fastingCustomPresets || []).length < 3}
               <input class="input fast-custom-name" type="text" maxlength="20"
                 placeholder={$_('fasting.name_ph')} bind:value={_customName} />
               <button class="btn-icon fast-custom-save" on:click={_saveCustomPreset}
-                title="Save as preset" aria-label="Save as preset">
+                title={$_('fasting_widget_ext.save_preset')} aria-label={$_('fasting_widget_ext.save_preset')}>
                 <span class="material-symbols-rounded">bookmark_add</span>
               </button>
             {/if}
@@ -274,15 +274,15 @@
         <span class="material-symbols-rounded fast-icon">{_reached ? 'check_circle' : 'timer'}</span>
         <div class="fast-active-main">
           <div class="fast-active-title">
-            {_reached ? 'Goal Reached' : 'Fasting'} · <strong>{_fmtElapsed($elapsedMs)}</strong>
+            {_reached ? $_('fasting_widget_ext.goal_reached') : $_('fasting_widget_ext.fasting')} · <strong>{_fmtElapsed($elapsedMs)}</strong>
           </div>
           <div class="fast-active-meta">
             <button class="fast-edit-start" on:click={_openEditStart}
-              title="Edit start time" aria-label="Edit start time">
-              Started: {_fmtDateTime(_startedAt)}
+              title={$_('fasting_widget_ext.edit_start_time')} aria-label={$_('fasting_widget_ext.edit_start_time')}>
+              {$_('fasting_widget_ext.started', { values: { v0: _fmtDateTime(_startedAt) } })}
               <span class="material-symbols-rounded">edit</span>
             </button>
-            · Goal: {_active.goal_hours}h · Target: {_fmtDateTime(_targetEnd)}
+            {$_('fasting_widget_ext.goal_h_target', { values: { v0: _active.goal_hours, v1: _fmtDateTime(_targetEnd) } })}
           </div>
         </div>
         <button class="btn btn-secondary fast-end-btn" on:click={_onEnd}>{$_('fasting.end_fast')}</button>
@@ -298,7 +298,7 @@
           </div>
           <div class="fast-edit-actions">
             <button class="btn btn-secondary" on:click={() => _editingStart = false}>{$_('fasting.cancel')}</button>
-            <button class="btn btn-primary" on:click={_saveEditStart}>Save</button>
+            <button class="btn btn-primary" on:click={_saveEditStart}>{$_('body_stats_widget_ext.save')}</button>
           </div>
         </div>
       {/if}

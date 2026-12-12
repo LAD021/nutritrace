@@ -12,6 +12,7 @@
  */
 import { NUTRIMENTS } from './nutrition.js';
 import { FIXED_COLUMNS } from './food-import-template.js';
+import { i18nText } from './i18n-text.js';
 
 const NUTRIENT_IDS = new Set(NUTRIMENTS.map(n => n.id));
 
@@ -23,10 +24,10 @@ function _coerceNumber(v) {
 
 function _normalizeFood(raw, rowNum) {
   const name = (raw.name || '').toString().trim();
-  if (!name) return { ok: false, error: { row: rowNum, message: 'Missing required field: name', raw } };
+  if (!name) return { ok: false, error: { row: rowNum, message: i18nText('food-import-parse_ext.missing_required_field_name'), raw } };
 
   const calories = _coerceNumber(raw.nutrition?.calories ?? raw.calories);
-  if (calories == null) return { ok: false, error: { row: rowNum, message: 'Missing or invalid calories', raw } };
+  if (calories == null) return { ok: false, error: { row: rowNum, message: i18nText('food-import-parse_ext.missing_invalid_calories'), raw } };
 
   const nutrition = { calories };
   for (const n of NUTRIMENTS) {
@@ -54,17 +55,17 @@ export function parseJson(text) {
   try {
     data = JSON.parse(text);
   } catch (e) {
-    out.errors.push({ row: 0, message: `Invalid JSON: ${e.message}`, raw: null });
+    out.errors.push({ row: 0, message: i18nText('food-import-parse_ext.invalid_json', { values: { v0: e.message } }), raw: null });
     return out;
   }
   const foods = Array.isArray(data) ? data : Array.isArray(data?.foods) ? data.foods : null;
   if (!foods) {
-    out.errors.push({ row: 0, message: 'Expected an array of foods or { foods: [...] }', raw: data });
+    out.errors.push({ row: 0, message: i18nText('food-import-parse_ext.expected_array_foods'), raw: data });
     return out;
   }
   foods.forEach((raw, i) => {
     if (!raw || typeof raw !== 'object') {
-      out.errors.push({ row: i + 1, message: 'Row is not an object', raw });
+      out.errors.push({ row: i + 1, message: i18nText('food-import-parse_ext.row_not_object'), raw });
       return;
     }
     const r = _normalizeFood(raw, i + 1);
@@ -122,14 +123,14 @@ export function parseCsv(text) {
   const out = { valid: [], errors: [] };
   const lines = _splitCsvLines(text);
   if (lines.length < 2) {
-    out.errors.push({ row: 0, message: 'CSV must have a header row plus at least one data row', raw: null });
+    out.errors.push({ row: 0, message: i18nText('food-import-parse_ext.csv_must_have_header_row'), raw: null });
     return out;
   }
   const headers = _splitCsvRow(lines[0]).map(h => h.trim());
   const hasName = headers.includes('name');
   const hasCalories = headers.includes('calories');
   if (!hasName || !hasCalories) {
-    out.errors.push({ row: 0, message: `CSV header must include "name" and "calories" (got: ${headers.join(', ')})`, raw: headers });
+    out.errors.push({ row: 0, message: i18nText('food-import-parse_ext.csv_header_must_include_name', { values: { v0: headers.join(', ') } }), raw: headers });
     return out;
   }
   for (let i = 1; i < lines.length; i++) {

@@ -1,3 +1,5 @@
+import { i18nText } from './i18n-text.js';
+
 /**
  * Draft persistence for the FoodEditor + MealEditor forms.
  *

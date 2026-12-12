@@ -115,30 +115,30 @@
   }
   $: WELLNESS_METRICS = [
     ...(_hasWellness ? [
-      ...(_wlVisible('steps')             ? [{ value: 'wl_steps',  label: 'Steps',        unit: 'steps', apiSource: 'fitgarm', apiField: 'steps' }] : []),
-      ...(_wlVisible('active_minutes')    ? [{ value: 'wl_active', label: 'Active Min.',   unit: 'min',   apiSource: 'fitgarm', apiField: 'active_minutes' }] : []),
-      ...(_wlVisible('sleep_duration_min')? [{ value: 'wl_sleep',  label: 'Sleep',         unit: 'hr',    apiSource: 'fitgarm', apiField: 'sleep_duration_min', fmtVal: v => Math.round(v / 6) / 10 }] : []),
-      ...(_wlVisible('resting_hr')        ? [{ value: 'wl_rhr',    label: 'Resting HR',    unit: 'bpm',   apiSource: 'fitgarm', apiField: 'resting_hr' }] : []),
+      ...(_wlVisible('steps')             ? [{ value: 'wl_steps',  label: $_('routes_statistics_ext.steps'),        unit: 'steps', apiSource: 'fitgarm', apiField: 'steps' }] : []),
+      ...(_wlVisible('active_minutes')    ? [{ value: 'wl_active', label: $_('routes_statistics_ext.active_min'),   unit: 'min',   apiSource: 'fitgarm', apiField: 'active_minutes' }] : []),
+      ...(_wlVisible('sleep_duration_min')? [{ value: 'wl_sleep',  label: $_('routes_statistics_ext.sleep'),         unit: 'hr',    apiSource: 'fitgarm', apiField: 'sleep_duration_min', fmtVal: v => Math.round(v / 6) / 10 }] : []),
+      ...(_wlVisible('resting_hr')        ? [{ value: 'wl_rhr',    label: $_('wellness_deep.resting_hr'),    unit: 'bpm',   apiSource: 'fitgarm', apiField: 'resting_hr' }] : []),
       ...(_wlVisible('hrv_daily_rmssd')   ? [{ value: 'wl_hrv',    label: 'HRV',           unit: 'ms',    apiSource: 'fitgarm', apiField: 'hrv_daily_rmssd' }] : []),
       ...(_wlVisible('spo2_avg')          ? [{ value: 'wl_spo2',   label: 'SpO2',          unit: '%',     apiSource: 'fitgarm', apiField: 'spo2_avg' }] : []),
     ] : []),
     ...(($withingsEnabled || $fitbitFamilyEnabled) && _wlVisible('muscle_mass_kg') ? [
-      { value: 'wl_muscle', label: 'Muscle Mass',   unit: '',      apiSource: 'withings', apiField: 'muscle_mass_kg', isWeight: true },
+      { value: 'wl_muscle', label: $_('wellness_ext.muscle_mass'),   unit: '',      apiSource: 'withings', apiField: 'muscle_mass_kg', isWeight: true },
     ] : []),
   ];
 
   // All available metrics = NUTRIMENTS + body stats + wellness
   $: BODY_STATS = [
-    { value: 'weight',     label: 'Weight',     unit: $weightUnit || 'lb' },
-    { value: 'neck',       label: 'Neck',       unit: $lengthUnit || 'in' },
-    { value: 'waist',      label: 'Waist',      unit: $lengthUnit || 'in' },
-    { value: 'hips',       label: 'Hips',       unit: $lengthUnit || 'in' },
-    { value: 'chest',      label: 'Chest',      unit: $lengthUnit || 'in' },
-    { value: 'thighs',     label: 'Thighs',     unit: $lengthUnit || 'in' },
-    { value: 'biceps',     label: 'Biceps',     unit: $lengthUnit || 'in' },
-    { value: 'calves',     label: 'Calves',     unit: $lengthUnit || 'in' },
-    { value: 'body_fat',   label: 'Body Fat',   unit: '%'  },
-    { value: 'body_water', label: 'Body Water', unit: '%'  },
+    { value: 'weight',     label: $_('goals_ext.weight'),     unit: $weightUnit || 'lb' },
+    { value: 'neck',       label: $_('body_stats_widget_ext.neck'),       unit: $lengthUnit || 'in' },
+    { value: 'waist',      label: $_('body_stats_widget_ext.waist'),      unit: $lengthUnit || 'in' },
+    { value: 'hips',       label: $_('body_stats_widget_ext.hips'),       unit: $lengthUnit || 'in' },
+    { value: 'chest',      label: $_('body_stats_widget_ext.chest'),      unit: $lengthUnit || 'in' },
+    { value: 'thighs',     label: $_('body_stats_widget_ext.thighs'),     unit: $lengthUnit || 'in' },
+    { value: 'biceps',     label: $_('body_stats_widget_ext.biceps'),     unit: $lengthUnit || 'in' },
+    { value: 'calves',     label: $_('body_stats_widget_ext.calves'),     unit: $lengthUnit || 'in' },
+    { value: 'body_fat',   label: $_('goals_ext.body_fat'),   unit: '%'  },
+    { value: 'body_water', label: $_('wellness_ext.body_water'), unit: '%'  },
   ];
   // Metric identifier: nutriments use `.id`, everything else uses `.value`.
   // Coalesce so the ordering + hide stores work with a single string key.
@@ -146,7 +146,7 @@
   $: _rawMetrics = [
     ...NUTRIMENTS.filter(n => n.default),
     ...BODY_STATS.filter(s => !($hiddenBodyStats||[]).includes(s.value)),
-    ...(_waterShowInStats ? [{ value: 'water', label: 'Water', unit: _waterUnit }] : []),
+    ...(_waterShowInStats ? [{ value: 'water', label: $_('routes_statistics_ext.water'), unit: _waterUnit }] : []),
     ...WELLNESS_METRICS,
   ];
   // Apply the user's Statistics-specific hide list, then reorder by the
@@ -192,7 +192,7 @@
     { value: '90',  label: '3M'  },
     { value: '180', label: '6M'  },
     { value: '365', label: '1Y'  },
-    { value: 'all', label: 'All' },
+    { value: 'all', label: $_('routes_statistics_ext.all') },
   ];
 
   async function loadData() {
@@ -505,7 +505,7 @@
     if ($statsAvgLine && summary) {
       datasets.push({
         type: 'line',
-        label: 'Average',
+        label: $_('routes_statistics_ext.average'),
         data: displayData.map(() => summary.avg),
         borderColor: isDark ? 'rgba(255,193,7,0.7)' : 'rgba(217,119,6,0.7)',
         borderWidth: 1.5,
@@ -544,7 +544,7 @@
       const isAdaptiveOrDynamic = metric === 'calories' && ($calorieGoalMode === 'dynamic' || $calorieGoalMode === 'adaptive');
       datasets.push({
         type: 'line',
-        label: isAdaptiveOrDynamic ? 'Base Goal' : 'Goal',
+        label: isAdaptiveOrDynamic ? $_('routes_statistics_ext.base_goal') : $_('routes_statistics_ext.goal'),
         data: displayData.map(() => _goalVal),
         borderColor: isDark ? 'rgba(129,140,248,0.8)' : 'rgba(99,102,241,0.8)',
         borderWidth: 1.5,
@@ -568,7 +568,7 @@
         });
         datasets.push({
           type: 'line',
-          label: 'Trend',
+          label: $_('routes_statistics_ext.trend'),
           data: trendData,
           borderColor: isDark ? 'rgba(251,146,60,0.8)' : 'rgba(234,88,12,0.8)',
           borderWidth: 2,
@@ -743,10 +743,10 @@
       buckets[bucket].push({ ...m, _key: key });
     }
     const groups = [];
-    if (buckets.nutrient.length) groups.push({ label: 'Nutrition', metrics: buckets.nutrient });
-    if (buckets.body.length)     groups.push({ label: 'Body',      metrics: buckets.body });
-    if (buckets.water.length)    groups.push({ label: 'Water',     metrics: buckets.water });
-    if (buckets.wellness.length) groups.push({ label: 'Wellness',  metrics: buckets.wellness });
+    if (buckets.nutrient.length) groups.push({ label: $_('routes_statistics_ext.nutrition'), metrics: buckets.nutrient });
+    if (buckets.body.length)     groups.push({ label: $_('routes_statistics_ext.body'),      metrics: buckets.body });
+    if (buckets.water.length)    groups.push({ label: $_('routes_statistics_ext.water'),     metrics: buckets.water });
+    if (buckets.wellness.length) groups.push({ label: $_('routes_statistics_ext.wellness'),  metrics: buckets.wellness });
     return groups;
   })();
 
@@ -927,7 +927,7 @@
   }
 
   function fmtDate(iso) {
-    if (!iso) return 'Pick date';
+    if (!iso) return $_('statistics_ext.pick_date');
     return new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
   }
   function openCal(which) {
@@ -967,8 +967,8 @@
   <!-- Desktop left rail: grouped metric picker. Hidden on mobile; the
        horizontal metric-scroll below still owns metric selection there. -->
   <aside class="stats-left-rail">
-    <div class="stats-rail-heading">Metrics</div>
-    <input class="stats-rail-search" type="search" placeholder="Filter metrics…" bind:value={_railQuery} />
+    <div class="stats-rail-heading">{$_('routes_statistics_ext.metrics')}</div>
+    <input class="stats-rail-search" type="search" placeholder={$_('routes_statistics_ext.filter_metrics')} bind:value={_railQuery} />
     {#each groupedMetrics as g}
       {@const _filtered = g.metrics.filter(m => !_railQuery || foldText(m.label).includes(foldText(_railQuery)))}
       {#if _filtered.length}
@@ -1002,10 +1002,10 @@
           </button>
         {/each}
         <button class="range-btn" class:active={range === 'custom'} on:click={() => range = 'custom'}>
-          Custom
+          {$_('fasting_widget_ext.custom')}
         </button>
       </div>
-      <button class="chart-type-btn" title="Toggle chart type"
+      <button class="chart-type-btn" title={$_('routes_statistics_ext.toggle_chart_type')}
         on:click={() => statsChartType.set($statsChartType === 'bar' ? 'line' : 'bar')}>
         <span class="material-symbols-rounded" style="font-size:18px">
           {$statsChartType === 'bar' ? 'show_chart' : 'bar_chart'}
@@ -1081,7 +1081,7 @@
         <!-- CSV export lives on the chart itself so mobile and large-screen
              both get it. Was previously desktop-rail-only. -->
         <button class="chart-csv" type="button" on:click={_exportCsv}
-          title="Export CSV" aria-label="Export CSV">
+          title={$_('routes_statistics_ext.export_csv')} aria-label={$_('routes_statistics_ext.export_csv')}>
           <span class="material-symbols-rounded">download</span>
         </button>
       {/if}
@@ -1109,11 +1109,11 @@
                    the current metric — the loader re-runs via the metric
                    reactive at line ~647. -->
               <div class="stats-empty-alts text-3 text-sm">
-                Try
+                {$_('routes_statistics_ext.try')}
                 {#each _emptyAlternatives as alt, i}
                   <button class="stats-empty-alt-link" type="button" on:click={() => metric = alt}>{_altLabel(alt)}</button>{#if i < _emptyAlternatives.length - 2}, {:else if i === _emptyAlternatives.length - 2} or {/if}
                 {/each}
-                . You may have data there.
+                {$_('routes_statistics_ext.you_may_have_data_there')}
               </div>
             {/if}
           </div>
@@ -1146,7 +1146,7 @@
                   <div class="timeline-row">
                     <button class="timeline-date-link" type="button"
                       on:click={() => _drillIntoDate(row.date)}
-                      title={metric.startsWith('wl_') ? 'Open this day in Wellness' : 'Open this day in Diary'}
+                      title={metric.startsWith('wl_') ? $_('routes_statistics_ext.open_day_wellness') : $_('routes_statistics_ext.open_day_diary')}
                       aria-label={metric.startsWith('wl_') ? `Open Wellness for ${row.date}` : `Open Diary for ${row.date}`}>
                       {(() => {
                         const dt = new Date(row.date + 'T12:00:00');
@@ -1168,7 +1168,7 @@
                 <div class="timeline-row">
                   <button class="timeline-date-link" type="button"
                     on:click={() => _drillIntoDate(row.date)}
-                    title={metric.startsWith('wl_') ? 'Open this day in Wellness' : 'Open this day in Diary'}
+                    title={metric.startsWith('wl_') ? $_('routes_statistics_ext.open_day_wellness') : $_('routes_statistics_ext.open_day_diary')}
                     aria-label={metric.startsWith('wl_') ? `Open Wellness for ${row.date}` : `Open Diary for ${row.date}`}>
                     {(() => {
                       const dt = new Date(row.date + 'T12:00:00');
@@ -1196,7 +1196,7 @@
   </div>
   <!-- Desktop right rail: KPI stack + overlay toggles. Hidden on mobile. -->
   <aside class="stats-right-rail">
-    <div class="stats-rail-heading">Summary</div>
+    <div class="stats-rail-heading">{$_('routes_statistics_ext.summary')}</div>
     {#if summary}
       <div class="stats-rail-kpi">
         <span class="stats-rail-kpi-lbl">{$_('statistics_page.summary.average')}</span>
@@ -1226,7 +1226,7 @@
       {#if $diaryShowCompletion && completionStats && completionStats.total > 0}
         <!-- #207: adherence pulse; independent of the selected metric. -->
         <div class="stats-rail-kpi">
-          <span class="stats-rail-kpi-lbl" title="Days marked complete over the viewed range. Purely how consistently you closed the day, not whether goals were hit.">Marked complete</span>
+          <span class="stats-rail-kpi-lbl" title={$_('routes_statistics_ext.days_marked_complete_over_viewed')}>{$_('routes_statistics_ext.marked_complete')}</span>
           <span class="stats-rail-kpi-val">
             {completionStats.marked} / {completionStats.total}
             <span class="stats-rail-delta" class:good={completionStats.pct >= 70} class:neutral={completionStats.pct < 70}>
@@ -1241,7 +1241,7 @@
              goals (goal.min only) → up is good; else lower is good. -->
         {@const _tGood = _goalValReactive == null ? null : (_goalIsMin ? _trendDelta >= 0 : _trendDelta <= 0)}
         <div class="stats-rail-kpi">
-          <span class="stats-rail-kpi-lbl" title="Last 7-day average vs the previous 7 days. Deep trend analysis lives on the chart itself — this is the quick pulse.">Weekly trend</span>
+          <span class="stats-rail-kpi-lbl" title={$_('routes_statistics_ext.last_day_average_vs_previous')}>{$_('routes_statistics_ext.weekly_trend')}</span>
           <span class="stats-rail-kpi-val">
             <span class="stats-rail-delta"
               class:good={_tGood === true}
@@ -1256,21 +1256,21 @@
       <p class="stats-rail-empty text-3 text-sm">{$_('statistics_page.empty.no_data')}</p>
     {/if}
 
-    <div class="stats-rail-heading" style="margin-top:16px">Overlays</div>
+    <div class="stats-rail-heading" style="margin-top:16px">{$_('routes_statistics_ext.overlays')}</div>
     <label class="stats-rail-check">
       <input type="checkbox" checked={$statsAvgLine}
         on:change={(e) => statsAvgLine.set(e.currentTarget.checked)} />
-      <span>Average</span>
+      <span>{$_('routes_statistics_ext.average')}</span>
     </label>
     <label class="stats-rail-check">
       <input type="checkbox" checked={$statsGoalLine}
         on:change={(e) => statsGoalLine.set(e.currentTarget.checked)} />
-      <span>Goal</span>
+      <span>{$_('routes_statistics_ext.goal')}</span>
     </label>
     <label class="stats-rail-check">
       <input type="checkbox" checked={$statsTrendLine}
         on:change={(e) => statsTrendLine.set(e.currentTarget.checked)} />
-      <span>Trend</span>
+      <span>{$_('routes_statistics_ext.trend')}</span>
     </label>
     <!-- TODO: compare mode (#5) — needs loader refactor to accept a
          metric argument (loadSeries(metricId) → { labels, values }).
@@ -1288,10 +1288,10 @@
     on:click={() => showCalFor = null} on:keydown={() => {}}>
     <div class="stat-cal-sheet" on:click|stopPropagation on:keydown={() => {}}>
       <div class="sheet-handle"></div>
-      <div class="cal-title">{showCalFor === 'start' ? 'From' : 'To'} date</div>
+      <div class="cal-title">{$_('statistics_ext.date', { values: { v0: (showCalFor === 'start' ? $_('statistics_ext.text') : $_('statistics_ext.text_2')) } })}</div>
       <!-- Month / year nav -->
       <div class="dp-nav">
-        <button class="btn-icon dp-nav-btn" on:click={calPrevMonth} aria-label="Previous month" title="Previous month">
+        <button class="btn-icon dp-nav-btn" on:click={calPrevMonth} aria-label={$_('routes_statistics_ext.previous_month')} title={$_('routes_statistics_ext.previous_month')}>
           <span class="material-symbols-rounded">chevron_left</span>
         </button>
         <div class="dp-month-year">
@@ -1302,7 +1302,7 @@
             {calYear}<span class="material-symbols-rounded" style="font-size:14px;vertical-align:middle;margin-left:2px">{showYearPicker ? 'expand_less' : 'expand_more'}</span>
           </button>
         </div>
-        <button class="btn-icon dp-nav-btn" on:click={calNextMonth} aria-label="Next month" title="Next month">
+        <button class="btn-icon dp-nav-btn" on:click={calNextMonth} aria-label={$_('routes_statistics_ext.next_month')} title={$_('routes_statistics_ext.next_month')}>
           <span class="material-symbols-rounded">chevron_right</span>
         </button>
       </div>

@@ -998,6 +998,7 @@ import { NtApiNative } from './api-native.js';
 // Three modes: web (HTTP), native standalone (local SQLite), native server (cached).
 import { NtApiCached } from './api-cached.js';
 import { createOfflineApi } from './offline-api.js';
+import { i18nText } from './i18n-text.js';
 
 // The browser's API, wrapped so the diary keeps working without a connection
 // (#211). Built on first use, so a page that never calls the API never opens

@@ -1,3 +1,5 @@
+import { i18nText } from './i18n-text.js';
+
 /**
  * nutrition.js - Nutriment definitions and calculation utilities
  */
@@ -8,50 +10,50 @@
 // the shared NutritionFactsBox component (mirrors CookTrace).
 const NUTRIMENTS = [
   // Energy
-  { id: 'calories',      label: 'Calories',      unit: 'kcal', category: 'energy',  default: true,  bold: true,  dv: null },
-  { id: 'kilojoules',    label: 'Kilojoules',    unit: 'kJ',   category: 'energy',  default: false, bold: false, dv: null },
+  { id: 'calories',      get label() { return i18nText('nutrition_ext.calories_2'); },      unit: 'kcal', category: 'energy',  default: true,  bold: true,  dv: null },
+  { id: 'kilojoules',    get label() { return i18nText('nutrition_ext.kilojoules'); },    unit: 'kJ',   category: 'energy',  default: false, bold: false, dv: null },
   // Total Fat + sub-rows. `subOf` indicates the indented sub-row position
   // on the FDA Nutrition Facts label (Saturated Fat / Trans Fat / etc. are
   // indented under Total Fat). The FoodEditor renders these with extra
   // padding-left so the parent-child relationship is visible at a glance.
-  { id: 'fat',                 label: 'Fat',                 unit: 'g',    category: 'macro',   default: true,  bold: true,  dv: 78 },
-  { id: 'saturated-fat',       label: 'Saturated Fat',       unit: 'g',    category: 'macro',   default: true,  bold: false, dv: 20,   subOf: 'fat' },
-  { id: 'trans-fat',           label: 'Trans Fat',           unit: 'g',    category: 'macro',   default: false, bold: false, dv: null, subOf: 'fat' },
-  { id: 'polyunsaturated-fat', label: 'Polyunsaturated Fat', unit: 'g',    category: 'macro',   default: false, bold: false, dv: null, subOf: 'fat' },
-  { id: 'monounsaturated-fat', label: 'Monounsaturated Fat', unit: 'g',    category: 'macro',   default: false, bold: false, dv: null, subOf: 'fat' },
+  { id: 'fat',                 get label() { return i18nText('nutrition_ext.fat'); },                 unit: 'g',    category: 'macro',   default: true,  bold: true,  dv: 78 },
+  { id: 'saturated-fat',       get label() { return i18nText('nutrition_ext.saturated_fat'); },       unit: 'g',    category: 'macro',   default: true,  bold: false, dv: 20,   subOf: 'fat' },
+  { id: 'trans-fat',           get label() { return i18nText('nutrition_ext.trans_fat'); },           unit: 'g',    category: 'macro',   default: false, bold: false, dv: null, subOf: 'fat' },
+  { id: 'polyunsaturated-fat', get label() { return i18nText('nutrition_ext.polyunsaturated_fat'); }, unit: 'g',    category: 'macro',   default: false, bold: false, dv: null, subOf: 'fat' },
+  { id: 'monounsaturated-fat', get label() { return i18nText('nutrition_ext.monounsaturated_fat'); }, unit: 'g',    category: 'macro',   default: false, bold: false, dv: null, subOf: 'fat' },
   // Cholesterol & Sodium
-  { id: 'cholesterol',   label: 'Cholesterol',   unit: 'mg',   category: 'other',   default: false, bold: true,  dv: 300 },
-  { id: 'sodium',        label: 'Sodium',        unit: 'mg',   category: 'mineral', default: true,  bold: true,  dv: 2300 },
-  { id: 'salt',          label: 'Salt',          unit: 'g',    category: 'macro',   default: false, bold: false, dv: null },
+  { id: 'cholesterol',   get label() { return i18nText('nutrition_ext.cholesterol'); },   unit: 'mg',   category: 'other',   default: false, bold: true,  dv: 300 },
+  { id: 'sodium',        get label() { return i18nText('nutrition_ext.sodium'); },        unit: 'mg',   category: 'mineral', default: true,  bold: true,  dv: 2300 },
+  { id: 'salt',          get label() { return i18nText('nutrition_ext.salt'); },          unit: 'g',    category: 'macro',   default: false, bold: false, dv: null },
   // Total Carbohydrate + sub-rows
-  { id: 'carbohydrates', label: 'Carbs',         unit: 'g',    category: 'macro',   default: true,  bold: true,  dv: 275 },
-  { id: 'fiber',         label: 'Fiber',         unit: 'g',    category: 'macro',   default: true,  bold: false, dv: 28,   subOf: 'carbohydrates' },
-  { id: 'sugars',        label: 'Sugars',        unit: 'g',    category: 'macro',   default: true,  bold: false, dv: null, subOf: 'carbohydrates' },
-  { id: 'added-sugars',  label: 'Added Sugars',  unit: 'g',    category: 'macro',   default: true,  bold: false, dv: 50,   subOf: 'sugars' },
+  { id: 'carbohydrates', get label() { return i18nText('nutrition_ext.carbs'); },         unit: 'g',    category: 'macro',   default: true,  bold: true,  dv: 275 },
+  { id: 'fiber',         get label() { return i18nText('nutrition_ext.fiber'); },         unit: 'g',    category: 'macro',   default: true,  bold: false, dv: 28,   subOf: 'carbohydrates' },
+  { id: 'sugars',        get label() { return i18nText('nutrition_ext.sugars'); },        unit: 'g',    category: 'macro',   default: true,  bold: false, dv: null, subOf: 'carbohydrates' },
+  { id: 'added-sugars',  get label() { return i18nText('nutrition_ext.added_sugars'); },  unit: 'g',    category: 'macro',   default: true,  bold: false, dv: 50,   subOf: 'sugars' },
   // Protein
-  { id: 'proteins',      label: 'Protein',       unit: 'g',    category: 'macro',   default: true,  bold: true,  dv: 50 },
+  { id: 'proteins',      get label() { return i18nText('nutrition_ext.protein'); },       unit: 'g',    category: 'macro',   default: true,  bold: true,  dv: 50 },
   // Vitamins & Minerals (Nutrition Facts order)
-  { id: 'vitamin-d',     label: 'Vitamin D',     unit: 'mcg',  category: 'vitamin', default: true,  bold: false, dv: 20 },
-  { id: 'calcium',       label: 'Calcium',       unit: 'mg',   category: 'mineral', default: true,  bold: false, dv: 1300 },
-  { id: 'iron',          label: 'Iron',          unit: 'mg',   category: 'mineral', default: true,  bold: false, dv: 18 },
-  { id: 'potassium',     label: 'Potassium',     unit: 'mg',   category: 'mineral', default: true,  bold: false, dv: 4700 },
+  { id: 'vitamin-d',     get label() { return i18nText('nutrition_ext.vitamin_d'); },     unit: 'mcg',  category: 'vitamin', default: true,  bold: false, dv: 20 },
+  { id: 'calcium',       get label() { return i18nText('nutrition_ext.calcium'); },       unit: 'mg',   category: 'mineral', default: true,  bold: false, dv: 1300 },
+  { id: 'iron',          get label() { return i18nText('nutrition_ext.iron'); },          unit: 'mg',   category: 'mineral', default: true,  bold: false, dv: 18 },
+  { id: 'potassium',     get label() { return i18nText('nutrition_ext.potassium'); },     unit: 'mg',   category: 'mineral', default: true,  bold: false, dv: 4700 },
   // Additional vitamins
-  { id: 'vitamin-a',     label: 'Vitamin A',     unit: 'mcg',  category: 'vitamin', default: false, bold: false, dv: 900 },
-  { id: 'vitamin-c',     label: 'Vitamin C',     unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 90 },
-  { id: 'vitamin-e',     label: 'Vitamin E',     unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 15 },
-  { id: 'vitamin-k',     label: 'Vitamin K',     unit: 'mcg',  category: 'vitamin', default: false, bold: false, dv: 120 },
-  { id: 'b1',            label: 'Vitamin B1',    unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 1.2 },
-  { id: 'b2',            label: 'Vitamin B2',    unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 1.3 },
-  { id: 'b3',            label: 'Vitamin B3',    unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 16 },
-  { id: 'b6',            label: 'Vitamin B6',    unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 1.7 },
-  { id: 'b9',            label: 'Folate (B9)',   unit: 'mcg',  category: 'vitamin', default: false, bold: false, dv: 400 },
-  { id: 'b12',           label: 'Vitamin B12',   unit: 'mcg',  category: 'vitamin', default: false, bold: false, dv: 2.4 },
-  { id: 'magnesium',     label: 'Magnesium',     unit: 'mg',   category: 'mineral', default: false, bold: false, dv: 420 },
-  { id: 'zinc',          label: 'Zinc',          unit: 'mg',   category: 'mineral', default: false, bold: false, dv: 11 },
-  { id: 'phosphorus',    label: 'Phosphorus',    unit: 'mg',   category: 'mineral', default: false, bold: false, dv: 1250 },
+  { id: 'vitamin-a',     get label() { return i18nText('nutrition_ext.vitamin'); },     unit: 'mcg',  category: 'vitamin', default: false, bold: false, dv: 900 },
+  { id: 'vitamin-c',     get label() { return i18nText('nutrition_ext.vitamin_c'); },     unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 90 },
+  { id: 'vitamin-e',     get label() { return i18nText('nutrition_ext.vitamin_e'); },     unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 15 },
+  { id: 'vitamin-k',     get label() { return i18nText('nutrition_ext.vitamin_k'); },     unit: 'mcg',  category: 'vitamin', default: false, bold: false, dv: 120 },
+  { id: 'b1',            get label() { return i18nText('nutrition_ext.vitamin_b1'); },    unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 1.2 },
+  { id: 'b2',            get label() { return i18nText('nutrition_ext.vitamin_b2'); },    unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 1.3 },
+  { id: 'b3',            get label() { return i18nText('nutrition_ext.vitamin_b3'); },    unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 16 },
+  { id: 'b6',            get label() { return i18nText('nutrition_ext.vitamin_b6'); },    unit: 'mg',   category: 'vitamin', default: false, bold: false, dv: 1.7 },
+  { id: 'b9',            get label() { return i18nText('nutrition_ext.folate_b9'); },   unit: 'mcg',  category: 'vitamin', default: false, bold: false, dv: 400 },
+  { id: 'b12',           get label() { return i18nText('nutrition_ext.vitamin_b12'); },   unit: 'mcg',  category: 'vitamin', default: false, bold: false, dv: 2.4 },
+  { id: 'magnesium',     get label() { return i18nText('nutrition_ext.magnesium'); },     unit: 'mg',   category: 'mineral', default: false, bold: false, dv: 420 },
+  { id: 'zinc',          get label() { return i18nText('nutrition_ext.zinc'); },          unit: 'mg',   category: 'mineral', default: false, bold: false, dv: 11 },
+  { id: 'phosphorus',    get label() { return i18nText('nutrition_ext.phosphorus'); },    unit: 'mg',   category: 'mineral', default: false, bold: false, dv: 1250 },
   // Other
-  { id: 'caffeine',      label: 'Caffeine',      unit: 'mg',   category: 'other',   default: false, bold: false, dv: null },
-  { id: 'alcohol',       label: 'Alcohol',       unit: 'g',    category: 'other',   default: false, bold: false, dv: null },
+  { id: 'caffeine',      get label() { return i18nText('nutrition_ext.caffeine'); },      unit: 'mg',   category: 'other',   default: false, bold: false, dv: null },
+  { id: 'alcohol',       get label() { return i18nText('nutrition_ext.alcohol'); },       unit: 'g',    category: 'other',   default: false, bold: false, dv: null },
 ];
 
 // Default visible set — matches NUTRIMENTS rows flagged default:true.
@@ -81,7 +83,7 @@ export function isDerived(nutrition, id) {
 /** "Calories" or "Energy" — the row label used in the Nutrition Facts
  *  box. EU/AU users on kJ see "Energy". */
 export function energyLabel(unit) {
-  return unit === 'kJ' ? 'Energy' : 'Calories';
+  return unit === 'kJ' ? i18nText('nutrition_ext.energy') : i18nText('nutrition_ext.calories');
 }
 
 /** "kcal" or "kJ" — the unit suffix shown next to the value. */

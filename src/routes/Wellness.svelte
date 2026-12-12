@@ -22,41 +22,41 @@
   // when their only source integration is disabled.
   const ALL_METRICS = [
     // Activity — both Fitbit and Garmin
-    { id: 'steps',            label: 'Steps',             unit: 'steps', group: 'activity', icon: 'directions_walk',       fmt: v => Math.round(v).toLocaleString(),  sources: ['fitbit','garmin'], desc: 'Total steps taken today.' },
-    { id: 'distance_km',      label: 'Distance',          unit: '',      group: 'activity', icon: 'straighten',            fmt: null,                                  sources: ['fitbit','garmin'], desc: 'Total distance covered today.' },
-    { id: 'floors',           label: 'Floors Climbed',    unit: 'floors',group: 'activity', icon: 'stairs',                fmt: v => Math.round(v),                   sources: ['fitbit','garmin'], desc: 'Floors climbed based on elevation gain detected by your device.' },
-    { id: 'active_minutes',   label: 'Active Minutes',    unit: 'min',   group: 'activity', icon: 'timer',                 fmt: v => Math.round(v),                   sources: ['fitbit','garmin'], desc: 'Time spent at a moderate or higher activity level.' },
-    { id: 'calories_out',     label: 'Calories Burned',   unit: 'kcal',  group: 'activity', icon: 'local_fire_department', fmt: v => Math.round(v).toLocaleString(),  sources: ['fitbit','garmin'], desc: 'Total calories burned including your resting metabolic rate.' },
+    { id: 'steps',            label: $_('routes_statistics_ext.steps'),             unit: 'steps', group: 'activity', icon: 'directions_walk',       fmt: v => Math.round(v).toLocaleString(),  sources: ['fitbit','garmin'], desc: $_('wellness_ext.total_steps_taken_today') },
+    { id: 'distance_km',      label: $_('wellness_ext.distance'),          unit: '',      group: 'activity', icon: 'straighten',            fmt: null,                                  sources: ['fitbit','garmin'], desc: $_('wellness_ext.total_distance_covered_today') },
+    { id: 'floors',           label: $_('goals_ext.floors_climbed'),    unit: 'floors',group: 'activity', icon: 'stairs',                fmt: v => Math.round(v),                   sources: ['fitbit','garmin'], desc: $_('wellness_ext.floors_climbed_based_elevation_gain') },
+    { id: 'active_minutes',   label: $_('goals_ext.active_minutes'),    unit: 'min',   group: 'activity', icon: 'timer',                 fmt: v => Math.round(v),                   sources: ['fitbit','garmin'], desc: $_('wellness_ext.time_spent_moderate_higher_activity') },
+    { id: 'calories_out',     label: $_('diary.activity.field_kcal'),   unit: 'kcal',  group: 'activity', icon: 'local_fire_department', fmt: v => Math.round(v).toLocaleString(),  sources: ['fitbit','garmin'], desc: $_('wellness_ext.total_calories_burned_including_resting') },
     // Activity — Fitbit only
-    { id: 'active_zone_minutes', label: 'Active Zone Min', unit: 'min',  group: 'activity', icon: 'local_fire_department', fmt: v => Math.round(v), sources: ['fitbit'], desc: 'Minutes spent in Fat Burn, Cardio, or Peak heart rate zones — counts double for Cardio and Peak.' },
+    { id: 'active_zone_minutes', label: $_('wellness_ext.active_zone_min'), unit: 'min',  group: 'activity', icon: 'local_fire_department', fmt: v => Math.round(v), sources: ['fitbit'], desc: $_('wellness_ext.minutes_spent_fat_burn_cardio') },
     // Activity — Garmin only
-    { id: 'moderate_intensity_min', label: 'Moderate Intensity', unit: 'min', group: 'activity', icon: 'directions_run', fmt: v => Math.round(v), sources: ['garmin'], desc: 'Time at moderate intensity (brisk walking, light cycling). WHO recommends 150–300 min/week.' },
-    { id: 'vigorous_intensity_min', label: 'Vigorous Intensity', unit: 'min', group: 'activity', icon: 'sprint',         fmt: v => Math.round(v), sources: ['garmin'], desc: 'Time at high intensity (running, hard effort). Counts double toward weekly activity targets.' },
+    { id: 'moderate_intensity_min', label: $_('wellness_ext.moderate_intensity'), unit: 'min', group: 'activity', icon: 'directions_run', fmt: v => Math.round(v), sources: ['garmin'], desc: $_('wellness_ext.time_moderate_intensity_brisk_walking') },
+    { id: 'vigorous_intensity_min', label: $_('wellness_ext.vigorous_intensity'), unit: 'min', group: 'activity', icon: 'sprint',         fmt: v => Math.round(v), sources: ['garmin'], desc: $_('wellness_ext.time_high_intensity_running_hard') },
     // Sleep — both
-    { id: 'sleep_duration_min', label: 'Sleep Duration', unit: '',     group: 'sleep', icon: 'bedtime',               fmt: null,               sources: ['fitbit','garmin'], desc: 'Total time asleep last night. Adults generally need 7–9 hours.' },
-    { id: 'sleep_deep_min',     label: 'Deep Sleep',     unit: 'min',  group: 'sleep', icon: 'nights_stay',           fmt: v => Math.round(v), sources: ['fitbit','garmin'], desc: 'Deep (slow-wave) sleep — the most restorative stage. Critical for physical recovery and immune function.' },
-    { id: 'sleep_light_min',    label: 'Light Sleep',    unit: 'min',  group: 'sleep', icon: 'cloud',                 fmt: v => Math.round(v), sources: ['fitbit','garmin'], desc: 'Light sleep is the transition between wakefulness and deeper stages. Makes up the majority of most sleep cycles.' },
-    { id: 'sleep_rem_min',      label: 'REM Sleep',      unit: 'min',  group: 'sleep', icon: 'psychology',            fmt: v => Math.round(v), sources: ['fitbit','garmin'], desc: 'REM sleep supports memory consolidation, learning, and emotional regulation. Increases in later sleep cycles.' },
-    { id: 'sleep_wake_min',     label: 'Awake',          unit: 'min',  group: 'sleep', icon: 'wb_twilight',           fmt: v => Math.round(v), sources: ['fitbit','garmin'], desc: 'Time spent awake or restless during the night. Brief awakenings are normal; frequent ones may signal poor sleep quality.' },
+    { id: 'sleep_duration_min', label: $_('goals_ext.sleep_duration'), unit: '',     group: 'sleep', icon: 'bedtime',               fmt: null,               sources: ['fitbit','garmin'], desc: $_('wellness_ext.total_time_asleep_last_night') },
+    { id: 'sleep_deep_min',     label: $_('wellness_ext.deep_sleep'),     unit: 'min',  group: 'sleep', icon: 'nights_stay',           fmt: v => Math.round(v), sources: ['fitbit','garmin'], desc: $_('wellness_ext.deep_slow_wave_sleep_most') },
+    { id: 'sleep_light_min',    label: $_('wellness_ext.light_sleep'),    unit: 'min',  group: 'sleep', icon: 'cloud',                 fmt: v => Math.round(v), sources: ['fitbit','garmin'], desc: $_('wellness_ext.light_sleep_transition_between_wakefulness') },
+    { id: 'sleep_rem_min',      label: $_('wellness_ext.rem_sleep'),      unit: 'min',  group: 'sleep', icon: 'psychology',            fmt: v => Math.round(v), sources: ['fitbit','garmin'], desc: $_('wellness_ext.rem_sleep_supports_memory_consolidation') },
+    { id: 'sleep_wake_min',     label: $_('wellness_ext.awake_2'),          unit: 'min',  group: 'sleep', icon: 'wb_twilight',           fmt: v => Math.round(v), sources: ['fitbit','garmin'], desc: $_('wellness_ext.time_spent_awake_restless_during') },
     // Sleep — Fitbit only
-    { id: 'sleep_efficiency',   label: 'Sleep Efficiency', unit: '%',  group: 'sleep', icon: 'battery_charging_full', fmt: v => v.toFixed(0),  sources: ['fitbit'], desc: 'Percentage of time in bed actually spent asleep. Above 85% is generally considered good.' },
+    { id: 'sleep_efficiency',   label: $_('goals_ext.sleep_efficiency'), unit: '%',  group: 'sleep', icon: 'battery_charging_full', fmt: v => v.toFixed(0),  sources: ['fitbit'], desc: $_('wellness_ext.percentage_time_bed_actually_spent') },
     // Sleep — Garmin (device-measured); Fitbit (estimated from stages + SpO2 + HRV)
-    { id: 'sleep_score',        label: 'Sleep Score',    unit: '/100', group: 'sleep', icon: 'star',                  fmt: v => Math.round(v), sources: ['fitbit','garmin'], desc: 'Overall sleep quality score out of 100. Factors in duration, sleep stage balance, SpO2, and HRV.' },
+    { id: 'sleep_score',        label: $_('wellness_ext.sleep_score'),    unit: '/100', group: 'sleep', icon: 'star',                  fmt: v => Math.round(v), sources: ['fitbit','garmin'], desc: $_('wellness_ext.overall_sleep_quality_score_out') },
     // Sleep Quality (Fitbit Public Preview Sleep Score redesign).
     // Order: Time to Sound Sleep, Sound Sleep, Restlessness, Interruptions.
     // Full Awakenings count is folded into the Interruptions card display
     // ("X min · N moments") rather than its own tile.
-    { id: 'sleep_time_to_fall_asleep_min', label: 'Time to Sound Sleep', unit: 'min', group: 'sleep_quality', icon: 'snooze',           fmt: v => Math.round(v), sources: ['fitbit'], desc: 'How long it took to settle into deep sleep after first falling asleep. Lower is generally better.' },
-    { id: 'sleep_sound_sleep_min',         label: 'Sound Sleep',          unit: '',    group: 'sleep_quality', icon: 'self_improvement', fmt: v => { const h = Math.floor(v / 60); const m = Math.round(v % 60); return h ? `${h}h ${m}m` : `${m}m`; }, sources: ['fitbit'], desc: 'Longest stretch of uninterrupted sleep (LIGHT, DEEP, and REM with no wake events). Approximation of Fitbit\'s Sound Sleep metric — Fitbit\'s exact algorithm is proprietary and may use motion data the API does not expose.' },
-    { id: 'sleep_restlessness_min',        label: 'Restlessness',         unit: 'min', group: 'sleep_quality', icon: 'vibration',        fmt: v => Math.round(v), sources: ['fitbit'], desc: 'Brief stirring during the night — short AWAKE segments under 5 minutes. Approximation of Fitbit\'s Restlessness metric, which also incorporates motion data the API does not expose.' },
-    { id: 'sleep_interruptions_min',       label: 'Interruptions',        unit: 'min', group: 'sleep_quality', icon: 'pause_circle',     fmt: v => Math.round(v), sources: ['fitbit'], desc: 'Wake events of 5 minutes or longer that you\'re likely to remember. Card shows total minutes and the count of awakenings.' },
+    { id: 'sleep_time_to_fall_asleep_min', label: $_('wellness_ext.time_sound_sleep'), unit: 'min', group: 'sleep_quality', icon: 'snooze',           fmt: v => Math.round(v), sources: ['fitbit'], desc: $_('wellness_ext.how_long_took_settle_into') },
+    { id: 'sleep_sound_sleep_min',         label: $_('wellness_ext.sound_sleep'),          unit: '',    group: 'sleep_quality', icon: 'self_improvement', fmt: v => { const h = Math.floor(v / 60); const m = Math.round(v % 60); return h ? `${h}h ${m}m` : `${m}m`; }, sources: ['fitbit'], desc: $_('wellness_ext.longest_stretch_uninterrupted_sleep_light') },
+    { id: 'sleep_restlessness_min',        label: $_('wellness_ext.restlessness'),         unit: 'min', group: 'sleep_quality', icon: 'vibration',        fmt: v => Math.round(v), sources: ['fitbit'], desc: $_('wellness_ext.brief_stirring_during_night_short') },
+    { id: 'sleep_interruptions_min',       label: $_('wellness_ext.interruptions'),        unit: 'min', group: 'sleep_quality', icon: 'pause_circle',     fmt: v => Math.round(v), sources: ['fitbit'], desc: $_('wellness_ext.wake_events_minutes_longer_you') },
     // sleep_full_awakenings stays in the dataset (for chart plotting if the
     // user adds it in Statistics) but doesn't render as its own card —
     // pulled into the Interruptions card subtitle instead. Hidden via
     // `hideTile: true` so the metric grid skips it.
-    { id: 'sleep_full_awakenings',         label: 'Full Awakenings',      unit: '',    group: 'sleep_quality', icon: 'notifications_active', fmt: v => Math.round(v), sources: ['fitbit'], desc: 'Number of distinct wake events of 5 minutes or longer. Shown alongside Interruptions on the same card.', hideTile: true },
+    { id: 'sleep_full_awakenings',         label: $_('wellness_ext.full_awakenings'),      unit: '',    group: 'sleep_quality', icon: 'notifications_active', fmt: v => Math.round(v), sources: ['fitbit'], desc: $_('wellness_ext.number_distinct_wake_events_minutes'), hideTile: true },
     // Heart — both
-    { id: 'resting_hr',        label: 'Resting Heart Rate', unit: 'bpm',  group: 'heart', icon: 'favorite',       fmt: v => Math.round(v), sources: ['fitbit','garmin'], desc: 'Heart rate when fully at rest. Lower is generally better — a downward trend over time reflects improving cardiovascular fitness.' },
+    { id: 'resting_hr',        label: $_('wellness_ext.resting_heart_rate'), unit: 'bpm',  group: 'heart', icon: 'favorite',       fmt: v => Math.round(v), sources: ['fitbit','garmin'], desc: $_('wellness_ext.heart_rate_fully_rest_lower') },
     // #205: Health Connect ingests a daily avg_heart_rate that had no card
     // definition, so the metric silently existed in the local DB without a
     // Wellness surface. Distinct from Resting Heart Rate (fully at rest) so
@@ -69,15 +69,15 @@
     // the Heart tab filter below so the card appears only on days a value
     // exists. When Fitbit / Garmin start writing daily avg_heart_rate, drop
     // the flag and the card behaves like every other metric.
-    { id: 'avg_heart_rate',    label: 'Average Heart Rate', unit: 'bpm',  group: 'heart', icon: 'monitor_heart',  fmt: v => Math.round(v), sources: ['fitbit','garmin'], hideIfEmpty: true, desc: 'Average heart rate across the day from your wearable. Rises with activity, stress, and elevated body temperature; useful for spotting an unusually high or low day at a glance.' },
-    { id: 'spo2_avg',          label: 'SpO2',               unit: '%',    group: 'heart', icon: 'water_drop',     fmt: v => v.toFixed(1),  sources: ['fitbit','garmin'], desc: 'Blood oxygen saturation measured overnight. Healthy range is typically 95–100%. Dips below 90% may indicate sleep apnea.' },
-    { id: 'respiratory_rate',  label: 'Respiratory Rate',   unit: 'brpm', group: 'heart', icon: 'air',            fmt: v => v.toFixed(1),  sources: ['fitbit','garmin'], desc: 'Average breaths per minute during sleep. Normal adult range is 12–20 breaths/min. Elevated values may signal illness or stress.' },
-    { id: 'hrv_daily_rmssd',   label: 'HRV (RMSSD)',        unit: 'ms',   group: 'heart', icon: 'monitor_heart',  fmt: v => v.toFixed(1),  sources: ['fitbit','garmin'], desc: 'Heart rate variability — the variation between heartbeats. Higher values indicate better recovery and autonomic nervous system balance.' },
+    { id: 'avg_heart_rate',    label: $_('wellness_ext.average_heart_rate'), unit: 'bpm',  group: 'heart', icon: 'monitor_heart',  fmt: v => Math.round(v), sources: ['fitbit','garmin'], hideIfEmpty: true, desc: $_('wellness_ext.average_heart_rate_across_day') },
+    { id: 'spo2_avg',          label: 'SpO2',               unit: '%',    group: 'heart', icon: 'water_drop',     fmt: v => v.toFixed(1),  sources: ['fitbit','garmin'], desc: $_('wellness_ext.blood_oxygen_saturation_measured_overnight') },
+    { id: 'respiratory_rate',  label: $_('wellness_ext.respiratory_rate'),   unit: 'brpm', group: 'heart', icon: 'air',            fmt: v => v.toFixed(1),  sources: ['fitbit','garmin'], desc: $_('wellness_ext.average_breaths_per_minute_during') },
+    { id: 'hrv_daily_rmssd',   label: $_('goals_ext.hrv_rmssd'),        unit: 'ms',   group: 'heart', icon: 'monitor_heart',  fmt: v => v.toFixed(1),  sources: ['fitbit','garmin'], desc: $_('wellness_ext.heart_rate_variability_variation_between') },
     // Heart — Fitbit only
-    { id: 'skin_temp_variation', label: 'Skin Temp Var.', unit: '',     group: 'heart', icon: 'thermometer',    fmt: null, sources: ['fitbit'], desc: 'Nightly skin temperature variation from your personal baseline. Elevated readings can indicate illness or hormonal changes.' },
-    { id: 'vo2_max',             label: 'Cardio Fitness',  unit: '',     group: 'heart', icon: 'fitness_center', fmt: v => v.toFixed(1),  sources: ['fitbit'], desc: 'Estimated VO₂ Max — the maximum oxygen your body can use during exercise. Fitbit shows this as a range (e.g. 39–43 mL/kg/min). A key indicator of long-term cardiovascular health.' },
+    { id: 'skin_temp_variation', label: $_('wellness_ext.skin_temp_var'), unit: '',     group: 'heart', icon: 'thermometer',    fmt: null, sources: ['fitbit'], desc: $_('wellness_ext.nightly_skin_temperature_variation_personal') },
+    { id: 'vo2_max',             label: $_('wellness_ext.cardio_fitness'),  unit: '',     group: 'heart', icon: 'fitness_center', fmt: v => v.toFixed(1),  sources: ['fitbit'], desc: $_('wellness_ext.estimated_vo_max_maximum_oxygen') },
     // Heart — Garmin only
-    { id: 'max_hr',           label: 'Max Heart Rate',     unit: 'bpm',       group: 'heart', icon: 'favorite',       fmt: v => Math.round(v), sources: ['garmin'], desc: 'Highest heart rate recorded during the day. Useful for tracking workout intensity and your true max effort.' },
+    { id: 'max_hr',           label: $_('wellness_ext.max_heart_rate'),     unit: 'bpm',       group: 'heart', icon: 'favorite',       fmt: v => Math.round(v), sources: ['garmin'], desc: $_('wellness_ext.highest_heart_rate_recorded_during') },
   ];
 
   // Returns true if at least one of this metric's source integrations is
@@ -212,15 +212,15 @@
   function _fmtRelative(ms, _tick) {
     if (!ms) return '';
     const s = Math.floor((Date.now() - ms) / 1000);
-    if (s < 30) return 'just now';
-    if (s < 60) return `${s}s ago`;
+    if (s < 30) return $_('sync.time.just_now');
+    if (s < 60) return $_('wellness_ext.s_ago', { values: { v0: s } });
     const m = Math.floor(s / 60);
-    if (m < 60) return `${m}m ago`;
+    if (m < 60) return $_('wellness_ext.m_ago', { values: { v0: m } });
     const h = Math.floor(m / 60);
-    if (h < 24) return `${h}h ago`;
+    if (h < 24) return $_('fasting_widget_ext.h_ago', { values: { v0: h } });
     const d = Math.floor(h / 24);
     if (d === 1) return 'yesterday';
-    if (d < 7) return `${d}d ago`;
+    if (d < 7) return $_('wellness_ext.d_ago', { values: { v0: d } });
     return new Date(ms).toLocaleDateString();
   }
   // ── Unit helpers ───────────────────────────────────────────────────────────
@@ -279,28 +279,28 @@
 
   // ── Withings metric definitions ───────────────────────────────────────────
   const BODY_METRICS = [
-    { id: 'weight_kg',     label: 'Weight',       unit: '', icon: 'monitor_weight',   fmt: null, desc: 'Current body weight from your scale.' },
-    { id: 'body_fat_pct',  label: 'Body Fat',     unit: '%', icon: 'percent',          fmt: v => v.toFixed(1), desc: 'Percentage of total body weight that is fat tissue. Healthy ranges vary by age and sex.' },
-    { id: 'muscle_mass_kg',label: 'Muscle Mass',  unit: '', icon: 'fitness_center',   fmt: null, desc: 'Total skeletal muscle mass. Higher values indicate better strength and metabolic health.' },
-    { id: 'bone_mass_kg',  label: 'Bone Mass',    unit: '', icon: 'emergency',         fmt: v => v.toFixed(2), desc: 'Estimated bone mineral content. Stable values are normal; significant drops may warrant discussion with your doctor.' },
-    { id: 'body_water_pct',label: 'Body Water',   unit: '', icon: 'water_drop',       fmt: null, desc: 'Total body water as a percentage of weight. Normal range is 45–65% depending on age and sex.' },
-    { id: 'lean_mass_kg',            label: 'Lean Mass',            unit: '', icon: 'person',           fmt: null, desc: 'Everything except fat — includes muscle, bone, organs, and water.' },
-    { id: 'fat_mass_kg',             label: 'Fat Mass',             unit: '', icon: 'scale',            fmt: null, desc: 'Total fat tissue weight. Tracking trends is more useful than individual readings.' },
-    { id: 'visceral_fat',            label: 'Visceral Fat',         unit: '', icon: 'favorite_border',  fmt: v => v.toFixed(1), desc: 'Fat stored around internal organs. Higher levels are linked to increased metabolic and cardiovascular risk.' },
-    { id: 'visceral_fat_index',      label: 'Visceral Fat Index',   unit: '', icon: 'favorite_border',  fmt: v => v.toFixed(1), desc: 'Indexed rating of visceral fat. Lower is better — a score under 13 is generally considered healthy.' },
-    { id: 'extracellular_water_kg',  label: 'Extracellular Water',  unit: '', icon: 'water_drop',       fmt: null, desc: 'Water outside cells (blood, lymph, interstitial fluid). Elevated levels may indicate inflammation or fluid retention.' },
-    { id: 'intracellular_water_kg',  label: 'Intracellular Water',  unit: '', icon: 'water_drop',       fmt: null, desc: 'Water inside cells. Reflects hydration at the cellular level — higher relative to extracellular is generally healthier.' },
+    { id: 'weight_kg',     label: $_('goals_ext.weight'),       unit: '', icon: 'monitor_weight',   fmt: null, desc: $_('wellness_ext.current_body_weight_scale') },
+    { id: 'body_fat_pct',  label: $_('goals_ext.body_fat'),     unit: '%', icon: 'percent',          fmt: v => v.toFixed(1), desc: $_('wellness_ext.percentage_total_body_weight_fat') },
+    { id: 'muscle_mass_kg',label: $_('wellness_ext.muscle_mass'),  unit: '', icon: 'fitness_center',   fmt: null, desc: $_('wellness_ext.total_skeletal_muscle_mass_higher') },
+    { id: 'bone_mass_kg',  label: $_('wellness_ext.bone_mass'),    unit: '', icon: 'emergency',         fmt: v => v.toFixed(2), desc: $_('wellness_ext.estimated_bone_mineral_content_stable') },
+    { id: 'body_water_pct',label: $_('wellness_ext.body_water'),   unit: '', icon: 'water_drop',       fmt: null, desc: $_('wellness_ext.total_body_water_percentage_weight') },
+    { id: 'lean_mass_kg',            label: $_('wellness_ext.lean_mass'),            unit: '', icon: 'person',           fmt: null, desc: $_('wellness_ext.everything_except_fat_includes_muscle') },
+    { id: 'fat_mass_kg',             label: $_('wellness_ext.fat_mass'),             unit: '', icon: 'scale',            fmt: null, desc: $_('wellness_ext.total_fat_tissue_weight_tracking') },
+    { id: 'visceral_fat',            label: $_('wellness_ext.visceral_fat'),         unit: '', icon: 'favorite_border',  fmt: v => v.toFixed(1), desc: $_('wellness_ext.fat_stored_around_internal_organs') },
+    { id: 'visceral_fat_index',      label: $_('wellness_ext.visceral_fat_index'),   unit: '', icon: 'favorite_border',  fmt: v => v.toFixed(1), desc: $_('wellness_ext.indexed_rating_visceral_fat_lower') },
+    { id: 'extracellular_water_kg',  label: $_('wellness_ext.extracellular_water'),  unit: '', icon: 'water_drop',       fmt: null, desc: $_('wellness_ext.water_outside_cells_blood_lymph') },
+    { id: 'intracellular_water_kg',  label: $_('wellness_ext.intracellular_water'),  unit: '', icon: 'water_drop',       fmt: null, desc: $_('wellness_ext.water_inside_cells_reflects_hydration') },
   ];
 
   const BODY_SCORE_METRICS = [
-    { id: 'vascular_age',       label: 'Vascular Age',     unit: 'yrs',  icon: 'cardiology',   fmt: v => Math.round(v), desc: 'Estimated age of your arteries based on pulse wave velocity. Lower than your actual age indicates healthier blood vessels.' },
-    { id: 'metabolic_age',      label: 'Metabolic Age',    unit: 'yrs',  icon: 'trending_up',  fmt: v => Math.round(v), desc: 'Your body\'s metabolic efficiency compared to age norms. Lower than your actual age means your metabolism is performing well.' },
-    { id: 'basal_metabolic_rate', label: 'Basal Metabolic Rate', unit: 'kcal/day', icon: 'local_fire_department', fmt: v => Math.round(v).toLocaleString(), desc: 'Calories your body burns at complete rest over 24 hours. Influenced by muscle mass, age, and body composition.' },
-    { id: 'nerve_health_score', label: 'Nerve Health Score',  unit: '/100', icon: 'neurology',    fmt: v => Math.round(v), desc: 'Monthly nerve health score from your Withings scale. Calculated from daily EDA readings over the month. Above 50 = Normal, below 50 = Low. Final score confirmed at month-end.' },
-    { id: 'eda_feet',           label: 'EDA (Daily)',        unit: 'µS',   icon: 'neurology',    fmt: v => v.toFixed(1), desc: 'Daily electrodermal activity reading from your Withings scale. Measures sweat gland nerve conductance in your feet. These daily readings feed into the monthly Nerve Health Score.' },
-    { id: 'pulse_wave_velocity',label: 'Pulse Wave Vel.',  unit: 'm/s',  icon: 'show_chart',    fmt: v => v.toFixed(1), desc: 'Speed of blood pressure pulse along arteries. Lower values indicate more elastic, healthier blood vessels.' },
-    { id: 'ecg_heart_rate',     label: 'Heart Rate',       unit: 'bpm',  icon: 'ecg_heart',     fmt: v => Math.round(v), desc: 'Heart rate measured during ECG recording on your scale. More accurate than optical wrist sensors.' },
-    { id: 'ecg_afib',           label: 'AFib Detection',   unit: '',     icon: 'ecg',           fmt: v => v === 1 ? 'Detected' : 'Normal', desc: 'Atrial fibrillation screening from ECG recording. "Normal" means no irregular rhythm detected during this reading.' },
+    { id: 'vascular_age',       label: $_('wellness_ext.vascular_age'),     unit: 'yrs',  icon: 'cardiology',   fmt: v => Math.round(v), desc: $_('wellness_ext.estimated_age_arteries_based_pulse') },
+    { id: 'metabolic_age',      label: $_('wellness_ext.metabolic_age'),    unit: 'yrs',  icon: 'trending_up',  fmt: v => Math.round(v), desc: $_('wellness_ext.body_s_metabolic_efficiency_compared') },
+    { id: 'basal_metabolic_rate', label: $_('wellness_ext.basal_metabolic_rate'), unit: 'kcal/day', icon: 'local_fire_department', fmt: v => Math.round(v).toLocaleString(), desc: $_('wellness_ext.calories_body_burns_complete_rest') },
+    { id: 'nerve_health_score', label: $_('wellness_ext.nerve_health_score'),  unit: '/100', icon: 'neurology',    fmt: v => Math.round(v), desc: $_('wellness_ext.monthly_nerve_health_score_withings') },
+    { id: 'eda_feet',           label: $_('wellness_ext.eda_daily'),        unit: 'µS',   icon: 'neurology',    fmt: v => v.toFixed(1), desc: $_('wellness_ext.daily_electrodermal_activity_reading_withing') },
+    { id: 'pulse_wave_velocity',label: $_('wellness_ext.pulse_wave_vel'),  unit: 'm/s',  icon: 'show_chart',    fmt: v => v.toFixed(1), desc: $_('wellness_ext.speed_blood_pressure_pulse_along') },
+    { id: 'ecg_heart_rate',     label: $_('wellness_ext.heart_rate'),       unit: 'bpm',  icon: 'ecg_heart',     fmt: v => Math.round(v), desc: $_('wellness_ext.heart_rate_measured_during_ecg') },
+    { id: 'ecg_afib',           label: $_('wellness_ext.afib_detection'),   unit: '',     icon: 'ecg',           fmt: v => v === 1 ? 'Detected' : 'Normal', desc: $_('wellness_ext.atrial_fibrillation_screening_ecg_recording') },
   ];
 
   function fmtWeight(kg) {
@@ -369,14 +369,14 @@
       _checkWellnessGoals(data, withingsData);
       withingsLastSync = new Date();
       _markSynced('Withings');
-      if (!silent) showSuccess(`Synced ${result.dates} day${result.dates === 1 ? '' : 's'} from Withings`);
+      if (!silent) showSuccess($_('wellness_ext.synced_other_withings', { values: { v0: result.dates } }));
     } catch(e) {
       if (!silent) {
         if (e.message?.includes('revoked') || e.message?.includes('Not connected') || e.status === 401) {
-          showError('Withings disconnected — reconnect in Settings → Wellness');
+          showError($_('wellness_ext.withings_disconnected_reconnect_settings_wel'));
           withingsStatus = { ...withingsStatus, connected: false };
         } else {
-          showError('Withings sync failed: ' + e.message);
+          showError($_('settings_wellness.withings.sync_failed') + ' ' + e.message);
         }
       }
     }
@@ -394,7 +394,7 @@
         window.location.href = url;
       }
     } catch(e) {
-      showError(e.message || 'Could not start Withings authorization');
+      showError(e.message || $_('settings_wellness.withings.auth_start_failed'));
       withingsConnecting = false;
     }
   }
@@ -404,16 +404,16 @@
       await NtApi.del('/api/wellness/withings/disconnect');
       withingsStatus = { ...withingsStatus, connected: false };
       withingsData = {};
-      showSuccess('Disconnected from Withings');
+      showSuccess($_('settings_wellness.withings.disconnected'));
     } catch(e) { showError(e.message); }
   }
 
   // ── Garmin ─────────────────────────────────────────────────────────────────
   // Garmin-specific metrics (supplements the shared ALL_METRICS)
   const GARMIN_METRICS = [
-    { id: 'body_battery_high', label: 'Body Battery (Peak)', unit: '',    icon: 'battery_full',    fmt: v => Math.round(v), desc: 'Highest Body Battery level today (0–100). Charges during rest and sleep, drains during activity and stress.' },
-    { id: 'body_battery_low',  label: 'Body Battery (Low)',  unit: '',    icon: 'battery_alert',   fmt: v => Math.round(v), desc: 'Lowest Body Battery level today. If it drops below 20, your body may need rest or recovery.' },
-    { id: 'stress_avg',        label: 'Avg Stress',          unit: '/100',icon: 'sentiment_stressed', fmt: v => Math.round(v), desc: 'Average stress level from Garmin (0–100). Measured via heart rate variability throughout the day. Lower is calmer.' },
+    { id: 'body_battery_high', label: $_('wellness_ext.body_battery_peak'), unit: '',    icon: 'battery_full',    fmt: v => Math.round(v), desc: $_('wellness_ext.highest_body_battery_level_today') },
+    { id: 'body_battery_low',  label: $_('wellness_ext.body_battery_low'),  unit: '',    icon: 'battery_alert',   fmt: v => Math.round(v), desc: $_('wellness_ext.lowest_body_battery_level_today') },
+    { id: 'stress_avg',        label: $_('wellness_ext.avg_stress'),          unit: '/100',icon: 'sentiment_stressed', fmt: v => Math.round(v), desc: $_('wellness_ext.average_stress_level_garmin_measured') },
   ];
 
   async function initGarmin() {
@@ -450,14 +450,14 @@
         await loadGarminData();
       }
       _markSynced('Garmin');
-      if (!silent) showSuccess(`Synced ${result.synced ?? 0} day${result.synced === 1 ? '' : 's'} from Garmin`);
+      if (!silent) showSuccess($_('wellness_ext.synced_day_garmin', { values: { v0: result.synced ?? 0, v1: result.synced === 1 ? '' : 's' } }));
     } catch(e) {
       if (!silent) {
         if (e.message?.includes('revoked') || e.message?.includes('Not connected') || e.status === 401) {
-          showError('Garmin disconnected — reconnect in Settings → Wellness');
+          showError($_('wellness_ext.garmin_disconnected_reconnect_settings_welln'));
           garminStatus = { ...garminStatus, connected: false };
         } else {
-          showError('Garmin sync failed: ' + e.message);
+          showError($_('settings_wellness.garmin.sync_failed') + ' ' + e.message);
         }
       }
     }
@@ -477,7 +477,7 @@
         window.location.href = url;
       }
     } catch(e) {
-      showError(e.message || 'Could not start Garmin authorization');
+      showError(e.message || $_('settings_wellness.garmin.auth_start_failed'));
       garminConnecting = false;
     }
   }
@@ -487,7 +487,7 @@
       await NtApi.del('/api/wellness/garmin/disconnect');
       garminStatus = { ...garminStatus, connected: false };
       garminData = {};
-      showSuccess('Disconnected from Garmin');
+      showSuccess($_('settings_wellness.garmin.disconnected'));
     } catch(e) { showError(e.message); }
   }
 
@@ -543,7 +543,7 @@
       await syncHealthConnect(dateStr);
       if (isNative) await loadLocalWellnessData();
       console.log('[wellness] HC sync done, data keys:', Object.keys(data), '_hasLocalData:', _hasLocalData, 'displayData keys:', Object.keys(displayData));
-      showSuccess('Health Connect synced');
+      showSuccess($_('wellness_ext.health_connect_synced'));
       _markSynced('Health Connect');
       // Check step + wellness goals after HC sync (works in local mode too)
       if (dateStr === localDateStr()) {
@@ -563,7 +563,7 @@
         } catch {}
       }
     } catch (e) {
-      showError('Health Connect sync failed: ' + (e.message || ''));
+      showError($_('settings_wellness.hc.sync_failed') + ' ' + (e.message || ''));
     }
     hcSyncing = false;
   }
@@ -659,11 +659,11 @@
 
   function _classifyChronotype(avgMidMin) {
     const h = avgMidMin / 60;
-    if (h < 2.0) return { label: 'Early Bird',   emoji: '🌅', desc: 'You naturally wake early and feel most energized in the morning. Your body clock runs ahead of most — mornings are your prime time.' };
-    if (h < 3.5) return { label: 'Morning Type',  emoji: '☀️', desc: 'You do your best work in the first half of the day and tend to wake up feeling refreshed. Most schedules suit you well.' };
-    if (h < 5.0) return { label: 'Intermediate',  emoji: '⚖️', desc: 'Your body clock is well-aligned with typical schedules — you adapt easily between early mornings and late evenings.' };
-    if (h < 6.5) return { label: 'Evening Type',  emoji: '🌆', desc: 'You come alive in the afternoon and evening. Mornings can be a challenge — your peak energy arrives later in the day.' };
-    return        { label: 'Night Owl',           emoji: '🦉', desc: "Your body clock runs late. You're at your sharpest in the evening and may struggle with early alarms. Late nights feel natural." };
+    if (h < 2.0) return { label: $_('wellness_ext.early_bird'),   emoji: '🌅', desc: $_('wellness_ext.you_naturally_wake_early_feel') };
+    if (h < 3.5) return { label: $_('wellness_ext.morning_type'),  emoji: '☀️', desc: $_('wellness_ext.you_do_best_work_first') };
+    if (h < 5.0) return { label: $_('wellness_ext.intermediate'),  emoji: '⚖️', desc: $_('wellness_ext.body_clock_well_aligned_typical') };
+    if (h < 6.5) return { label: $_('wellness_ext.evening_type'),  emoji: '🌆', desc: $_('wellness_ext.you_come_alive_afternoon_evening') };
+    return        { label: $_('wellness_ext.night_owl'),           emoji: '🦉', desc: $_('wellness_ext.body_clock_runs_late_you') };
   }
 
   function fmtTimeMin(min) {
@@ -809,7 +809,7 @@
     let score = (0.75 * hrv_score) + (0.05 * rhr_score) + (0.12 * sleepBase) + 4 - activity_penalty - interaction_penalty;
     score     = Math.min(_clamp(Math.round(score), 1, 100), sleep_cap);
 
-    const label = score >= 80 ? 'Optimal' : score >= 65 ? 'Good' : score >= 50 ? 'Fair' : score >= 35 ? 'Low' : 'Poor';
+    const label = score >= 80 ? $_('wellness_ext.optimal') : score >= 65 ? $_('wellness_ext.good') : score >= 50 ? $_('wellness_ext.fair') : score >= 35 ? $_('wellness_ext.low') : $_('wellness_ext.poor');
     const color = score >= 65 ? 'var(--accent)' : score >= 50 ? '#f59e0b' : '#ef4444';
 
     console.debug('[readiness]', JSON.stringify({
@@ -912,8 +912,8 @@
     const totalPen = (r.activity_penalty || 0) + (r.interaction_penalty || 0);
     const subs = [
       { key: 'hrv',   val: r.hrv_score,        label: 'HRV' },
-      { key: 'rhr',   val: r.rhr_score,        label: 'Resting HR' },
-      { key: 'sleep', val: r.sleep_score_used, label: 'Sleep' },
+      { key: 'rhr',   val: r.rhr_score,        label: $_('wellness_deep.resting_hr') },
+      { key: 'sleep', val: r.sleep_score_used, label: $_('routes_statistics_ext.sleep') },
     ];
     // Lowest sub-score; ties broken by HRV > RHR > Sleep (most actionable first)
     const lowest = subs.reduce((m, c) => c.val < m.val ? c : m);
@@ -1286,16 +1286,16 @@
         }
         lastSync = new Date();
         localStorage.setItem(`wl_wellness_lastSync_${dateStr}`, String(Date.now()));
-        if (!silent) showSuccess('Synced');
+        if (!silent) showSuccess($_('wellness_ext.synced'));
       }
       _markSynced('Fitbit');
     } catch (e) {
       if (!silent) {
         if (e.message?.includes('revoked') || e.message?.includes('Not connected') || e.status === 401) {
-          showError('Fitbit disconnected — reconnect in Settings → Wellness');
+          showError($_('wellness_ext.fitbit_disconnected_reconnect_settings_welln'));
           status = { ...status, connected: false };
         } else {
-          showError('Fitbit sync failed: ' + e.message);
+          showError($_('wellness_ext.fitbit_sync_failed') + ' ' + e.message);
         }
       }
     }
@@ -1320,7 +1320,7 @@
         window.location.href = url;
       }
     } catch (e) {
-      showError(e.message || 'Could not start Fitbit authorization');
+      showError(e.message || $_('settings_wellness.fitbit.auth_start_failed'));
       connecting = false;
     }
   }
@@ -1333,7 +1333,7 @@
       ]);
       status = { ...status, connected: false };
       data = {};
-      showSuccess('Disconnected from Fitbit');
+      showSuccess($_('settings_wellness.fitbit.disconnected'));
     } catch (e) { showError(e.message); }
   }
 
@@ -1355,21 +1355,21 @@
     } catch {}
     if (params.get('fitbit') === 'connected') {
       history.replaceState({}, '', '/#/wellness');
-      showSuccess('Fitbit connected!');
+      showSuccess($_('wellness_ext.fitbit_connected'));
     } else if (params.get('fitbit') === 'error') {
-      showError('Fitbit: ' + (params.get('msg') || 'Authorization failed'));
+      showError($_('wellness_ext.fitbit') + ' ' + (params.get('msg') || $_('wellness_ext.authorization_failed')));
       history.replaceState({}, '', '/#/wellness');
     } else if (params.get('withings') === 'connected') {
       history.replaceState({}, '', '/#/wellness');
-      showSuccess('Withings connected!');
+      showSuccess($_('wellness_ext.withings_connected'));
     } else if (params.get('withings') === 'error') {
-      showError('Withings: ' + (params.get('msg') || 'Authorization failed'));
+      showError($_('wellness_ext.withings') + ' ' + (params.get('msg') || $_('wellness_ext.authorization_failed')));
       history.replaceState({}, '', '/#/wellness');
     } else if (params.get('garmin') === 'connected') {
       history.replaceState({}, '', '/#/wellness');
-      showSuccess('Garmin connected!');
+      showSuccess($_('wellness_ext.garmin_connected'));
     } else if (params.get('garmin') === 'error') {
-      showError('Garmin: ' + (params.get('msg') || 'Authorization failed'));
+      showError($_('wellness_ext.garmin') + ' ' + (params.get('msg') || $_('wellness_ext.authorization_failed')));
       history.replaceState({}, '', '/#/wellness');
     }
     init();
@@ -1454,10 +1454,10 @@
   // ── Sleep stage breakdown ──────────────────────────────────────────────────
   $: sleepTotal = (displayData.sleep_deep_min || 0) + (displayData.sleep_light_min || 0) + (displayData.sleep_rem_min || 0) + (displayData.sleep_wake_min || 0);
   $: sleepStages = [
-    { label: 'Deep',  key: 'sleep_deep_min',  color: '#6366f1' },
+    { label: $_('wellness_ext.deep'),  key: 'sleep_deep_min',  color: '#6366f1' },
     { label: 'REM',   key: 'sleep_rem_min',   color: '#8b5cf6' },
-    { label: 'Light', key: 'sleep_light_min', color: '#06b6d4' },
-    { label: 'Awake', key: 'sleep_wake_min',  color: '#f59e0b' },
+    { label: $_('wellness_ext.light'), key: 'sleep_light_min', color: '#06b6d4' },
+    { label: $_('wellness_ext.awake'), key: 'sleep_wake_min',  color: '#f59e0b' },
   ];
 </script>
 
@@ -1562,15 +1562,15 @@
         <!-- ── Left rail: providers list + Sync All (desktop only; replaces .wl-topbar-actions) ── -->
         <aside class="wl-left-rail">
           {#if _providerCount > 1}
-            <div class="wl-rail-heading">Providers</div>
+            <div class="wl-rail-heading">{$_('wellness_ext.providers')}</div>
           {/if}
 
           {#if $healthConnectEnabled && isNative}
             <div class="wl-provider-row">
               <span class="wl-brand-icon wl-provider-icon"><HealthConnectIcon /></span>
-              <span class="wl-provider-name">Health Connect</span>
+              <span class="wl-provider-name">{$_('settings_wellness.hc.title')}</span>
               <span class="wl-status-pill" class:pill-syncing={hcSyncing} class:pill-connected={!hcSyncing}>
-                {hcSyncing ? 'Syncing…' : 'Connected'}
+                {hcSyncing ? $_('wellness_ext.syncing') : $_('wellness_ext.connected')}
               </span>
               <button class="wl-rail-sync-btn" on:click={syncHealthConnectManual} disabled={hcSyncing}
                 title={$_('wellness_page.sync.health_connect')} aria-label={$_('wellness_page.sync.health_connect')}>
@@ -1583,7 +1583,7 @@
               <span class="wl-brand-icon wl-provider-icon"><FitbitIcon /></span>
               <span class="wl-provider-name">Fitbit</span>
               <span class="wl-status-pill" class:pill-syncing={syncing} class:pill-connected={!syncing}>
-                {syncing ? 'Syncing…' : 'Connected'}
+                {syncing ? $_('wellness_ext.syncing') : $_('wellness_ext.connected')}
               </span>
               <button class="wl-rail-sync-btn" on:click={() => sync()} disabled={syncing}
                 title={status.fitbitUserId ? $_('wellness_page.sync.fitbit_with_user', { values: { user: status.fitbitUserId } }) : $_('wellness_page.sync.fitbit')}
@@ -1597,7 +1597,7 @@
               <span class="wl-brand-icon wl-provider-icon"><GarminIcon /></span>
               <span class="wl-provider-name">Garmin</span>
               <span class="wl-status-pill" class:pill-syncing={garminSyncing} class:pill-connected={!garminSyncing}>
-                {garminSyncing ? 'Syncing…' : 'Connected'}
+                {garminSyncing ? $_('wellness_ext.syncing') : $_('wellness_ext.connected')}
               </span>
               <button class="wl-rail-sync-btn" on:click={() => syncGarmin()} disabled={garminSyncing}
                 title={garminStatus.garminUserId ? $_('wellness_page.sync.garmin_with_user', { values: { user: garminStatus.garminUserId } }) : $_('wellness_page.sync.garmin')}
@@ -1611,7 +1611,7 @@
               <span class="wl-brand-icon wl-provider-icon"><WithingsIcon /></span>
               <span class="wl-provider-name">Withings</span>
               <span class="wl-status-pill" class:pill-syncing={withingsSyncing} class:pill-connected={!withingsSyncing}>
-                {withingsSyncing ? 'Syncing…' : 'Connected'}
+                {withingsSyncing ? $_('wellness_ext.syncing') : $_('wellness_ext.connected')}
               </span>
               <button class="wl-rail-sync-btn" on:click={() => syncWithings()} disabled={withingsSyncing}
                 title={withingsStatus.withingsUserId ? $_('wellness_page.sync.withings_with_user', { values: { user: withingsStatus.withingsUserId } }) : $_('wellness_page.sync.withings')}
@@ -1632,7 +1632,7 @@
               }}
               disabled={syncing || garminSyncing || withingsSyncing || hcSyncing}>
               <span class="material-symbols-rounded" class:wl-spin-icon={syncing || garminSyncing || withingsSyncing || hcSyncing}>autorenew</span>
-              Sync All
+              {$_('wellness_ext.sync_all')}
             </button>
           {/if}
           <!-- Last-synced footer. _lastSyncedAt is bumped by
@@ -1646,7 +1646,7 @@
             <div class="wl-last-synced">
               <span class="material-symbols-rounded">history</span>
               <span>
-                {_lastSyncedProvider || 'Synced'}
+                {_lastSyncedProvider || $_('wellness_ext.synced')}
                 <span class="wl-last-synced-time">{_fmtRelative(_lastSyncedAt, _lastSyncedTick)}</span>
               </span>
             </div>
@@ -1656,7 +1656,7 @@
                sidebar to reach Settings → Wellness. -->
           <a class="wl-manage-link" href="#/settings/wellness">
             <span class="material-symbols-rounded">tune</span>
-            Manage Providers
+            {$_('wellness_ext.manage_providers')}
           </a>
         </aside>
 
@@ -1739,7 +1739,7 @@
                 {@const _statsKey = _statsMetricFor(m.id)}
                 <div class="metric-card" class:no-data={fmt == null && !loadingData} class:celebrating={_celebratingMetrics.has(m.id)} title={m.desc}>
                   {#if _statsKey && fmt}
-                    <button class="metric-trend" title="View trend" aria-label="View trend in Statistics"
+                    <button class="metric-trend" title={$_('day_summary_widget_ext.view_trend')} aria-label={$_('routes_goals_ext.view_trend_statistics')}
                       on:click|stopPropagation={() => _openStatsFor(m.id)}>
                       <span class="material-symbols-rounded">trending_up</span>
                     </button>
@@ -1777,7 +1777,7 @@
               <div class="wl-center-only wl-center-workouts">
               <div class="section-title" style="margin-top:20px">
                 <span class="material-symbols-rounded" style="font-size:18px;vertical-align:middle;margin-right:4px">fitness_center</span>
-                Today's Workouts
+                {$_('wellness_ext.today_s_workouts')}
               </div>
               <div class="workout-list">
                 {#each _workouts as w}
@@ -1798,13 +1798,13 @@
                       {#if w.avg_hr}
                         <span class="workout-hr">
                           <span class="material-symbols-rounded" style="font-size:14px;color:var(--danger)">favorite</span>
-                          {w.avg_hr} avg{#if w.max_hr} · {w.max_hr} peak{/if} bpm
+                          {$_('wellness_ext.avg', { values: { v0: w.avg_hr } })}{#if w.max_hr} {$_('wellness_ext.peak', { values: { v0: w.max_hr } })}{/if} bpm
                         </span>
                       {/if}
                     </div>
                     <div class="workout-trail">
                       {#if w.has_gps}
-                        <span class="material-symbols-rounded" style="font-size:18px;color:var(--accent)" title="GPS route available">map</span>
+                        <span class="material-symbols-rounded" style="font-size:18px;color:var(--accent)" title={$_('wellness_ext.gps_route_available')}>map</span>
                       {/if}
                       <span class="material-symbols-rounded" style="font-size:18px;color:var(--text-3)">chevron_right</span>
                     </div>
@@ -1876,7 +1876,7 @@
                 {@const _statsKey = _statsMetricFor(m.id)}
                 <div class="metric-card" class:no-data={fmt == null && !loadingData} class:celebrating={_celebratingMetrics.has(m.id)} title={m.desc}>
                   {#if _statsKey && fmt}
-                    <button class="metric-trend" title="View trend" aria-label="View trend in Statistics"
+                    <button class="metric-trend" title={$_('day_summary_widget_ext.view_trend')} aria-label={$_('routes_goals_ext.view_trend_statistics')}
                       on:click|stopPropagation={() => _openStatsFor(m.id)}>
                       <span class="material-symbols-rounded">trending_up</span>
                     </button>
@@ -1910,7 +1910,7 @@
             {#if _sqHasAny}
               <div class="section-title" style="margin-top:20px">
                 <span class="material-symbols-rounded" style="font-size:18px;vertical-align:middle;margin-right:4px">spa</span>
-                Sleep Quality
+                {$_('wellness_ext.sleep_quality')}
               </div>
               <div class="metric-grid">
                 {#each _sqMetrics as m}
@@ -1928,7 +1928,7 @@
                       {:else if fmt}
                         <span class="metric-value">{fmt.value}<span class="metric-unit">{fmt.unit}</span></span>
                         {#if _interruptCount != null && _interruptCount > 0}
-                          <span class="metric-sub">{Math.round(_interruptCount)} {Math.round(_interruptCount) === 1 ? 'moment' : 'moments'}</span>
+                          <span class="metric-sub">{Math.round(_interruptCount)} {Math.round(_interruptCount) === 1 ? $_('wellness_ext.moment') : $_('wellness_ext.moments')}</span>
                         {/if}
                       {:else}
                         <span class="metric-value no-val">—</span>
@@ -1946,24 +1946,24 @@
 
             <!-- Sleep Debt card -->
             {#if sleepDebt != null}
-              <div class="card sleep-insight-card wl-center-only" style="margin-bottom:10px" title="Sleep Debt — the total sleep you've missed relative to your goal over the selected window. Calculated as a rolling total from today backwards — always reflects the most recent nights, not the date you're viewing."  >
+              <div class="card sleep-insight-card wl-center-only" style="margin-bottom:10px" title={$_('wellness_ext.sleep_debt_total_sleep_you')}  >
                 <div class="si-header">
                   <span class="material-symbols-rounded si-icon">battery_low</span>
                   <div class="si-title-wrap">
                     <span class="si-title">{$_('wellness_page.metric_group.sleep_debt')}</span>
-                    <span class="si-sub">Last {sleepDebt.nights} nights</span>
+                    <span class="si-sub">{$_('wellness_ext.last_nights', { values: { v0: sleepDebt.nights } })}</span>
                   </div>
                   <span class="si-value {sleepDebt.debtMin === 0 ? 'si-good' : sleepDebt.debtMin < 120 ? 'si-warn' : 'si-bad'}">
-                    {sleepDebt.debtMin === 0 ? 'On track' : fmtSleepStr(sleepDebt.debtMin)}
+                    {sleepDebt.debtMin === 0 ? $_('wellness_ext.track') : fmtSleepStr(sleepDebt.debtMin)}
                   </span>
                 </div>
                 {#if sleepDebt.debtMin > 0}
                   <p class="si-desc">
-                    You're {fmtSleepStr(sleepDebt.debtMin)} short of your {fmtSleepStr(sleepDebt.goalMin)} sleep goal across the last {sleepDebt.nights} nights.
-                    {#if sleepDebt.debtMin >= 120}Prioritize early bedtimes this week to recover.{:else}A consistent schedule should close the gap quickly.{/if}
+                    {$_('wellness_ext.you_re_short_sleep_goal', { values: { v0: fmtSleepStr(sleepDebt.debtMin), v1: fmtSleepStr(sleepDebt.goalMin), v2: sleepDebt.nights } })}
+                    {#if sleepDebt.debtMin >= 120}{$_('wellness_ext.prioritize_early_bedtimes_week_recover')}{:else}{$_('wellness_ext.consistent_schedule_should_close_gap')}{/if}
                   </p>
                 {:else}
-                  <p class="si-desc">You're meeting your sleep goal. Keep it up!</p>
+                  <p class="si-desc">{$_('wellness_ext.you_re_meeting_sleep_goal')}</p>
                 {/if}
                 <div class="si-range-chips">
                   {#each [7, 14, 30] as n}
@@ -1975,21 +1975,21 @@
 
             <!-- Chronotype card -->
             {#if chronotype != null}
-              <div class="card sleep-insight-card wl-center-only" title="Chronotype — your natural sleep timing preference, derived from your average sleep midpoint over all available nights. This is a long-term trait that updates as more nights are synced — it always reflects your full history, not the specific date you're viewing."  >
+              <div class="card sleep-insight-card wl-center-only" title={$_('wellness_ext.chronotype_natural_sleep_timing_preference')}  >
                 <div class="si-header">
                   <span class="si-emoji">{chronotype.emoji ?? '⏳'}</span>
                   <div class="si-title-wrap">
-                    <span class="si-title">{chronotype.label ?? 'Building Profile…'}</span>
+                    <span class="si-title">{chronotype.label ?? $_('wellness_ext.building_profile')}</span>
                     <span class="si-sub">
-                      {#if chronotype.label}Avg sleep midpoint: {fmtTimeMin(chronotype.midpointMin)} · {chronotype.nights} nights
-                      {:else}{chronotype.nights}/{chronotype.needed} nights collected{/if}
+                      {#if chronotype.label}{$_('wellness_ext.avg_sleep_midpoint_nights', { values: { v0: fmtTimeMin(chronotype.midpointMin), v1: chronotype.nights } })}
+                      {:else}{$_('wellness_ext.nights_collected', { values: { v0: chronotype.nights, v1: chronotype.needed } })}{/if}
                     </span>
                   </div>
                 </div>
                 {#if chronotype.label}
                   <p class="si-desc">{chronotype.desc}</p>
                 {:else}
-                  <p class="si-desc">Syncing more nights will unlock your chronotype. Once {chronotype.needed} nights of sleep timing are available your profile will appear here.</p>
+                  <p class="si-desc">{$_('wellness_ext.syncing_more_nights_unlock_chronotype', { values: { v0: chronotype.needed } })}</p>
                 {/if}
               </div>
             {/if}
@@ -2003,7 +2003,7 @@
                 {@const _statsKey = _statsMetricFor(m.id)}
                 <div class="metric-card" class:no-data={fmt == null && !loadingData} class:celebrating={_celebratingMetrics.has(m.id)} title={m.desc}>
                   {#if _statsKey && fmt}
-                    <button class="metric-trend" title="View trend" aria-label="View trend in Statistics"
+                    <button class="metric-trend" title={$_('day_summary_widget_ext.view_trend')} aria-label={$_('routes_goals_ext.view_trend_statistics')}
                       on:click|stopPropagation={() => _openStatsFor(m.id)}>
                       <span class="material-symbols-rounded">trending_up</span>
                     </button>
@@ -2057,16 +2057,16 @@
 
             <!-- Daily Readiness card -->
             {#if readiness != null}
-              <div class="card sleep-insight-card readiness-card wl-center-only" style="margin-top:10px" title="Daily Readiness — how recovered and prepared your body is for today, scored 1–100. Calculated from today's HRV and RHR compared to your 30-day personal baseline, plus last night's sleep score. Always reflects today's data — not the date you're viewing."  >
+              <div class="card sleep-insight-card readiness-card wl-center-only" style="margin-top:10px" title={$_('wellness_ext.daily_readiness_how_recovered_prepared')}  >
                 {#if readiness.calibrating}
                   <div class="si-header">
                     <span class="material-symbols-rounded si-icon">battery_charging_full</span>
                     <div class="si-title-wrap">
                       <span class="si-title">{$_('wellness_deep.daily_readiness')}</span>
-                      <span class="si-sub">Calibrating… {readiness.data_days}/{readiness.needed} nights with HRV data</span>
+                      <span class="si-sub">{$_('wellness_ext.calibrating_nights_hrv_data', { values: { v0: readiness.data_days, v1: readiness.needed } })}</span>
                     </div>
                   </div>
-                  <p class="si-desc">Needs {readiness.needed} nights where your device recorded HRV during sleep. Fitbit only captures HRV on nights with a clean optical reading — wearing the device snugly helps.</p>
+                  <p class="si-desc">{$_('wellness_ext.needs_nights_where_device_recorded', { values: { v0: readiness.needed } })}</p>
                 {:else}
                   <div class="readiness-header">
                     <div class="readiness-header-left">
@@ -2074,7 +2074,7 @@
                       <div class="si-title-wrap">
                         <span class="si-title">{$_('wellness_deep.daily_readiness')}</span>
                         <span class="si-sub">
-                          HRV baseline {readiness.hrv_baseline} ms{readiness.rhr_baseline != null ? ` · RHR baseline ${readiness.rhr_baseline} bpm` : ''} · {readiness.data_days} days
+                          {$_('wellness_ext.hrv_baseline_ms_days', { values: { v0: readiness.hrv_baseline, v1: readiness.rhr_baseline != null ? ` · RHR baseline ${readiness.rhr_baseline} bpm` : '', v2: readiness.data_days } })}
                         </span>
                       </div>
                     </div>
@@ -2113,7 +2113,7 @@
                   {#if readiness.data_days < 30}
                     <div class="si-calibration-note">
                       <span class="material-symbols-rounded" style="font-size:14px;vertical-align:middle">info</span>
-                      Based on {readiness.data_days} days — accuracy improves as more data is collected.
+                      {$_('wellness_ext.based_days_accuracy_improves_more', { values: { v0: readiness.data_days } })}
                     </div>
                   {/if}
                 {/if}
@@ -2122,20 +2122,20 @@
 
             <!-- Resilience card -->
             {@const _resCat       = displayData.resilience_category}
-            {@const _resCatLabel  = _resCat === 3 ? 'Optimal' : _resCat === 2 ? 'Balanced' : _resCat === 1 ? 'Low' : null}
-            {@const _resColor     = _resCatLabel === 'Optimal' ? 'var(--accent)' : _resCatLabel === 'Balanced' ? '#f59e0b' : _resCatLabel === 'Low' ? '#ef4444' : 'var(--text-3)'}
-            {@const _resText      = _resCatLabel === 'Optimal' ? "Your body is showing strong signs of recovery and balance. A great day to take on what matters to you."
-                                  : _resCatLabel === 'Balanced' ? "Your body is in a steady state today. A good day to maintain your routine and stay consistent."
-                                  : _resCatLabel === 'Low' ? "Your body is asking for a bit more rest today. Taking it easier is a kind way to help yourself recharge."
+            {@const _resCatLabel  = _resCat === 3 ? $_('wellness_ext.optimal_2') : _resCat === 2 ? $_('wellness_ext.balanced') : _resCat === 1 ? $_('wellness_ext.low_2') : null}
+            {@const _resColor     = _resCat === 3 ? 'var(--accent)' : _resCat === 2 ? '#f59e0b' : _resCat === 1 ? '#ef4444' : 'var(--text-3)'}
+            {@const _resText      = _resCat === 3 ? $_('wellness_ext.body_showing_strong_signs_recovery')
+                                  : _resCat === 2 ? $_('wellness_ext.body_steady_state_today_good')
+                                  : _resCat === 1 ? $_('wellness_ext.body_asking_bit_more_rest')
                                   : null}
             {#if _resCatLabel}
-              <div class="card sleep-insight-card readiness-card wl-center-only" style="margin-top:10px" title="Resilience — how your body is handling daily stress, classified as Optimal, Balanced, or Low. Combines physical calmness (HRV + resting heart rate), activity balance (step + active-minute target adherence), and sleep patterns (last night plus 7-day reservoir).">
+              <div class="card sleep-insight-card readiness-card wl-center-only" style="margin-top:10px" title={$_('wellness_ext.resilience_how_body_handling_daily')}>
                 <div class="readiness-header">
                   <div class="readiness-header-left">
                     <span class="material-symbols-rounded si-icon">self_improvement</span>
                     <div class="si-title-wrap">
                       <span class="si-title">{$_('wellness_deep.resilience')}</span>
-                      <span class="si-sub">Score: {Math.round(displayData.resilience_score ?? 0)} / 100</span>
+                      <span class="si-sub">{$_('wellness_ext.score', { values: { v0: Math.round(displayData.resilience_score ?? 0) } })}</span>
                     </div>
                   </div>
                   <div class="readiness-score-wrap">
@@ -2165,11 +2165,11 @@
           {#if !loadingData && Object.keys(displayData).length === 0}
             <div class="empty-state">
               <span class="material-symbols-rounded" style="font-size:48px;opacity:0.18">monitor_heart</span>
-              <p>No data for {isToday ? 'today' : fmtDate(dateStr)}.</p>
+              <p>{$_('wellness_ext.no_data', { values: { v0: isToday ? $_('wellness_ext.today') : fmtDate(dateStr) } })}</p>
               {#if $offlineState.online === false}
                 <p class="text-3 text-sm">{$_('wellness_page.empty.offline')}</p>
               {:else}
-                <p class="text-3 text-sm">Tap <strong>Sync</strong> to pull the latest from your device.</p>
+                <p class="text-3 text-sm">{$_('wellness_ext.tap')} <strong>{$_('wellness_ext.sync')}</strong> {$_('wellness_ext.pull_latest_device')}</p>
               {/if}
             </div>
           {/if}
@@ -2239,14 +2239,14 @@
                 <div class="seg-header">
                   <span></span>
                   <span>{$_('wellness_deep.muscle')}</span>
-                  <span>Lean</span>
+                  <span>{$_('wellness_ext.lean')}</span>
                 </div>
                 {#each [
-                  { label: 'Left Arm',  muscle: 'muscle_mass_left_arm_kg',  lean: 'lean_mass_left_arm_kg'  },
-                  { label: 'Right Arm', muscle: 'muscle_mass_right_arm_kg', lean: 'lean_mass_right_arm_kg' },
-                  { label: 'Torso',     muscle: 'muscle_mass_torso_kg',     lean: 'lean_mass_torso_kg'     },
-                  { label: 'Left Leg',  muscle: 'muscle_mass_left_leg_kg',  lean: 'lean_mass_left_leg_kg'  },
-                  { label: 'Right Leg', muscle: 'muscle_mass_right_leg_kg', lean: 'lean_mass_right_leg_kg' },
+                  { label: $_('wellness_ext.left_arm'),  muscle: 'muscle_mass_left_arm_kg',  lean: 'lean_mass_left_arm_kg'  },
+                  { label: $_('wellness_ext.right_arm'), muscle: 'muscle_mass_right_arm_kg', lean: 'lean_mass_right_arm_kg' },
+                  { label: $_('wellness_ext.torso'),     muscle: 'muscle_mass_torso_kg',     lean: 'lean_mass_torso_kg'     },
+                  { label: $_('wellness_ext.left_leg'),  muscle: 'muscle_mass_left_leg_kg',  lean: 'lean_mass_left_leg_kg'  },
+                  { label: $_('wellness_ext.right_leg'), muscle: 'muscle_mass_right_leg_kg', lean: 'lean_mass_right_leg_kg' },
                 ] as seg}
                   {#if (withingsData[seg.muscle] ?? data[seg.muscle]) != null || (withingsData[seg.lean] ?? data[seg.lean]) != null}
                     {@const mKg = withingsData[seg.muscle] ?? data[seg.muscle]}
@@ -2265,11 +2265,11 @@
           {#if !loadingData && Object.keys(withingsData).length === 0 && !BODY_METRICS.some(m => data[m.id] != null)}
             <div class="empty-state">
               <span class="material-symbols-rounded" style="font-size:48px;opacity:0.18">scale</span>
-              <p>No body composition data for {isToday ? 'today' : fmtDate(dateStr)}.</p>
+              <p>{$_('wellness_ext.no_body_composition_data', { values: { v0: isToday ? $_('wellness_ext.today') : fmtDate(dateStr) } })}</p>
               {#if $offlineState.online === false}
                 <p class="text-3 text-sm">{$_('wellness_page.empty.offline')}</p>
               {:else}
-                <p class="text-3 text-sm">Sync your scale or fitness tracker to see body stats here.</p>
+                <p class="text-3 text-sm">{$_('wellness_ext.sync_scale_fitness_tracker_see')}</p>
               {/if}
             </div>
           {/if}
@@ -2281,21 +2281,21 @@
             </div>
             <h2 class="connect-title">{$_('wellness_deep.connect_withings')}</h2>
             <p class="connect-desc">
-              Sync body composition from your Withings scale. Weight, body fat %, muscle mass, bone mass, and more — automatically filled into your diary.
+              {$_('wellness_ext.sync_body_composition_withings_scale')}
             </p>
             <div class="connect-chips">
-              <span class="connect-chip"><span class="material-symbols-rounded">monitor_weight</span> Weight</span>
-              <span class="connect-chip"><span class="material-symbols-rounded">percent</span> Body Fat %</span>
-              <span class="connect-chip"><span class="material-symbols-rounded">fitness_center</span> Muscle Mass</span>
-              <span class="connect-chip"><span class="material-symbols-rounded">water_drop</span> Body Water</span>
-              <span class="connect-chip"><span class="material-symbols-rounded">emergency</span> Bone Mass</span>
-              <span class="connect-chip"><span class="material-symbols-rounded">ecg_heart</span> ECG &amp; AFib</span>
+              <span class="connect-chip"><span class="material-symbols-rounded">monitor_weight</span> {$_('wellness_ext.weight')}</span>
+              <span class="connect-chip"><span class="material-symbols-rounded">percent</span> {$_('wellness_ext.body_fat')}</span>
+              <span class="connect-chip"><span class="material-symbols-rounded">fitness_center</span> {$_('wellness_ext.muscle_mass')}</span>
+              <span class="connect-chip"><span class="material-symbols-rounded">water_drop</span> {$_('wellness_ext.body_water')}</span>
+              <span class="connect-chip"><span class="material-symbols-rounded">emergency</span> {$_('wellness_ext.bone_mass')}</span>
+              <span class="connect-chip"><span class="material-symbols-rounded">ecg_heart</span> {$_('wellness_ext.ecg_afib')}</span>
             </div>
             <button class="btn btn-primary connect-btn" on:click={connectWithings} disabled={withingsConnecting}>
               {#if withingsConnecting}
-                <span class="material-symbols-rounded spin">autorenew</span> Connecting…
+                <span class="material-symbols-rounded spin">autorenew</span> {$_('wellness_ext.connecting')}
               {:else}
-                <span class="material-symbols-rounded">link</span> Connect Withings
+                <span class="material-symbols-rounded">link</span> {$_('wellness_deep.connect_withings')}
               {/if}
             </button>
           </div>
@@ -2316,19 +2316,19 @@
           {#if readiness != null && !readiness.calibrating && readiness.score != null}
             <button type="button" class="wl-readiness-strip"
               on:click={() => activeTab = 'heart'}
-              title="Daily Readiness — how recovered and prepared your body is for today. Tap for details.">
+              title={$_('wellness_ext.daily_readiness_how_recovered_prepared_2')}>
               <div class="wl-rs-icon" style="background:{readiness.color || 'var(--accent)'}22;color:{readiness.color || 'var(--accent)'}">
                 <span class="material-symbols-rounded">bolt</span>
               </div>
               <div class="wl-rs-copy">
-                <span class="wl-rs-label">Today's Readiness</span>
+                <span class="wl-rs-label">{$_('wellness_ext.today_s_readiness')}</span>
                 <span class="wl-rs-band">{readiness.band || ''}</span>
               </div>
               <span class="wl-rs-score" style="color:{readiness.color || 'var(--accent)'}">{Math.round(readiness.score)}</span>
             </button>
           {/if}
 
-          <div class="wl-rail-heading">Insights</div>
+          <div class="wl-rail-heading">{$_('wellness_ext.insights')}</div>
 
           {#if activeTab === 'activity'}
             <!-- Activity rail: derived weekly aggregates from the
@@ -2345,35 +2345,35 @@
             {@const _goalHits   = _stepSeries.filter(v => (Number(v) || 0) >= 10000).length}
             {#if _stepSeries.some(v => v != null) || _amSeries.some(v => v != null)}
               <div class="wl-rail-only">
-                <div class="card sleep-insight-card" style="margin-bottom:10px" title="7-day activity totals from your synced data.">
+                <div class="card sleep-insight-card" style="margin-bottom:10px" title={$_('wellness_ext.day_activity_totals_synced_data')}>
                   <div class="si-header">
                     <span class="material-symbols-rounded si-icon">calendar_view_week</span>
                     <div class="si-title-wrap">
-                      <span class="si-title">This Week</span>
-                      <span class="si-sub">Last 7 days</span>
+                      <span class="si-title">{$_('wellness_ext.week')}</span>
+                      <span class="si-sub">{$_('wellness_ext.last_days')}</span>
                     </div>
                   </div>
                   <div class="wl-rail-stat-grid">
                     <div class="wl-rail-stat">
                       <span class="wl-rail-stat-val">{_stepsTotal.toLocaleString()}</span>
-                      <span class="wl-rail-stat-lbl">Total steps</span>
+                      <span class="wl-rail-stat-lbl">{$_('wellness_ext.total_steps')}</span>
                     </div>
                     <div class="wl-rail-stat">
                       <span class="wl-rail-stat-val">{_stepsAvg.toLocaleString()}</span>
-                      <span class="wl-rail-stat-lbl">Daily avg</span>
+                      <span class="wl-rail-stat-lbl">{$_('wellness_ext.daily_avg')}</span>
                     </div>
                     <div class="wl-rail-stat">
                       <span class="wl-rail-stat-val">{_goalHits}/7</span>
-                      <span class="wl-rail-stat-lbl">≥ 10k days</span>
+                      <span class="wl-rail-stat-lbl">{$_('wellness_ext.k_days')}</span>
                     </div>
                     <div class="wl-rail-stat">
                       <span class="wl-rail-stat-val">{Math.round(_amTotal).toLocaleString()}</span>
-                      <span class="wl-rail-stat-lbl">Active min</span>
+                      <span class="wl-rail-stat-lbl">{$_('wellness_ext.active_min')}</span>
                     </div>
                   </div>
                   {#if _calTotal > 0}
                     <p class="si-desc" style="margin-top:8px">
-                      Burned <strong>{Math.round(_calTotal).toLocaleString()} kcal</strong> total this week.
+                      {$_('wellness_ext.burned')} <strong>{Math.round(_calTotal).toLocaleString()} kcal</strong> {$_('wellness_ext.total_week')}
                     </p>
                   {/if}
                 </div>
@@ -2389,8 +2389,8 @@
                   <div class="si-header">
                     <span class="material-symbols-rounded si-icon">fitness_center</span>
                     <div class="si-title-wrap">
-                      <span class="si-title">Today's Workouts</span>
-                      <span class="si-sub">{_workouts.length} {_workouts.length === 1 ? 'session' : 'sessions'}</span>
+                      <span class="si-title">{$_('wellness_ext.today_s_workouts')}</span>
+                      <span class="si-sub">{_workouts.length} {_workouts.length === 1 ? $_('wellness_ext.session') : $_('wellness_ext.sessions')}</span>
                     </div>
                   </div>
                   <div class="wl-rail-workouts">
@@ -2409,7 +2409,7 @@
                           </span>
                         </div>
                         {#if w.has_gps}
-                          <span class="material-symbols-rounded wl-rail-workout-gps" title="GPS route available">map</span>
+                          <span class="material-symbols-rounded wl-rail-workout-gps" title={$_('wellness_ext.gps_route_available')}>map</span>
                         {/if}
                       </button>
                     {/each}
@@ -2421,24 +2421,24 @@
             <!-- Sleep Debt (rail duplicate) -->
             {#if sleepDebt != null}
               <div class="wl-rail-only">
-                <div class="card sleep-insight-card" style="margin-bottom:10px" title="Sleep Debt — the total sleep you've missed relative to your goal over the selected window. Calculated as a rolling total from today backwards — always reflects the most recent nights, not the date you're viewing.">
+                <div class="card sleep-insight-card" style="margin-bottom:10px" title={$_('wellness_ext.sleep_debt_total_sleep_you')}>
                   <div class="si-header">
                     <span class="material-symbols-rounded si-icon">battery_low</span>
                     <div class="si-title-wrap">
                       <span class="si-title">{$_('wellness_page.metric_group.sleep_debt')}</span>
-                      <span class="si-sub">Last {sleepDebt.nights} nights</span>
+                      <span class="si-sub">{$_('wellness_ext.last_nights', { values: { v0: sleepDebt.nights } })}</span>
                     </div>
                     <span class="si-value {sleepDebt.debtMin === 0 ? 'si-good' : sleepDebt.debtMin < 120 ? 'si-warn' : 'si-bad'}">
-                      {sleepDebt.debtMin === 0 ? 'On track' : fmtSleepStr(sleepDebt.debtMin)}
+                      {sleepDebt.debtMin === 0 ? $_('wellness_ext.track') : fmtSleepStr(sleepDebt.debtMin)}
                     </span>
                   </div>
                   {#if sleepDebt.debtMin > 0}
                     <p class="si-desc">
-                      You're {fmtSleepStr(sleepDebt.debtMin)} short of your {fmtSleepStr(sleepDebt.goalMin)} sleep goal across the last {sleepDebt.nights} nights.
-                      {#if sleepDebt.debtMin >= 120}Prioritize early bedtimes this week to recover.{:else}A consistent schedule should close the gap quickly.{/if}
+                      {$_('wellness_ext.you_re_short_sleep_goal', { values: { v0: fmtSleepStr(sleepDebt.debtMin), v1: fmtSleepStr(sleepDebt.goalMin), v2: sleepDebt.nights } })}
+                      {#if sleepDebt.debtMin >= 120}{$_('wellness_ext.prioritize_early_bedtimes_week_recover')}{:else}{$_('wellness_ext.consistent_schedule_should_close_gap')}{/if}
                     </p>
                   {:else}
-                    <p class="si-desc">You're meeting your sleep goal. Keep it up!</p>
+                    <p class="si-desc">{$_('wellness_ext.you_re_meeting_sleep_goal')}</p>
                   {/if}
                   <div class="si-range-chips">
                     {#each [7, 14, 30] as n}
@@ -2451,21 +2451,21 @@
             <!-- Chronotype (rail duplicate) -->
             {#if chronotype != null}
               <div class="wl-rail-only">
-                <div class="card sleep-insight-card" title="Chronotype — your natural sleep timing preference, derived from your average sleep midpoint over all available nights. This is a long-term trait that updates as more nights are synced — it always reflects your full history, not the specific date you're viewing.">
+                <div class="card sleep-insight-card" title={$_('wellness_ext.chronotype_natural_sleep_timing_preference')}>
                   <div class="si-header">
                     <span class="si-emoji">{chronotype.emoji ?? '⏳'}</span>
                     <div class="si-title-wrap">
-                      <span class="si-title">{chronotype.label ?? 'Building Profile…'}</span>
+                      <span class="si-title">{chronotype.label ?? $_('wellness_ext.building_profile')}</span>
                       <span class="si-sub">
-                        {#if chronotype.label}Avg sleep midpoint: {fmtTimeMin(chronotype.midpointMin)} · {chronotype.nights} nights
-                        {:else}{chronotype.nights}/{chronotype.needed} nights collected{/if}
+                        {#if chronotype.label}{$_('wellness_ext.avg_sleep_midpoint_nights', { values: { v0: fmtTimeMin(chronotype.midpointMin), v1: chronotype.nights } })}
+                        {:else}{$_('wellness_ext.nights_collected', { values: { v0: chronotype.nights, v1: chronotype.needed } })}{/if}
                       </span>
                     </div>
                   </div>
                   {#if chronotype.label}
                     <p class="si-desc">{chronotype.desc}</p>
                   {:else}
-                    <p class="si-desc">Syncing more nights will unlock your chronotype. Once {chronotype.needed} nights of sleep timing are available your profile will appear here.</p>
+                    <p class="si-desc">{$_('wellness_ext.syncing_more_nights_unlock_chronotype', { values: { v0: chronotype.needed } })}</p>
                   {/if}
                 </div>
               </div>
@@ -2474,16 +2474,16 @@
             <!-- Daily Readiness (rail duplicate) -->
             {#if readiness != null}
               <div class="wl-rail-only">
-                <div class="card sleep-insight-card readiness-card" style="margin-top:0" title="Daily Readiness — how recovered and prepared your body is for today, scored 1–100. Calculated from today's HRV and RHR compared to your 30-day personal baseline, plus last night's sleep score. Always reflects today's data — not the date you're viewing.">
+                <div class="card sleep-insight-card readiness-card" style="margin-top:0" title={$_('wellness_ext.daily_readiness_how_recovered_prepared')}>
                   {#if readiness.calibrating}
                     <div class="si-header">
                       <span class="material-symbols-rounded si-icon">battery_charging_full</span>
                       <div class="si-title-wrap">
                         <span class="si-title">{$_('wellness_deep.daily_readiness')}</span>
-                        <span class="si-sub">Calibrating… {readiness.data_days}/{readiness.needed} nights with HRV data</span>
+                        <span class="si-sub">{$_('wellness_ext.calibrating_nights_hrv_data', { values: { v0: readiness.data_days, v1: readiness.needed } })}</span>
                       </div>
                     </div>
-                    <p class="si-desc">Needs {readiness.needed} nights where your device recorded HRV during sleep. Fitbit only captures HRV on nights with a clean optical reading — wearing the device snugly helps.</p>
+                    <p class="si-desc">{$_('wellness_ext.needs_nights_where_device_recorded', { values: { v0: readiness.needed } })}</p>
                   {:else}
                     <div class="readiness-header">
                       <div class="readiness-header-left">
@@ -2491,7 +2491,7 @@
                         <div class="si-title-wrap">
                           <span class="si-title">{$_('wellness_deep.daily_readiness')}</span>
                           <span class="si-sub">
-                            HRV baseline {readiness.hrv_baseline} ms{readiness.rhr_baseline != null ? ` · RHR baseline ${readiness.rhr_baseline} bpm` : ''} · {readiness.data_days} days
+                            {$_('wellness_ext.hrv_baseline_ms_days', { values: { v0: readiness.hrv_baseline, v1: readiness.rhr_baseline != null ? ` · RHR baseline ${readiness.rhr_baseline} bpm` : '', v2: readiness.data_days } })}
                           </span>
                         </div>
                       </div>
@@ -2530,7 +2530,7 @@
                     {#if readiness.data_days < 30}
                       <div class="si-calibration-note">
                         <span class="material-symbols-rounded" style="font-size:14px;vertical-align:middle">info</span>
-                        Based on {readiness.data_days} days — accuracy improves as more data is collected.
+                        {$_('wellness_ext.based_days_accuracy_improves_more', { values: { v0: readiness.data_days } })}
                       </div>
                     {/if}
                   {/if}
@@ -2539,21 +2539,21 @@
             {/if}
             <!-- Resilience (rail duplicate) -->
             {@const _resCatR      = displayData.resilience_category}
-            {@const _resCatLabelR = _resCatR === 3 ? 'Optimal' : _resCatR === 2 ? 'Balanced' : _resCatR === 1 ? 'Low' : null}
-            {@const _resColorR    = _resCatLabelR === 'Optimal' ? 'var(--accent)' : _resCatLabelR === 'Balanced' ? '#f59e0b' : _resCatLabelR === 'Low' ? '#ef4444' : 'var(--text-3)'}
-            {@const _resTextR     = _resCatLabelR === 'Optimal' ? "Your body is showing strong signs of recovery and balance. A great day to take on what matters to you."
-                                  : _resCatLabelR === 'Balanced' ? "Your body is in a steady state today. A good day to maintain your routine and stay consistent."
-                                  : _resCatLabelR === 'Low' ? "Your body is asking for a bit more rest today. Taking it easier is a kind way to help yourself recharge."
+            {@const _resCatLabelR = _resCatR === 3 ? $_('wellness_ext.optimal_2') : _resCatR === 2 ? $_('wellness_ext.balanced') : _resCatR === 1 ? $_('wellness_ext.low_2') : null}
+            {@const _resColorR    = _resCatR === 3 ? 'var(--accent)' : _resCatR === 2 ? '#f59e0b' : _resCatR === 1 ? '#ef4444' : 'var(--text-3)'}
+            {@const _resTextR     = _resCatR === 3 ? $_('wellness_ext.body_showing_strong_signs_recovery')
+                                  : _resCatR === 2 ? $_('wellness_ext.body_steady_state_today_good')
+                                  : _resCatR === 1 ? $_('wellness_ext.body_asking_bit_more_rest')
                                   : null}
             {#if _resCatLabelR}
               <div class="wl-rail-only">
-                <div class="card sleep-insight-card readiness-card" style="margin-top:10px" title="Resilience — how your body is handling daily stress, classified as Optimal, Balanced, or Low. Combines physical calmness (HRV + resting heart rate), activity balance (step + active-minute target adherence), and sleep patterns (last night plus 7-day reservoir).">
+                <div class="card sleep-insight-card readiness-card" style="margin-top:10px" title={$_('wellness_ext.resilience_how_body_handling_daily')}>
                   <div class="readiness-header">
                     <div class="readiness-header-left">
                       <span class="material-symbols-rounded si-icon">self_improvement</span>
                       <div class="si-title-wrap">
                         <span class="si-title">{$_('wellness_deep.resilience')}</span>
-                        <span class="si-sub">Score: {Math.round(displayData.resilience_score ?? 0)} / 100</span>
+                        <span class="si-sub">{$_('wellness_ext.score', { values: { v0: Math.round(displayData.resilience_score ?? 0) } })}</span>
                       </div>
                     </div>
                     <div class="readiness-score-wrap">
@@ -2651,7 +2651,7 @@
       {#if _loadingGps}
         <div class="workout-map-placeholder">
           <span class="material-symbols-rounded spin">autorenew</span>
-          <span>Loading route…</span>
+          <span>{$_('wellness_ext.loading_route')}</span>
         </div>
       {:else if _workoutGps && _workoutGps.length > 1}
         <div class="workout-map" id="workout-map-container"></div>
@@ -2690,7 +2690,7 @@
           <span class="material-symbols-rounded">map</span>
           <span>{$_('wellness_deep.no_gps')}</span>
           <button class="btn btn-ghost" style="margin-top:8px;font-size:13px" on:click={() => _loadGpsData(w)}>
-            <span class="material-symbols-rounded" style="font-size:16px">refresh</span> Retry
+            <span class="material-symbols-rounded" style="font-size:16px">refresh</span> {$_('wellness_ext.retry')}
           </button>
         </div>
       {/if}

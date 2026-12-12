@@ -16,8 +16,8 @@
 <div class="section-body">
 
   <!-- Group: Food Row Display — what shows on each row in the Foods / Meals list -->
-  <p class="settings-group-heading">Food Row Display</p>
-  <p class="settings-group-sub">Fields shown on each row in the Foods, Meals, and Recipes tabs.</p>
+  <p class="settings-group-heading">{$_('routes_settings_diary_ext.food_row_display')}</p>
+  <p class="settings-group-sub">{$_('routes_settings_foods_ext.fields_shown_each_row_foods')}</p>
   <div class="card settings-card">
     <div class="setting-row">
       <div><span class="setting-label">{$_('settings_foods_picker.show_thumbnails')}</span><div class="setting-desc">{$_('settings_foods_picker.show_thumbnails_desc')}</div></div>
@@ -40,14 +40,14 @@
     </div>
     <div class="setting-divider"></div>
     <div class="setting-row">
-      <div><span class="setting-label">Show Yesterday's Meals</span><div class="setting-desc">Pin yesterday's meals as quick-add cards in the Meals tab. Tap the info icon to see what's in each one.</div></div>
+      <div><span class="setting-label">{$_('routes_settings_foods_ext.show_yesterday_s_meals')}</span><div class="setting-desc">{$_('routes_settings_foods_ext.pin_yesterday_s_meals_quick')}</div></div>
       <Toggle checked={$foodsShowYesterdayMeals} on:change={e => foodsShowYesterdayMeals.set(e.detail)} />
     </div>
   </div>
 
   <!-- Group: Sort & Source — default search source + per-tab sort order -->
-  <p class="settings-group-heading">Sort &amp; Source</p>
-  <p class="settings-group-sub">Default source when searching, and ordering on each list.</p>
+  <p class="settings-group-heading">{$_('routes_settings_foods_ext.sort_source')}</p>
+  <p class="settings-group-sub">{$_('routes_settings_foods_ext.default_source_searching_ordering_each')}</p>
   <div class="card settings-card">
     <div class="setting-row">
       <div>
@@ -60,7 +60,7 @@
           <option value="local">{$_('foods.sources.local')}</option>
           {#if $offEnabled}<option value="off">OFF</option>{/if}
           {#if $usdaEnabled}<option value="usda">USDA</option>{/if}
-          {#if _mealieEnabled}<option value="mealie">Mealie</option>{/if}
+          {#if _mealieEnabled}<option value="mealie">{$_('meal_editor_ext.mealie')}</option>{/if}
         </select>
       </div>
     </div>
@@ -68,7 +68,7 @@
     <div class="setting-row">
       <div>
         <span class="setting-label">{$_('settings_foods_picker.foods_sort')}</span>
-        <div class="setting-desc">How items are ordered in the Foods tab. Favorites are always pinned at the top regardless of sort.</div>
+        <div class="setting-desc">{$_('routes_settings_foods_ext.how_items_ordered_foods_tab')}</div>
       </div>
       <div class="select-wrap" style="width:160px">
         <select class="select sel-sm" value={$foodsSort} on:change={e => foodsSort.set(e.target.value)}>
@@ -82,7 +82,7 @@
     <div class="setting-row">
       <div>
         <span class="setting-label">{$_('settings_foods_picker.meals_sort')}</span>
-        <div class="setting-desc">How items are ordered in the Meals tab.</div>
+        <div class="setting-desc">{$_('routes_settings_foods_ext.how_items_ordered_meals_tab')}</div>
       </div>
       <div class="select-wrap" style="width:160px">
         <select class="select sel-sm" value={$mealsSort} on:change={e => mealsSort.set(e.target.value)}>
@@ -96,7 +96,7 @@
     <div class="setting-row">
       <div>
         <span class="setting-label">{$_('settings_scanner.recipes_sort')}</span>
-        <div class="setting-desc">How items are ordered in the Recipes tab.</div>
+        <div class="setting-desc">{$_('routes_settings_foods_ext.how_items_ordered_recipes_tab')}</div>
       </div>
       <div class="select-wrap" style="width:160px">
         <select class="select sel-sm" value={$recipesSort} on:change={e => recipesSort.set(e.target.value)}>
@@ -109,8 +109,8 @@
   </div>
 
   <!-- Group: Camera & Scanning — barcode scanner UX -->
-  <p class="settings-group-heading">Camera &amp; Scanning</p>
-  <p class="settings-group-sub">Barcode scanner audio, flashlight, and photo crop preferences.</p>
+  <p class="settings-group-heading">{$_('routes_settings_foods_ext.camera_scanning')}</p>
+  <p class="settings-group-sub">{$_('routes_settings_foods_ext.barcode_scanner_audio_flashlight_photo')}</p>
   <div class="card settings-card">
     <div class="setting-row"><span class="setting-label">{$_('settings_scanner.beep_on_scan')}</span><Toggle checked={$barcodeBeep} on:change={e => barcodeBeep.set(e.detail)} /></div>
     {#if isNative}

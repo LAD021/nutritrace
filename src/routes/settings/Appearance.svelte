@@ -13,36 +13,36 @@
   function set(key, value) { DB.setSetting(key, value); scheduleSave(key, value); }
 
   const ACCENT_COLORS = [
-    { value: 'mint',   label: 'Mint',   dark: '#4FFFB0', light: '#00C47A' },
-    { value: 'blue',   label: 'Blue',   dark: '#4FC3F7', light: '#0277BD' },
-    { value: 'red',    label: 'Red',    dark: '#FF7070', light: '#D93025' },
-    { value: 'purple', label: 'Purple', dark: '#CE93D8', light: '#8E24AA' },
-    { value: 'orange', label: 'Orange', dark: '#FFB547', light: '#E65100' },
-    { value: 'teal',   label: 'Teal',   dark: '#4DD0E1', light: '#00838F' },
-    { value: 'pink',   label: 'Pink',   dark: '#F48FB1', light: '#C2185B' },
-    { value: 'yellow', label: 'Yellow', dark: '#FFF176', light: '#F9A825' },
-    { value: 'indigo', label: 'Indigo', dark: '#9FA8DA', light: '#3949AB' },
-    { value: 'lime',   label: 'Lime',   dark: '#C5E1A5', light: '#558B2F' },
-    { value: 'rose',   label: 'Rose',   dark: '#FF80AB', light: '#E91E63' },
-    { value: 'cyan',   label: 'Cyan',   dark: '#80DEEA', light: '#0097A7' },
+    { value: 'mint',   label: $_('appearance_ext.mint'),   dark: '#4FFFB0', light: '#00C47A' },
+    { value: 'blue',   label: $_('appearance_ext.blue'),   dark: '#4FC3F7', light: '#0277BD' },
+    { value: 'red',    label: $_('appearance_ext.red'),    dark: '#FF7070', light: '#D93025' },
+    { value: 'purple', label: $_('appearance_ext.purple'), dark: '#CE93D8', light: '#8E24AA' },
+    { value: 'orange', label: $_('appearance_ext.orange'), dark: '#FFB547', light: '#E65100' },
+    { value: 'teal',   label: $_('appearance_ext.teal'),   dark: '#4DD0E1', light: '#00838F' },
+    { value: 'pink',   label: $_('appearance_ext.pink'),   dark: '#F48FB1', light: '#C2185B' },
+    { value: 'yellow', label: $_('appearance_ext.yellow'), dark: '#FFF176', light: '#F9A825' },
+    { value: 'indigo', label: $_('appearance_ext.indigo'), dark: '#9FA8DA', light: '#3949AB' },
+    { value: 'lime',   label: $_('appearance_ext.lime'),   dark: '#C5E1A5', light: '#558B2F' },
+    { value: 'rose',   label: $_('appearance_ext.rose'),   dark: '#FF80AB', light: '#E91E63' },
+    { value: 'cyan',   label: $_('appearance_ext.cyan'),   dark: '#80DEEA', light: '#0097A7' },
   ];
   const APPEARANCE_OPTS = [
-    { value: 'system', label: 'System Default' },
-    { value: 'dark',   label: 'Dark'           },
-    { value: 'light',  label: 'Light'          },
+    { value: 'system', label: $_('appearance_ext.system_default') },
+    { value: 'dark',   label: $_('appearance_ext.dark')           },
+    { value: 'light',  label: $_('appearance_ext.light')          },
   ];
   const NAV_STYLE_OPTS = [
-    { value: 'bottom',   label: 'Bottom tab bar' },
-    { value: 'sidebar',  label: 'Side panel'     },
-    { value: 'both',     label: 'Both'           },
+    { value: 'bottom',   label: $_('appearance_ext.bottom_tab_bar') },
+    { value: 'sidebar',  label: $_('appearance_ext.side_panel')     },
+    { value: 'both',     label: $_('appearance_ext.both')           },
   ];
   const START_PAGE_OPTS = [
-    { value: '/',           label: 'Diary'      },
-    { value: '/foods',      label: 'Foods'      },
-    { value: '/statistics', label: 'Statistics' },
-    { value: '/wellness',   label: 'Wellness'   },
-    { value: '/goals',      label: 'Goals'      },
-    { value: '/settings',   label: 'Settings'   },
+    { value: '/',           label: $_('appearance_ext.diary')      },
+    { value: '/foods',      label: $_('appearance_ext.foods')      },
+    { value: '/statistics', label: $_('appearance_ext.statistics') },
+    { value: '/wellness',   label: $_('appearance_ext.wellness')   },
+    { value: '/goals',      label: $_('appearance_ext.goals')      },
+    { value: '/settings',   label: $_('appearance_ext.settings')   },
   ];
 
   $: isDark = $appearance === 'dark' || ($appearance === 'system' && (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches));
@@ -154,8 +154,8 @@
 <div class="section-body">
 
   <!-- Group: Theme & Color -->
-  <p class="settings-group-heading">Theme &amp; Color</p>
-  <p class="settings-group-sub">System theme and accent palette used across the app.</p>
+  <p class="settings-group-heading">{$_('appearance_ext.theme_color')}</p>
+  <p class="settings-group-sub">{$_('appearance_ext.system_theme_accent_palette_used')}</p>
   <div class="card settings-card">
     <div class="setting-row">
       <span class="setting-label">{$_('settings.appearance.theme')}</span>
@@ -193,8 +193,8 @@
   </div>
 
   <!-- Group: Navigation -->
-  <p class="settings-group-heading">Navigation</p>
-  <p class="settings-group-sub">How you get around the app and where you land on open.</p>
+  <p class="settings-group-heading">{$_('appearance_ext.navigation')}</p>
+  <p class="settings-group-sub">{$_('appearance_ext.how_you_get_around_app')}</p>
   <div class="card settings-card">
     <div class="setting-row">
       <span class="setting-label">{$_('settings.appearance.navigation_style')}</span>
@@ -226,16 +226,16 @@
     <div class="setting-divider"></div>
     <div class="setting-row">
       <div>
-        <span class="setting-label">Force Mobile Layout</span>
-        <div class="setting-desc">For users who prefer the compact phone-style layout on large screens. When on, the large-screen breakpoints (Diary right rail, Settings two-pane, week strip) are all disabled at every viewport width, and drag-to-copy meals is turned off. Keep this off to use the full large-screen experience.</div>
+        <span class="setting-label">{$_('appearance_ext.force_mobile_layout')}</span>
+        <div class="setting-desc">{$_('appearance_ext.users_who_prefer_compact_phone')}</div>
       </div>
       <Toggle checked={$forceMobileLayout} on:change={e => forceMobileLayout.set(e.detail)} />
     </div>
   </div>
 
   <!-- Group: Motion & Chrome -->
-  <p class="settings-group-heading">Motion &amp; Chrome</p>
-  <p class="settings-group-sub">Animation intensity and top-of-page banner treatment.</p>
+  <p class="settings-group-heading">{$_('appearance_ext.motion_chrome')}</p>
+  <p class="settings-group-sub">{$_('appearance_ext.animation_intensity_top_page_banner')}</p>
   <div class="card settings-card">
     <div class="setting-row">
       <span class="setting-label">{$_('settings_main.reduce_motion')}</span>
@@ -285,7 +285,7 @@
 </div>
 
 <!-- Custom color picker sheet -->
-<Sheet bind:open={showColorSheet} title="Custom Color">
+<Sheet bind:open={showColorSheet} title={$_('settings_main.custom_color')}>
   <div class="cp-body">
     <!-- Live preview -->
     <div class="cp-preview" style="background:{customColorHex}">
@@ -293,7 +293,7 @@
     </div>
     <!-- Hue slider -->
     <div class="cp-slider-group">
-      <label class="form-label">Hue</label>
+      <label class="form-label">{$_('appearance_ext.hue')}</label>
       <div class="cp-slider-wrap">
         <input type="range" class="cp-slider cp-hue" min="0" max="360"
           bind:value={cpHue} on:input={cpUpdateFromSliders} />

@@ -554,7 +554,7 @@
           <label class="sc-label">{$_('barcode_scanner.camera')}</label>
           <select class="sc-select" bind:value={selectedCamId} on:change={onCamChange}>
             {#if cameras.length === 0}
-              <option>Loading…</option>
+              <option>{$_('barcode_scanner_ext.loading')}</option>
             {:else}
               {#each cameras as cam}
                 <option value={cam.deviceId}>{cam.label}</option>
@@ -587,12 +587,12 @@
       <div class="scanner-actions">
         <button class="sc-btn" on:click={refresh}>
           <span class="material-symbols-rounded">refresh</span>
-          Refresh
+          {$_('barcode_scanner_ext.refresh')}
         </button>
         {#if torchVisible}
           <button class="sc-btn" class:sc-btn-torch={torchOn} on:click={toggleTorch}>
             <span class="material-symbols-rounded">{torchOn ? 'flash_on' : 'flash_off'}</span>
-            {torchOn ? 'Flash On' : 'Flash Off'}
+            {torchOn ? $_('barcode_scanner_ext.flash') : $_('barcode_scanner_ext.flash_off')}
           </button>
         {/if}
       </div>
