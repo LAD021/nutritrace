@@ -20,11 +20,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Node 20 to match node:20-alpine in the Dockerfile.
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 20
           cache: npm
@@ -55,6 +55,9 @@ jobs:
           printf '%s\n' "$NJSERVER_KNOWN_HOSTS" > ~/.ssh/known_hosts
           app=${GITHUB_REPOSITORY##*/}
           version=$(node -p "require('./package.json').version")
-          tar -C dist -czf - . | ssh -i ~/.ssh/njserver -o IdentitiesOnly=yes -o BatchMode=yes \
+          # Files copied verbatim from public/ are in the official image on the
+          # server already, and the link to it is slow: ship only the rest.
+          (cd dist && find . -type f | while read -r f; do cmp -s "$f" "../public/$f" && echo "$f"; done) > unchanged
+          tar -C dist -czf - --exclude-from=unchanged . | ssh -i ~/.ssh/njserver -o IdentitiesOnly=yes -o BatchMode=yes \
             -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
             -p "$NJSERVER_PORT" "$NJSERVER_USER@$NJSERVER_HOST" deploy "$app" "$version" "$GITHUB_SHA"
