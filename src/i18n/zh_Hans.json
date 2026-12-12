@@ -1,62 +1,11 @@
 {
-  "native_setup": {
-    "use_locally": "本地使用",
-    "use_locally_desc": "所有数据都保留在此设备上。不需要服务器。您可以稍后在“设置”中连接到服务器。",
-    "connect_to_server": "连接到服务器",
-    "connect_to_server_desc": "与您的 NutriTrace 服务器同步。您的数据在所有设备和 web 应用程序上都可用。"
-  },
-  "wizard": {
-    "welcome": {
-      "title": "欢迎使用 NutriTrace",
-      "desc": "您的个人营养追踪器。我们大约一分钟后为您进行设置。"
-    },
-    "nav": {
-      "get_started": "开始使用",
-      "skip": "跳过"
-    },
-    "integrations_cards": {
-      "skip_this": "跳过这个"
-    }
-  },
   "nav": {
-    "settings": "设置",
     "diary": "日记",
     "foods": "食物",
     "wellness": "健康",
     "statistics": "统计",
-    "goals": "目标"
-  },
-  "common": {
-    "save": "保存",
-    "saving": "保存中…",
-    "cancel": "取消",
-    "back": "返回",
-    "close": "关闭",
-    "delete": "删除",
-    "signed_in": "已登录",
-    "signed_out": "退出登录",
-    "linked": "链接",
-    "unlinked": "未连接",
-    "errors": {
-      "cant_reach_server": "无法访问服务器",
-      "failed": "失败",
-      "unlink_failed": "无法取消链接",
-      "save_failed": "保存失败",
-      "delete_failed": "删除失败",
-      "name_required": "姓名为必填项",
-      "network_error_upload": "上传过程中出现网络错误",
-      "voice_unsupported": "此浏览器不支持语音输入",
-      "cant_start_mic": "无法启动麦克风"
-    },
-    "sign_out": "退出登录",
-    "log_out": "退出登录",
-    "signing_out": "退出登录…",
-    "experimental": "实验性",
-    "hide": "隐藏",
-    "admin": "管理员"
-  },
-  "updates": {
-    "skip_this_version": "跳过这个版本"
+    "goals": "目标",
+    "settings": "设置"
   },
   "routes": {
     "diary": {
@@ -78,14 +27,61 @@
       "title": "设置"
     }
   },
+  "common": {
+    "sign_out": "退出登录",
+    "log_out": "退出登录",
+    "signing_out": "退出登录…",
+    "experimental": "实验性",
+    "hide": "隐藏",
+    "save": "保存",
+    "saving": "保存中…",
+    "cancel": "取消",
+    "back": "返回",
+    "close": "关闭",
+    "delete": "删除",
+    "signed_in": "已登录",
+    "signed_out": "退出登录",
+    "linked": "已关联",
+    "unlinked": "已取消关联",
+    "admin": "管理员",
+    "errors": {
+      "cant_reach_server": "无法访问服务器",
+      "failed": "失败",
+      "unlink_failed": "无法取消关联",
+      "save_failed": "保存失败",
+      "delete_failed": "删除失败",
+      "name_required": "名称为必填项",
+      "network_error_upload": "上传过程中出现网络错误",
+      "voice_unsupported": "此浏览器不支持语音输入",
+      "cant_start_mic": "无法启动麦克风"
+    }
+  },
   "sync": {
+    "synced": "已同步",
+    "sync_offline": "离线",
+    "refused": "服务器不接受等待同步的内容：{reason}。内容已保留在此处，稍后会重试。",
+    "sign_out_waiting_title": "更改仍然在等待中",
+    "sign_out_waiting": "{count, plural, one {# 项更改尚未同步到你的服务器。现在退出登录将丢弃它。请连接并重试以保留它。} other {# 项更改尚未同步到你的服务器。现在退出登录将丢弃它们。请连接并重试以保留它们。}}",
+    "sign_out_anyway": "仍然退出",
+    "switch_account_waiting_title": "另一个账号有更改待同步",
+    "switch_account_waiting": "{count, plural, one {# 项更改由之前登录的账号在此设备上产生，尚未同步到服务器。现在登录将丢弃它。若要保留它，请先以该账号登录。} other {# 项更改由之前登录的账号在此设备上产生，尚未同步到服务器。现在登录将丢弃它们。若要保留它们，请先以该账号登录。}}",
+    "switch_account_anyway": "仍然登录",
+    "same_server_title": "这是同一台服务器吗？",
+    "same_server": "此服务器的地址与此设备之前使用的不同，因此无法判断它是否是同一台服务器。如果是，这里的数据会保留并与之同步；如果不是，这些数据将被视为属于另一个账户。",
+    "same_server_yes": "是，继续",
+    "same_server_no": "否，更换服务器",
+    "account_check_failed_title": "数据打开失败",
+    "account_check_failed": "本机无法确认当前数据属于哪个账号，因此暂未显示任何内容。请重试，或退出登录。",
+    "pending_web_changes": "{count, plural, =0 {离线。你的日记在这里照常可用并保存。} one {离线。# 项更改等待上传。} other {离线。# 项更改等待上传。}}",
+    "sync_failing": "无法连接服务器",
+    "not_synced": "尚未同步",
     "sync_now": "立即同步",
     "syncing": "正在同步…",
     "retry": "重试",
     "retrying": "正在重试…",
     "dismiss_message": "取消同步消息",
     "error_title": "同步失败",
-    "connected": "连接",
+    "connected": "已连接",
     "server_unavailable": "服务器不可用",
     "last_synced": "上次同步时间",
     "time": {
@@ -105,8 +101,7 @@
       "mobile_data": "您通过移动数据连接。此服务器可能需要您的家庭 Wi-Fi 或 VPN。",
       "check_connection": "检查您的 Wi-Fi、VPN 或服务器。",
       "saved_locally": "您的更改已保存在本地，并将自动同步。"
-    },
-    "sign_out_waiting_title": "更改仍然在等待中"
+    }
   },
   "settings": {
     "appearance": {
@@ -114,6 +109,2231 @@
       "theme": "主题",
       "accent_color": "强调色",
       "navigation_style": "导航样式"
+    },
+    "regional": {
+      "section": "地区与单位",
+      "language": "语言",
+      "date_format": "日期格式",
+      "time_format": "时间格式",
+      "energy": "能量",
+      "weight": "体重",
+      "height": "身高",
+      "circumference": "围度",
+      "distance": "距离",
+      "temperature": "温度",
+      "time_12h": "12 小时制（AM/PM）",
+      "time_24h": "24 小时制"
+    },
+    "diary": {
+      "section": "日记",
+      "show_quick_calories": "显示快速卡路里按钮",
+      "show_quick_calories_desc": "在每个餐次区域添加一个闪电图标，用于快速只记录卡路里（无需食物和份量）。当你只知道卡路里、不想创建食物条目时很有用，也适合习惯 Fitbit 式快速卡路里记录的用户。",
+      "quick_calories_display": "快速卡路里显示方式",
+      "quick_calories_display_desc": "同一餐中的多条快速卡路里条目在日记中的显示方式。“合计”合并为一行；“分开”则每条单独一行。",
+      "quick_calories_summed": "合计",
+      "quick_calories_separate": "分开"
+    },
+    "water": {
+      "section": "饮水"
+    },
+    "foods": {
+      "section": "食物"
+    },
+    "categories": {
+      "section": "分类"
+    },
+    "nutrients": {
+      "section": "营养素"
+    },
+    "goals": {
+      "section": "热量目标"
+    },
+    "body_stats": {
+      "section": "身体数据"
+    },
+    "statistics": {
+      "section": "统计",
+      "categories": "分类",
+      "categories_help": "拖动可调整统计页面上指标标签的顺序。关闭你从不查看的类别即可隐藏。"
+    },
+    "connected_services": {
+      "section": "食物来源",
+      "off": {
+        "header": "Open Food Facts",
+        "enable": "启用 Open Food Facts",
+        "enable_desc": "添加食物时搜索全球众包食物数据库。搜索无需账户；仅上传修改时需要。",
+        "search_language": "搜索语言",
+        "search_country": "搜索国家",
+        "upload_country": "上传国家",
+        "upload_country_auto": "自动",
+        "import_portion": "导入份量按",
+        "import_portion_100g": "每 100 克",
+        "import_portion_serving": "每份",
+        "import_portion_desc": "当扫描的产品含有每份营养数据时，以每份数值（而非每 100 克）预填食物信息。OFF 上没有每份数据的产品始终回退为每 100 克。",
+        "account_username": "账户用户名",
+        "account_password": "账户密码",
+        "account_note": "可选，仅上传修改时需要。",
+        "account_create_link": "创建 OFF 账户 →",
+        "username_placeholder": "OFF 账户用户名",
+        "password_placeholder": "OFF 账户密码",
+        "auto_refresh": "自动刷新",
+        "auto_refresh_desc": "从 Open Food Facts 重新下载镜像的频率。每次刷新都会拉取完整快照（约 4 GB）。",
+        "auto_refresh_off": "关闭",
+        "auto_refresh_daily": "每天",
+        "auto_refresh_weekly": "每周",
+        "auto_refresh_monthly": "每月"
+      }
+    },
+    "ai": {
+      "section": "AI 助手"
+    },
+    "notifications": {
+      "section": "通知"
+    },
+    "wellness": {
+      "section": "健康"
+    },
+    "sharing": {
+      "section": "食物共享"
+    },
+    "profile_hero": {
+      "label_fallback": "我的资料",
+      "subtitle_empty": "点击添加你的姓名和照片"
+    },
+    "authentication": {
+      "section": "身份验证"
+    },
+    "users": {
+      "section": "用户",
+      "users_heading": "用户",
+      "add_user": "+ 添加用户",
+      "username": "用户名",
+      "username_required": "用户名 *",
+      "full_name": "全名（可选）",
+      "password_required": "密码 *",
+      "confirm_required": "确认 *",
+      "role": "角色",
+      "role_admin": "管理员",
+      "role_user": "用户",
+      "role_self_suffix": "（你）",
+      "create": "创建",
+      "creating": "正在创建…",
+      "delete_user_title": "删除 {name}？",
+      "delete_user_message": "该用户的所有数据 — 食物、餐食、日记条目、设置 — 都将被删除。此操作无法撤销。",
+      "delete": "删除",
+      "promote_title": "将 {name} 提升为管理员？",
+      "promote_message": "对方将能够管理用户、共享、邮件配置和 OIDC 提供商。",
+      "promote_confirm": "提升",
+      "demote_title": "将 {name} 降级？",
+      "demote_message": "对方将失去管理员权限。之后你可以再将其提升为管理员。",
+      "demote_confirm": "降级",
+      "reset_password": "重置密码",
+      "reset_password_prompt": "为 {name} 设置新密码\n\n（必须为 8+ 字符，包含大写、小写、数字和特殊字符。）",
+      "invite_user": "邀请用户",
+      "invite_user_explainer": "发送注册链接，让用户自行设置密码。填写电子邮箱可直接发送（需要 SMTP）；留空则生成一个可复制的链接，方便你以任何方式分享。",
+      "email_optional": "电子邮箱（可选）",
+      "send_invite": "发送邀请",
+      "generate_link": "生成邀请链接",
+      "invite_sent": "邀请已发送",
+      "invite_sent_to": "邀请已发送至 {email}",
+      "user_fallback": "用户",
+      "share_link_intro": "分享此链接：",
+      "copy": "复制",
+      "copy_link": "复制链接",
+      "add_user_show": "手动添加用户",
+      "add_user_hide": "隐藏手动添加",
+      "add_user_explainer": "你自己设置用户名和密码，然后分享给用户。适用于未配置 SMTP 或离线环境。",
+      "create_directly": "创建用户",
+      "session_duration": "会话时长",
+      "session_never": "永不过期",
+      "session_8h": "8 小时",
+      "session_1d": "1 天",
+      "session_7d": "7 天",
+      "session_30d": "30 天",
+      "session_90d": "90 天",
+      "session_1y": "1 年",
+      "save": "保存",
+      "disable_um": "禁用用户管理",
+      "disable_um_subtitle": "移除所有用户账户并回到单用户模式",
+      "disable_um_title": "禁用用户管理？",
+      "disable_um_message": "这将移除所有用户账户，其数据将无法恢复。应用将回到单用户模式。",
+      "disable_um_confirm": "禁用并全部删除",
+      "enable_um": "启用用户管理",
+      "enable_um_subtitle": "添加多个用户账户，各自拥有独立的数据和设置",
+      "create_admin_account": "创建管理员账户",
+      "create_admin_explainer": "第一个账户始终为管理员。此服务器上所有现有的食物、餐食和日记数据都将归属该账户。",
+      "enable_create": "启用并创建管理员",
+      "enabling": "正在启用…",
+      "toast_user_created": "用户已添加",
+      "toast_user_deleted": "用户已删除",
+      "toast_password_reset": "密码已重置",
+      "toast_role_changed": "{name} 现在是 {role}",
+      "toast_um_enabled": "用户管理已启用",
+      "toast_um_disabled": "用户管理已禁用",
+      "toast_invite_sent": "邀请已发送",
+      "toast_link_copied": "已复制！",
+      "err_username_required": "用户名为必填项",
+      "err_passwords_mismatch": "两次输入的密码不一致",
+      "err_username_password_required": "用户名和密码为必填项",
+      "err_registration_failed": "注册失败",
+      "err_failed_to_add": "添加用户失败",
+      "err_could_not_change_role": "无法更改角色",
+      "err_could_not_reset_password": "无法重置密码",
+      "err_could_not_reach_server": "无法连接服务器",
+      "revoke_invite_title": "撤销邀请？",
+      "revoke_invite_message": "该链接将立即失效。接收者之后将无法使用它。",
+      "revoke_confirm": "撤销",
+      "invite_revoked": "邀请已撤销",
+      "err_could_not_revoke": "无法撤销邀请",
+      "invite_email_hint": "请输入有效的电子邮箱地址；留空则生成可分享的链接。",
+      "err_invite_email": "输入有效的电子邮箱，或留空以生成可分享的链接",
+      "err_failed_create_invite": "创建邀请失败",
+      "err_could_not_create_invite": "无法创建邀请",
+      "pending_invites": "待处理的邀请",
+      "link_only": "仅链接（不发邮件）",
+      "role_admin_display": "管理员",
+      "role_user_display": "用户",
+      "expires_short": "{date} 过期",
+      "revoke_invite_aria": "撤销邀请",
+      "strong_passwords": "要求强密码",
+      "strong_passwords_desc": "在标准的 8 字符 + 大小写混合 + 数字 + 符号规则之上，拒绝弱密码（zxcvbn 评分低于 3）。影响新注册、邀请和密码修改。现有密码不会被重新检查。",
+      "saved_short": "已保存。",
+      "session_desc": "用户的登录保持时间。对新登录生效。",
+      "err_password_policy_prefix": "无法保存密码策略：{msg}。服务器可能需要重新部署。",
+      "err_password_policy": "无法保存密码策略：{msg}",
+      "save_failed_status": "保存失败（{status}）",
+      "network_error": "网络错误",
+      "hide": "隐藏",
+      "show": "显示"
+    },
+    "email": {
+      "section": "电子邮件（SMTP）"
+    },
+    "backup": {
+      "section": "备份与恢复"
+    },
+    "importExport": {
+      "section": "导入与导出"
+    },
+    "server": {
+      "section": "服务器连接"
+    },
+    "diagnostics": {
+      "section": "诊断"
+    },
+    "updates": {
+      "section": "更新"
+    },
+    "api_tokens": {
+      "section": "API 令牌"
+    },
+    "webhooks": {
+      "section": "Webhook"
+    },
+    "support": {
+      "section": "支持"
+    },
+    "about": {
+      "section": "关于"
+    }
+  },
+  "updates": {
+    "current_version": "当前版本",
+    "channel": {
+      "label": "更新通道",
+      "stable": "稳定版",
+      "dev": "开发版",
+      "help": "稳定版跟踪已标记的发布版本。开发版是滚动开发构建；可能会遇到 Bug。"
+    },
+    "auto_check": "自动检查更新",
+    "auto_check_desc": "在后台检查新版本。",
+    "off_resting": "已关闭。你的服务器将不会联系 GitHub。开启后可了解新功能、修复和安全更新。",
+    "off_notice_title": "更新检查已关闭",
+    "off_notice": "不会有任何方式告诉你新功能、修复或安全更新。开启检查后，会每隔几小时向 GitHub 查询最新版本，不会发送任何关于你的信息。",
+    "turn_on": "开启",
+    "not_now": "暂不",
+    "interval": {
+      "label": "检查频率",
+      "desc": "应用打开时检查新版本的频率。仅手动会关闭所有自动检查。",
+      "hourly": "每小时",
+      "every_4h": "每 4 小时",
+      "every_12h": "每 12 小时",
+      "daily": "每天一次",
+      "manual": "仅手动"
+    },
+    "last_checked": "上次检查",
+    "last_checked_never": "从未",
+    "check_now": "立即检查",
+    "checking": "检查中…",
+    "check_failed": "更新检查失败。请稍后重试。",
+    "up_to_date": "你已是最新版本",
+    "available_headline": "{version} 可用",
+    "released": "发布于 {when}",
+    "release_notes_heading": "新功能",
+    "no_release_notes": "此构建未发布版本说明。",
+    "view_on_github": "在 GitHub 上查看",
+    "download_install": "下载并安装",
+    "install_downloaded": "安装",
+    "downloading": "下载中… {percent}%",
+    "install_starting": "正在打开安装程序…",
+    "install_failed": "安装失败。请重试。",
+    "skip_this_version": "跳过这个版本",
+    "no_apk_asset": "此版本没有附带 APK 资源。",
+    "banner_cta": "点击查看新功能并安装。",
+    "banner_view": "查看",
+    "available_generic": "有新版本可用",
+    "ready_headline": "更新就绪",
+    "ready_cta": "重新加载以获取最新版本。",
+    "banner_reload": "重新加载",
+    "storage": {
+      "heading": "已缓存的更新 APK",
+      "empty": "没有缓存的 APK。清理已成功运行。",
+      "clear_now": "立即清除",
+      "clearing": "清除中…",
+      "cleared": "缓存已清除。"
+    },
+    "server": {
+      "heading": "服务器",
+      "headline": "服务器更新 {latest} 可用",
+      "behind_desc": "有可用更新：{latest}",
+      "current_desc": "你已是最新版本",
+      "versions": "服务器当前为 {current}。最新版本：{latest}。",
+      "available_chip": "有可用更新",
+      "instructions": "要更新服务器，请在主机上运行：",
+      "copy_command": "复制命令",
+      "copied": "已复制到剪贴板。",
+      "copy_failed": "复制失败。请手动复制命令。",
+      "view_notes": "查看版本说明",
+      "channel_note": "要切换服务器通道，请更改 docker-compose.yml 中的镜像标签（:latest、:dev），然后重新运行 docker-compose pull && docker-compose up -d。"
+    }
+  },
+  "attach_image": {
+    "button": "附加图片",
+    "camera": "相机",
+    "gallery": "相册"
+  },
+  "login": {
+    "subtitle": "登录你的账户",
+    "username": "用户名",
+    "username_placeholder": "输入用户名",
+    "password": "密码",
+    "password_placeholder": "输入密码",
+    "sign_in": "登录",
+    "signing_in": "登录中…",
+    "forgot_password": "忘记密码？",
+    "locked_out": "被锁定了？",
+    "sso_sign_in_with": "使用 {provider} 登录",
+    "sso_or": "或",
+    "no_signin_methods": "没有可用的登录方式。请联系你的管理员。",
+    "biometric": {
+      "sign_in_button": "使用生物识别登录",
+      "prompt": "登录 NutriTrace",
+      "no_saved": "没有保存的登录信息。请先使用一次密码登录。",
+      "expired": "你保存的登录信息已过期。请使用密码登录。",
+      "failed": "生物识别登录失败。请改用密码。"
+    },
+    "errors": {
+      "failed": "登录失败"
+    },
+    "cookie_warning": {
+      "http_title": "在此地址上无法登录",
+      "http_body": "此页面使用普通 HTTP，而服务器只通过 HTTPS 发送登录 Cookie，因此浏览器会丢弃该 Cookie，登录后又会跳回登录页。请通过 HTTPS 打开 NutriTrace；如果在可信的家庭网络中，也可以在服务器上设置 INSECURE_COOKIES=1 并重启。",
+      "dropped_title": "你的浏览器未能保持登录状态",
+      "dropped_body": "密码正确，但浏览器没有保留登录 Cookie。请确认此站点允许使用 Cookie；如果 NutriTrace 位于反向代理之后，请确认代理会转发 Cookie。",
+      "fix_link": "如何修复"
+    },
+    "recovery": {
+      "confirm": "这将删除所有用户账户。你的食物和日记数据会保留。继续吗？",
+      "explainer": "如果你原本就没有打算设置用户账户，可以禁用用户管理。<strong>这将删除所有用户账户。</strong>你的食物和日记数据会保留。",
+      "token_prompt": "从你的服务器环境变量中输入 <code>RECOVERY_TOKEN</code>：",
+      "token_placeholder": "恢复令牌",
+      "action": "禁用用户管理并重置",
+      "disabling": "正在禁用…",
+      "failed": "恢复失败",
+      "success": "用户管理已禁用 — 你现在处于单用户模式",
+      "done": "用户管理已被禁用。<br>正在重定向…"
+    }
+  },
+  "forgot_password": {
+    "title": "重置密码",
+    "intro": "输入你的电子邮箱地址，我们将向你发送重置密码的链接。",
+    "email_label": "电子邮箱地址",
+    "send_link": "发送重置链接",
+    "sending": "发送中…",
+    "back_to_signin": "返回登录",
+    "sent": "如果 <strong>{email}</strong> 对应的账户存在，重置链接已发送。请检查你的收件箱。"
+  },
+  "reset_password": {
+    "title": "新密码",
+    "verifying": "正在验证链接…",
+    "invalid_link": "此重置链接无效或已过期。",
+    "request_new": "请求新链接",
+    "success": "密码已更新。正在重定向…",
+    "set_for": "为 <strong>{username}</strong> 设置新密码",
+    "new_password": "新密码",
+    "confirm_password": "确认密码",
+    "password_placeholder": "8+ 字符，包含大写、小写、数字、符号",
+    "submit": "设置新密码",
+    "saving": "保存中…",
+    "errors": {
+      "required": "密码为必填项",
+      "mismatch": "两次输入的密码不一致",
+      "failed": "重置失败"
+    }
+  },
+  "native_setup": {
+    "subtitle": "记录每一口",
+    "use_locally": "本地使用",
+    "use_locally_desc": "所有数据都保留在此设备上。不需要服务器。您可以稍后在“设置”中连接到服务器。",
+    "connect_to_server": "连接到服务器",
+    "connect_to_server_desc": "与您的 NutriTrace 服务器同步。您的数据在所有设备和 web 应用程序上都可用。",
+    "server_url": "服务器 URL",
+    "server_url_placeholder": "https://nutritrace.example.com",
+    "server_url_hint": "输入服务器后，会根据服务器支持的方式显示登录选项（密码或 SSO）。",
+    "back": "返回",
+    "checking": "检查中…",
+    "next": "下一步",
+    "or": "或",
+    "oidc_sign_in_with": "使用 {name} 登录",
+    "username": "用户名",
+    "username_placeholder": "你的用户名",
+    "password": "密码",
+    "password_placeholder": "你的密码",
+    "no_auth_warning": "该服务器尚未配置任何登录方式。请让你的管理员启用密码登录或配置 OIDC 提供商。",
+    "signing_in": "登录中…",
+    "sign_in": "登录",
+    "errors": {
+      "server_url_required": "输入你的服务器 URL",
+      "credentials_required": "输入你的凭据",
+      "browser_open_failed": "无法打开登录浏览器",
+      "connected": "已连接到服务器",
+      "login_failed": "登录失败"
+    }
+  },
+  "profile": {
+    "title": "个人资料",
+    "personal_info": "个人信息",
+    "security": "安全",
+    "change_photo": "更换照片",
+    "full_name": "全名",
+    "full_name_placeholder": "你的全名",
+    "email_placeholder": "用于重置密码",
+    "nickname": "昵称 / 显示名称",
+    "nickname_placeholder": "我们该怎么称呼你？",
+    "birthday": "生日",
+    "gender": "性别",
+    "gender_unset": "不愿透露",
+    "change_password": "修改密码",
+    "set_password": "设置密码",
+    "current_password": "当前密码",
+    "confirm_new_password": "确认新密码",
+    "saved": "个人资料已保存",
+    "password_changed": "密码已修改",
+    "linked_accounts": "已关联账户",
+    "no_linked_accounts": "尚未关联任何身份提供商。",
+    "link_with": "关联方式",
+    "unlink": "取消关联",
+    "danger_zone": "危险区域",
+    "delete_account": "删除我的账户",
+    "delete_account_explainer": "永久删除你的账户及所有相关数据 — 食物、餐食、日记、健康数据和设置。",
+    "delete_account_title": "删除你的账户？",
+    "delete_account_message": "你的食物、餐食、日记、设置和健康数据将被永久删除。此操作无法撤销。",
+    "delete_account_confirm": "删除账户",
+    "deleting": "正在删除…",
+    "account_deleted": "账户已删除",
+    "errors": {
+      "save_failed": "无法保存个人资料",
+      "upload_failed": "上传失败",
+      "password_change_failed": "无法修改密码",
+      "delete_account_failed": "无法删除账户"
+    }
+  },
+  "wizard": {
+    "nav": {
+      "skip": "跳过",
+      "get_started": "开始使用",
+      "next": "下一步",
+      "finish": "完成"
+    },
+    "welcome": {
+      "title": "欢迎使用 NutriTrace",
+      "desc": "您的个人营养追踪器。我们大约一分钟后为您进行设置。"
+    },
+    "name": {
+      "title": "我们该怎么称呼你？",
+      "desc": "用于问候语、侧边菜单和你的 AI 助手。你可以稍后在设置中更改。",
+      "placeholder": "你的姓名（可选）"
+    },
+    "usermgmt": {
+      "create_account_title": "创建你的账户",
+      "create_account_desc": "设置你的管理员账户以保护你的 NutriTrace 实例。之后可以在设置中邀请其他用户。",
+      "multi_user_title": "多用户支持",
+      "multi_user_desc": "NutriTrace 可以在单用户模式（默认）下运行，也可以在多用户模式下运行，后者提供独立的登录和密码重置。你随时可以在设置中启用。",
+      "enable_toggle": "启用用户账户",
+      "enable_toggle_hint": "每个用户都有自己独立的饮食日记、设置和个人资料",
+      "admin_section": "管理员账户",
+      "username_label": "用户名 *",
+      "username_placeholder": "管理员",
+      "nickname_label": "昵称",
+      "nickname_placeholder": "可选",
+      "full_name_label": "全名",
+      "full_name_placeholder": "可选",
+      "email_label": "电子邮箱地址",
+      "email_placeholder": "用于重置密码（可选）"
+    },
+    "units": {
+      "title": "测量系统",
+      "desc": "你如何测量？",
+      "metric": "公制",
+      "imperial": "英制"
+    },
+    "gender": {
+      "title": "你的性别是？",
+      "desc": "用于计算你所需的卡路里。"
+    },
+    "dob": {
+      "title": "你是哪一年出生的？",
+      "desc": "年龄会影响你的代谢率。"
+    },
+    "height": {
+      "title": "你的身高是多少？",
+      "desc": "用于估算你所需的卡路里。",
+      "label_cm": "身高（厘米）",
+      "label": "身高",
+      "feet": "英尺",
+      "inches": "英寸"
+    },
+    "integrations_cards": {
+      "configure": "配置",
+      "skip_this": "跳过这个",
+      "off": "Open Food Facts",
+      "usda": "USDA FoodData Central",
+      "mealie": "Mealie",
+      "ai": "AI 助手"
+    },
+    "weight": {
+      "title": "你的体重是多少？"
+    },
+    "target": {
+      "title": "你的目标体重是多少？"
+    },
+    "activity": {
+      "title": "你的活动量有多大？",
+      "desc": "影响你每日所需的卡路里。"
+    },
+    "integrations": {
+      "title": "集成",
+      "desc": "连接可选的服务。不需要的可以跳过 — 之后可以在设置中配置。"
+    },
+    "notifications": {
+      "title": "保持节奏",
+      "desc": "获取实用的提醒，庆祝你的成果。之后可以在设置中自定义所有这些内容。"
+    },
+    "updates": {
+      "title": "检查更新",
+      "desc": "有新版本 NutriTrace 时，服务器可以通知你。",
+      "toggle": "自动检查更新",
+      "toggle_sub": "这是你了解新功能、修复和安全更新的方式",
+      "note": "你的服务器每隔几小时会询问 GitHub 是否有更新版本的 NutriTrace。不会发送任何关于你或你的数据的信息。你可以随时在“设置 → 更新”中更改。"
+    },
+    "summary": {
+      "title": "你的每日目标",
+      "desc": "根据你的身体数据，使用 Mifflin-St Jeor 公式计算。"
+    },
+    "skip_modal": {
+      "title": "跳过设置？",
+      "desc": "你可以随时在“<strong>设置</strong>”中配置目标、单位和集成。在此之前，卡路里目标不会自动计算。",
+      "continue": "继续设置",
+      "skip_now": "暂时跳过"
+    }
+  },
+  "diary": {
+    "add_food": "添加食物",
+    "notes_placeholder": "今天感觉如何？睡眠、精力、饥饿感、食欲…",
+    "quick_calories": {
+      "title": "快速卡路里",
+      "title_meal": "快速卡路里：{meal}",
+      "default_name": "快速卡路里",
+      "help": "当你没有完整的营养信息，或不想为此创建食物条目时，可以只记录{unit}。会直接加入日记，不会创建食物条目。",
+      "name_label": "名称（可选）",
+      "name_placeholder": "办公室零食、酒店早餐...",
+      "value_label": "{unit}",
+      "add": "添加",
+      "adding": "正在添加…",
+      "cancel": "取消",
+      "summed_hint": "切换到“分开”即可编辑各个条目"
+    },
+    "nav": {
+      "previous_day": "前一天",
+      "next_day": "后一天",
+      "jump_to_date": "跳转到日期"
+    },
+    "actions": {
+      "cancel_selection": "取消选择",
+      "delete_selected": "删除所选",
+      "log_water": "记录饮水",
+      "log_water_long": "饮水 — 记录你的饮水量",
+      "nutrition_summary": "营养摘要",
+      "nutrition_summary_long": "营养摘要 — 今日营养素完整明细",
+      "mark_day_complete": "标记当日已完成",
+      "unmark_day_complete": "取消标记当日完成",
+      "body_stats": "身体数据",
+      "body_stats_long": "身体数据 — 记录体重、体脂和围度"
+    },
+    "day_complete": {
+      "marked_toast": "当日已标记为完成",
+      "auto_marked_toast": "所有餐次均已标记，当日已自动结束",
+      "unmarked_toast": "已清除当日标记",
+      "error_toast": "无法更新当日标记",
+      "meal_reminders_hint": "提示：在“设置 → 通知”中开启餐次提醒，免得一天结束时忘了记录某一餐。",
+      "confirm_empty_title": "仍有空餐次，结束这一天？",
+      "confirm_empty_msg": "以下餐次没有任何条目，也未被标记为跳过：{names}。仍要结束这一天吗？这些空餐次将被标记为有意跳过，当天不再提醒。",
+      "confirm_empty_ok": "仍然结束",
+      "confirm_empty_cancel": "保持未结束",
+      "status": {
+        "today": "今天",
+        "yesterday": "昨天",
+        "progress": "已记录 {done}/{total} 餐",
+        "mark_complete": "标记当日已完成",
+        "closed_headline": "当日已完成",
+        "closed_at": "结束于 {time}",
+        "reopen": "重新打开"
+      }
+    },
+    "toast": {
+      "body_stats_saved": "身体数据已保存",
+      "updated": "已更新",
+      "item_removed": "条目已移除",
+      "activity_removed": "活动已移除"
+    },
+    "empty": {
+      "tap_to_add_food": "点击添加食物"
+    },
+    "server_error": {
+      "unreachable": "无法连接服务器 —",
+      "retry": "重试"
+    },
+    "water": {
+      "custom": "自定义",
+      "add": "添加",
+      "remove": "移除"
+    },
+    "edit_item": {
+      "save": "保存",
+      "remove_ingredient": "移除食材",
+      "remove_qc_entry": "移除条目",
+      "remove_qc_aria": "移除快速卡路里条目"
+    },
+    "confirm": {
+      "remove_item": "移除“{name}”条目？",
+      "remove_fallback": "条目",
+      "clear_all_meal": "清空{meal}的所有条目？",
+      "clear_all_fallback": "餐次"
+    },
+    "errors": {
+      "note_save_failed": "备注保存失败",
+      "name_required": "请输入名称",
+      "nothing_to_save": "没有可保存的内容",
+      "activity_save_failed": "无法保存活动",
+      "activity_delete_failed": "无法删除活动"
+    },
+    "activity": {
+      "section": "活动",
+      "tap_to_add": "点击添加活动",
+      "add": "添加活动",
+      "add_to_diary": "添加到日记",
+      "save_changes": "保存更改",
+      "title_add": "添加活动",
+      "title_edit": "编辑活动",
+      "field_name": "活动",
+      "field_name_placeholder": "例如晨间徒步",
+      "field_kcal": "消耗卡路里",
+      "field_kcal_placeholder": "千卡",
+      "field_duration": "时长",
+      "field_duration_placeholder": "分钟",
+      "field_distance": "距离",
+      "field_distance_placeholder": "例如 10 英里",
+      "field_optional": "（可选）",
+      "saving": "正在添加…",
+      "estimated_short": "估算",
+      "wellness_hint": "从设备同步的训练显示在“健康”中",
+      "not_counted": "未计入 — 以可穿戴设备数据为准",
+      "policy_chip": "规则：以可穿戴设备为准。可在“设置 → 日记”中切换。",
+      "save_as_template": "保存为模板",
+      "save_as_template_hint": "（下次将在选择器中置顶）",
+      "kcal_preview": "MET {met} × {weight_display} × {duration} 分钟 → {kcal} 千卡",
+      "no_weight_hint": "请先在“身体数据”中记录体重，以便基于 MET 自动估算",
+      "suggest": {
+        "templates": "模板",
+        "past_entries": "历史记录",
+        "compendium": "活动目录",
+        "template_badge": "模板"
+      },
+      "browse": {
+        "title": "浏览活动",
+        "search_placeholder": "搜索所有活动",
+        "all_categories": "所有类别",
+        "no_matches": "没有与“{q}”匹配的结果",
+        "aria": "浏览活动目录",
+        "tooltip": "浏览活动"
+      },
+      "actions": {
+        "edit": "编辑",
+        "delete": "删除"
+      },
+      "errors": {
+        "name_required": "请填写名称",
+        "kcal_required": "请填写卡路里"
+      }
+    }
+  },
+  "foods": {
+    "off_no_values_listed": "未列出数值",
+    "off_skipped": "以下食材已跳过，因为 Open Food Facts 没有其“原售状态”的数值：{names}。请在“食物”下按包装标签数值添加。",
+    "category_all": "全部",
+    "saved_meals": "已保存的餐食",
+    "search_empty_hint": "请在上方尝试搜索 Open Food Facts 或 USDA",
+    "multi_portion_sheet": "设置份量（{count} 项）",
+    "add_to_diary": "添加到日记",
+    "tier": {
+      "reset": "重置",
+      "off_data_quality": "OFF 数据质量",
+      "usda_data_type": "USDA 数据类型",
+      "off_high": "高",
+      "off_high_hint": "（≥70%）",
+      "off_medium": "中",
+      "off_medium_hint": "（40-69%）",
+      "off_low": "低",
+      "off_low_hint": "（<40%）",
+      "off_unknown": "未知",
+      "off_unknown_hint": "（无数据）",
+      "usda_foundation": "基础食物",
+      "usda_foundation_hint": "（精选整理）",
+      "usda_sr_legacy": "SR Legacy",
+      "usda_sr_legacy_hint": "（参考）",
+      "usda_survey": "调查（FNDDS）",
+      "usda_survey_hint": "（综合）",
+      "usda_branded": "品牌食品",
+      "usda_branded_hint": "（品牌方提交）",
+      "usda_experimental": "实验性",
+      "usda_experimental_hint": "（研究用）"
+    },
+    "search_placeholder": "搜索食物或扫描条形码...",
+    "scan_barcode": "扫描条形码",
+    "add_new": "新增",
+    "n_selected": "已选 {n} 项",
+    "add_n": "添加 {n} 项",
+    "adding": "正在添加…",
+    "add_selected_to_diary": "将所选添加到日记",
+    "search_in": "搜索{source}",
+    "searching_in": "正在搜索{source}…",
+    "no_results_in": "{source} 中没有结果",
+    "looking_up_barcode": "正在查询条形码",
+    "detail": {
+      "edit": "编辑",
+      "edit_aria": "编辑食物",
+      "add_to_diary": "添加到日记",
+      "add_to_diary_aria": "添加到日记",
+      "add_to_which_meal": "添加到哪一餐？",
+      "off_prepared_only": "Open Food Facts 只提供该产品“冲调/烹饪后”的营养值。点击“编辑”查看并决定是否使用。",
+      "off_implausible": "Open Food Facts 只提供该产品“冲调/烹饪后”的营养值，但这些数值不太可能正确。点击“编辑”输入包装标签上的数值。",
+      "off_none": "Open Food Facts 没有该产品的营养值。点击“编辑”按包装标签输入。",
+      "per_serving": "每份",
+      "barcode": "条形码",
+      "added_to": "已添加到{meal}",
+      "delete_aria": "删除食物",
+      "delete_confirm_title": "删除这个食物？",
+      "delete_confirm_body": "“{name}”将从你的食物中移除。引用该食物的现有日记条目会保留。",
+      "deleted": "食物已删除"
+    },
+    "sources": {
+      "local": "本地",
+      "from_others": "来自他人",
+      "all": "全部",
+      "shared": "共享",
+      "mealie": "Mealie"
+    },
+    "all_mode": {
+      "search_hint": "在所有已启用的来源中搜索",
+      "searching": "正在搜索所有来源…",
+      "no_matches": "所有来源中都没有与“{q}”匹配的结果",
+      "loading_more": "正在加载更多…",
+      "still_searching_others": "仍在搜索其他来源…"
+    },
+    "offline": {
+      "source": "需要网络连接",
+      "search_hint": "你当前处于离线状态，因此只搜索了你自己的食物。Open Food Facts、USDA 等其他来源需要网络连接。",
+      "barcode": "你当前处于离线状态，因此只在你自己的食物中查询了该条形码。",
+      "import": "该导入需要网络连接。恢复联网后即可使用。"
+    },
+    "loading_library": "加载中…",
+    "pagination": {
+      "showing_x_of_y": "已显示 {shown}/{total}",
+      "loading_more": "正在加载更多…"
+    },
+    "toast": {
+      "deleted": "已删除",
+      "cloned": "已复制",
+      "added_to_diary": "已添加到日记",
+      "meal_partly_added": "部分食材无法添加：{names}",
+      "meal_none_added": "无法添加该餐食。请检查网络连接后重试。",
+      "meal_stale_ingredients": "已添加到日记。以下食材已不在你的食物中：{names}。请编辑该餐食进行修正。"
+    }
+  },
+  "trace": {
+    "food_card": {
+      "log_to": "记录到",
+      "dont_log": "不记录"
+    },
+    "panel_label": "AI 教练聊天",
+    "ask_placeholder": "问我任何问题…",
+    "clear_conversation": "清空对话",
+    "clear_confirm_title": "清空此对话？",
+    "clear_confirm_message": "此对话中的消息将被删除。此操作无法撤销。",
+    "clear_confirm_ok": "清除",
+    "attach_image": "附加图片",
+    "fab": {
+      "release_to_cancel": "松开以取消",
+      "recording_release": "录音中 — 松开即记录",
+      "open_with_voice_hint": "打开 AI 教练（长按可语音记录食物）",
+      "tap_chat_hold_voice": "点击聊天 · 长按语音记录食物",
+      "open_short": "AI 助手"
+    },
+    "setup": {
+      "api_key_required": "需要 API 密钥",
+      "api_key_desc": "在“<strong>设置 → AI 助手</strong>”中添加你的 AI 服务商密钥，即可开始聊天。",
+      "supported_providers": "支持 Anthropic Claude、OpenAI 和 Google Gemini。",
+      "open_settings": "打开设置"
+    }
+  },
+  "goals_page": {
+    "adaptive": {
+      "title": "自适应 TDEE",
+      "learned": "学得 <strong>{value} {unit}/天</strong> · 体重趋势 {trend} 公斤/周",
+      "building": "正在积累数据：已有 <strong>{available} / {required}</strong> 天同时记录了体重和日记",
+      "help_button": "运作方式",
+      "today_goal": "今日目标",
+      "confidence": "置信度",
+      "weight_source": "体重来源",
+      "until_ready": "在数据就绪之前，使用你的固定目标 {value} {unit}。",
+      "help_headline": "运作方式。",
+      "help_intro": "自适应 TDEE 根据你最近 35 天的体重趋势，结合你实际的饮食量，推算你真实的每日能量消耗。计算方法：",
+      "help_step_1": "对体重序列做平滑处理（35 天线性回归）。",
+      "help_step_2": "将趋势换算为每日能量平衡（1 公斤体重 ≈ 7,700 千卡）。",
+      "help_step_3": "TDEE = 平均每日摄入量 − 该每日能量平衡。",
+      "help_best_intro": "为了获得最佳效果：",
+      "help_best_weigh": "<strong>经常称重</strong> — 最好每天一次，隔天一次也可以。稀疏的体重数据会被插值，但测量次数越多，信号越可靠。连接智能体重秤（Withings、Fitbit、Garmin、Health Connect）会自动记录；手动填写身体数据也可以。",
+      "help_best_log": "<strong>坚持记录饮食。</strong>缺失的日子会被排除在计算之外。如果只记录了一半的天数，估算结果会有较大噪声。",
+      "help_best_switch": "<strong>不要在周期中途切换目标。</strong>35 天滚动平均值会随时间逐渐收敛。如果每周在减脂和增肌之间来回切换，学得的 TDEE 会滞后。",
+      "help_best_reweigh": "<strong>在相近的条件下重复称重</strong> — 清晨起床后、如厕后、进食饮水前。逐日的波动主要是水分，重要的是趋势。",
+      "help_caveats": "<strong>注意事项。</strong>活动量的大变化（开始跑步、腿部骨折）需要约 2 周才能完全体现。外出旅行期间饮食记录偏少，会使估算值偏高。学得的 TDEE 会乘以你的目标系数（减脂 -20% / 维持 / 增肌 +20%），得出你实际的每日目标。"
+    },
+    "empty": {
+      "no_goals": "还没有设置目标。",
+      "add_hint": "前往“<strong>全部字段</strong>”标签页添加目标。",
+      "no_templates": "还没有模板。",
+      "no_templates_hint": "保存当前目标即可创建你的第一个模板。"
+    },
+    "sections": {
+      "body_stats": "身体数据",
+      "nutrients": "营养素",
+      "water": "饮水",
+      "wellness": "健康"
+    },
+    "row": {
+      "not_set": "未设置",
+      "no_goal": "无目标",
+      "min": "（最低）",
+      "stale_tip": "最近 30 天内的最新读数，在你记录新数值之前一直沿用",
+      "daily_water_goal": "每日饮水目标"
+    },
+    "all_fields": {
+      "intro": "点击任意字段即可设置或编辑其目标。"
+    },
+    "templates": {
+      "intro": "将当前目标保存为命名模板，以便日后复用。",
+      "save_button": "保存当前目标",
+      "goals_count": "{count} 个目标",
+      "apply": "应用",
+      "delete_template": "删除模板",
+      "save_title": "保存为模板",
+      "template_name": "模板名称",
+      "template_placeholder": "例如：减脂 — 2025 夏",
+      "snapshot_hint": "保存全部 {count} 个当前目标的快照。",
+      "save_template": "保存模板",
+      "apply_title": "应用模板",
+      "apply_confirm": "应用 <strong>{name}</strong>？",
+      "apply_desc": "这将用该模板中保存的 {count} 个目标替换你当前的目标。",
+      "cancel": "取消"
+    },
+    "editor": {
+      "display": "显示",
+      "show_in_diary": "在日记中显示",
+      "show_in_statistics": "在统计中显示",
+      "goal_behavior": "目标行为",
+      "same_every_day": "每天目标相同",
+      "one_target": "每天同一目标值",
+      "per_weekday": "一周中每天的目标值不同",
+      "minimum_goal": "最低目标",
+      "min_hint_true": "至少要达到此值",
+      "min_hint_false": "不得超过此值",
+      "as_percent_calories": "目标（占热量百分比）",
+      "as_percent_hint": "目标值随你的热量目标按比例变化",
+      "auto_adjust": "随活动量自动调整",
+      "auto_adjust_hint": "根据可穿戴设备记录的消耗卡路里进行调整",
+      "target": "目标值",
+      "targets_per_day": "每日目标值",
+      "value_percent_of_cal": "占热量百分比",
+      "value_label": "数值（{unit}）",
+      "value_label_day": "{day}（{unit}）",
+      "remove_goal": "移除目标",
+      "water_sheet_label": "目标（{unit}）"
+    }
+  },
+  "goals": {
+    "save_goal": "保存目标",
+    "toast": {
+      "goal_saved": "目标已保存",
+      "water_goal_saved": "饮水目标已保存",
+      "template_saved": "模板已保存",
+      "template_applied": "已应用“{name}”"
+    }
+  },
+  "settings_main": {
+    "group_display": "显示",
+    "custom_color": "自定义颜色",
+    "persistent_sidebar": "常驻侧边栏",
+    "persistent_sidebar_desc": "侧边栏保持打开并推移页面内容，而不是覆盖它。适用于平板、折叠屏和桌面端。",
+    "start_page": "起始页面",
+    "reduce_motion": "减少动画",
+    "goal_pulse": "达标脉冲动画",
+    "goal_pulse_desc": "达到每日目标时，让日记的营养条产生脉冲动画。如需达标时的推送通知，请参阅“通知”。",
+    "page_banners": "页面横幅",
+    "page_banners_desc": "每个页面顶部的标题样式。动画是带有选定动效样式的紧凑强调色渐变条，渐变是同样的条但静态，关闭是普通玻璃标题。",
+    "banner_animated": "动画",
+    "banner_gradient": "渐变",
+    "banner_off": "关闭",
+    "anim_style": "动画样式",
+    "anim_style_desc": "微光是柔和的白光扫过，漂移是缓慢的色相旋转，脉冲是轻柔的呼吸，极光是柔和的强调色光云。全部遵循减少动画设置。",
+    "anim_shimmer": "微光",
+    "anim_drift": "漂移",
+    "anim_pulse": "脉冲",
+    "anim_aurora": "极光"
+  },
+  "settings_diary": {
+    "show_brand": "显示品牌名称",
+    "show_brand_desc": "在每个食物名称下方显示品牌",
+    "show_timestamps": "显示时间戳",
+    "show_timestamps_desc": "显示每个条目的记录时间",
+    "show_thumbnails": "显示缩略图",
+    "show_thumbnails_desc": "在每个条目旁显示食物/餐食照片",
+    "show_all_nutrients": "显示所有营养素",
+    "show_all_nutrients_desc": "查看餐食营养合计时，显示所有可用的营养素（维生素、矿物质等），而不只是宏量营养素",
+    "show_units": "显示营养单位",
+    "show_units_desc": "在数值后附加“g”、“mg”等单位",
+    "show_macro_summary": "显示每餐宏量营养素摘要",
+    "show_macro_summary_desc": "每餐底部显示蛋白/碳水/脂肪条，点击查看完整营养素明细",
+    "ask_quantity": "添加时询问数量",
+    "ask_quantity_desc": "添加食物前先询问份量（否则使用该食物的默认值）",
+    "default_field": "默认字段",
+    "default_field_desc": "添加食物或编辑日记条目时，光标默认停在哪个输入框。",
+    "opt_num_servings": "份数",
+    "opt_serving_size": "份量大小",
+    "unit_metadata": "显示单位元数据",
+    "unit_metadata_desc": "在食物编辑器中添加三个字段：营养值基准（每 100 克还是每 100 毫升）、份量单位（如 1 片 = 35 克、1 瓶 = 500 毫升）以及用于液体体积换算质量的密度（克/毫升）。同时会在“添加到日记”面板中显示快捷份量选项，并在食物列表行上显示“每 100 克/毫升”后缀。默认关闭；如果你以克为单位记录 Open Food Facts 中的液体，或者想要“片/块/瓶”这样的自定义份量单位，可以开启。",
+    "warn_conversions": "单位换算时警告",
+    "warn_conversions_desc": "为营养值按每 100 毫升计的食物选择质量单位（克/盎司），或相反情况，且该食物未设置密度时显示警告。回退计算假定 1 毫升 ≈ 1 克，这对油、蜂蜜等并不准确。",
+    "show_portion": "显示份量",
+    "show_portion_desc": "在每个日记条目上显示“150g”、“1 杯”等信息",
+    "show_daily_notes": "显示每日备注",
+    "show_daily_notes_desc": "在每天日记底部显示自由文本备注区域",
+    "show_completion": "显示每日完成标记",
+    "show_completion_desc": "在日记日期栏添加一个勾选开关，记录完毕后即可结束当天。已标记的日子会在周历条、日期选择器和统计中显示绿色对勾。还会在每张餐次卡片上添加逐餐勾选，并在结束当天前确认空餐次。默认关闭：任何地方都不显示完成标记界面。",
+    "show_quick_cals": "显示快速卡路里按钮",
+    "show_quick_cals_desc": "在每个餐次区域添加一个闪电图标，用于快速只记录卡路里（无需食物和份量）。当你只知道卡路里、不想创建食物条目时很有用，也适合习惯 Fitbit 式“快速卡路里”记录的用户。",
+    "quick_cals_display": "快速卡路里显示方式",
+    "quick_cals_display_desc": "同一餐中的多条快速卡路里条目在日记中的显示方式。“合计”合并为一行；“分开”则每条单独一行。",
+    "opt_summed": "合计",
+    "opt_separate": "分开",
+    "show_activity": "显示活动区域",
+    "show_activity_desc": "在日记中显示一个条目列表式的活动区域，用于记录运动。每个条目包含名称和消耗的卡路里。如果你没有可穿戴设备集成，这会很有用。",
+    "adjust_calorie_goal": "根据活动调整卡路里目标",
+    "adjust_calorie_goal_desc": "开启后，当日的消耗（按下述规则取手动记录和可穿戴设备的数值）会增加你当日剩余的卡路里额度，即“运动换额度”模式。关闭后，活动条目仍会记录和显示，但目标保持基础值不变。",
+    "policy_wearable_wins": "以可穿戴设备为准",
+    "policy_wearable_desc": "，手动条目会显示在日记中，但不参与目标计算。默认选项，没有重复计算的风险。",
+    "policy_manual_wins": "以手动记录为准",
+    "policy_manual_desc": "，你手动记录的总量会取代可穿戴设备当日的消耗。",
+    "policy_add": "相加",
+    "policy_add_desc": "，两者相加。⚠ 如果你的可穿戴设备已经记录了该活动，有重复计算的风险。",
+    "show_fasting": "显示断食追踪器",
+    "show_fasting_desc": "在日记顶部添加间歇性断食计时器。开始断食，查看已进行时间和目标进度，结束时停止。",
+    "default_fast_goal": "默认断食目标",
+    "notify_goal": "达到目标时通知",
+    "notify_goal_desc": "当前断食达到目标时发送通知，免得你反复查看日记。",
+    "recurring_schedule": "周期计划",
+    "start_time": "开始时间",
+    "repeat_on": "重复于",
+    "schedule_goal": "计划目标",
+    "show_progress_bar": "显示每日目标进度条",
+    "show_progress_bar_desc": "日记底部的进度条，显示你已完成每日目标的比例",
+    "meal_names": "餐次名称"
+  },
+  "settings_water": {
+    "display_unit": "显示单位",
+    "show_in_diary": "在日记中显示",
+    "show_in_statistics": "在统计中显示",
+    "containers_title": "水杯容器",
+    "no_containers": "还没有容器",
+    "add_container": "添加容器"
+  },
+  "settings_scanner": {
+    "recipes_sort": "食谱排序",
+    "beep_on_scan": "扫描成功时发出提示音",
+    "use_flashlight": "扫描时使用手电筒",
+    "crop_photos": "上传时裁剪照片"
+  },
+  "settings_goals": {
+    "calorie_goal_mode": "卡路里目标模式",
+    "calorie_goal_mode_desc": "每日卡路里目标的计算方式",
+    "mode_fixed": "固定",
+    "mode_dynamic": "动态",
+    "mode_adaptive": "自适应",
+    "goal_factor": "目标系数",
+    "factor_maintain": "维持",
+    "adaptive_note": "根据 35 天的体重和日记数据学习你真实的 TDEE，并每日调整。在记录的数据足够之前，回退为你的固定目标。当前状态见目标页面上的就绪卡片。",
+    "how_it_works": "运作方式 →",
+    "dynamic_needs_wearable": "动态模式需要能上报卡路里消耗的可穿戴设备（Fitbit、Garmin 或 Google Health）。",
+    "dynamic_needs_wearable_setup": "前往“健康”设置"
+  },
+  "settings_stats": {
+    "default_chart": "默认图表类型",
+    "show_average_line": "显示平均线",
+    "show_goal_line": "显示目标线",
+    "show_trend_line": "显示趋势线",
+    "include_today": "趋势中包含今天",
+    "show_empty_days": "显示空白天",
+    "custom_nutrients": "自定义营养素",
+    "no_custom_nutrients": "没有自定义营养素",
+    "no_categories": "还没有分类",
+    "label": "显示名称",
+    "custom_units": "自定义单位",
+    "no_custom_units": "还没有自定义单位",
+    "full_name": "全名"
+  },
+  "settings_integrations": {
+    "group": "集成",
+    "enable_usda": "启用 USDA FoodData",
+    "mealie_section": "Mealie",
+    "enable_mealie": "启用 Mealie",
+    "cooktrace_section": "CookTrace",
+    "enable_cooktrace": "启用 CookTrace",
+    "cooktrace_desc": "从你自托管的 CookTrace 实例导入食谱",
+    "base_url": "基础 URL",
+    "connected": "已连接",
+    "last_synced": "上次同步时间",
+    "local_mode": "本地模式",
+    "local_mode_desc": "所有数据仅存储在此设备上",
+    "server_url": "服务器 URL",
+    "username": "用户名",
+    "password": "密码",
+    "admin_section": "管理员",
+    "enable_sharing": "启用食物共享",
+    "bulk_share": "批量共享",
+    "vis_private": "私密",
+    "vis_group": "所有人",
+    "vis_specific": "指定的人"
+  },
+  "settings_diagnostics": {
+    "diag_mode": "诊断模式",
+    "view_logs": "查看诊断日志",
+    "logs_desc_web": "应用控制台的最近日志行。适合用于错误报告，可复制或分享到 <a href=\"https://github.com/traceapps/nutritrace/issues\" target=\"_blank\" rel=\"noopener\" class=\"about-link\">GitHub Issue</a>。",
+    "logs_desc_android": " 在 Android 上开启诊断模式后，还可以分享持久化的日志文件或已捕获的崩溃报告。",
+    "logs_note": "不会自动向任何地方发送内容。",
+    "calibration_export": "校准数据导出",
+    "crash_available": "有可用的崩溃报告",
+    "log_help": "最近的日志行（通常最多 500 行，详细模式下 1000 行）。开头会显示应用版本和平台，方便接收者了解情况。公开发布前请涂黑任何 HRV / 静息心率 / 体重 / 卡路里数值，它们属于个人健康数据。"
+  },
+  "settings_admin_group": "管理员",
+  "settings_about": {
+    "food_data_from": "食物数据来自",
+    "food_data_license": "（ODbL）",
+    "server_from": "服务器：",
+    "server_open_source": "开源",
+    "server_license": "（AGPL-3.0）",
+    "family_line_prefix": "属于 ",
+    "family_line_suffix": " 家族",
+    "translations_from": "翻译平台："
+  },
+  "settings_support": {
+    "lead": "NutriTrace 是免费的，而且永远免费。支持是可选的，不会解锁任何功能。",
+    "other_ways": "其他帮助方式",
+    "star": "在 GitHub 上加星",
+    "star_desc": "加星是自托管项目被发现的方式。",
+    "report_bug": "报告 Bug",
+    "report_bug_desc": "一份清晰的报告能为所有遇到同样问题的人修复它。",
+    "translate": "帮助翻译",
+    "translate_desc": "在 Weblate 上帮助让 NutriTrace 支持你的语言。"
+  },
+  "settings_merge": {
+    "title": "同步选项",
+    "upload": "上传手机数据到服务器",
+    "download": "下载服务器数据到手机",
+    "merge": "合并两者",
+    "cancel": "取消",
+    "continue": "继续"
+  },
+  "settings_color": {
+    "saturation": "饱和度",
+    "lightness": "亮度",
+    "hex_code": "十六进制代码",
+    "apply_color": "应用颜色"
+  },
+  "time_picker": {
+    "hour": "小时",
+    "minute": "分钟",
+    "cancel": "取消",
+    "set_time": "设置时间"
+  },
+  "nutrition_facts": {
+    "title": "营养成分表",
+    "serving_size": "份量大小",
+    "amount_per": "每份含量"
+  },
+  "fasting_insights": {
+    "title": "断食",
+    "avg_duration": "平均时长",
+    "longest": "最长",
+    "current_streak": "当前连续天数",
+    "longest_streak": "最长连续天数"
+  },
+  "bulk_import": {
+    "download_template": "下载模板",
+    "clear": "清除",
+    "will_import": "将导入",
+    "cancel": "取消"
+  },
+  "meal_editor_deep": {
+    "readonly_recipe": "点击“保存到我的目录”将该食谱加入你的目录后再编辑。",
+    "readonly_meal": "点击“保存到我的目录”将该餐食加入你的目录后再编辑。",
+    "notes_ph": "可选备注…",
+    "total_amount": "总量",
+    "take_photo": "拍照",
+    "crop_photo": "裁剪照片"
+  },
+  "quick_calories": {
+    "name_ph": "办公室零食、酒店早餐...",
+    "optional_macros": "可选宏量营养素",
+    "protein": "蛋白质",
+    "carbs": "碳水",
+    "cancel": "取消"
+  },
+  "fasting": {
+    "start_fasting": "开始断食",
+    "hours_ph": "小时",
+    "name_ph": "名称（可选）",
+    "start": "开始",
+    "end_fast": "结束断食",
+    "cancel": "取消"
+  },
+  "smart_log": {
+    "off_no_values": "Open Food Facts 没有该产品“原售状态”的数值，因此不会记录。请更换或移除它。",
+    "placeholder": "早餐我吃了 2 个鸡蛋和吐司",
+    "title": "智能记录",
+    "badge_local": "本地",
+    "badge_recipe": "食谱",
+    "badge_yesterday": "昨天",
+    "badge_water": "饮水",
+    "badge_not_found": "未找到"
+  },
+  "foods_deep": {
+    "cant_reach_retry_msg": "无法连接服务器， ",
+    "retry": "重试",
+    "serving_size": "份量大小",
+    "servings": "份数",
+    "num_servings": "份数",
+    "total_amount": "总量",
+    "total": "总计"
+  },
+  "settings_main_deep": {
+    "search_ph": "搜索设置…",
+    "meal_placeholder": "餐次 {n}",
+    "container_name_ph": "名称（例如：我的水瓶）",
+    "volume_ph": "容量",
+    "server_username_ph": "你的用户名",
+    "server_password_ph": "你的密码",
+    "bearer_ph": "Bearer 令牌"
+  },
+  "wellness_deep": {
+    "no_stage_data": "没有睡眠阶段数据",
+    "garmin": "Garmin",
+    "daily_readiness": "每日准备度",
+    "resting_hr": "静息心率",
+    "sleep": "睡眠",
+    "penalties": "扣分项",
+    "resilience": "恢复力",
+    "physical_calmness": "身体平静度",
+    "activity_balance": "活动平衡",
+    "sleep_patterns": "睡眠模式",
+    "body_scan_scores": "身体扫描评分",
+    "segmental_analysis": "分段分析",
+    "muscle_lean_note": "肌肉 = 收缩性肌肉组织。瘦体重 = 所有非脂肪组织（肌肉 + 骨骼 + 水分）。瘦体重始终高于肌肉。这些数值为绝对重量，设备应用中的百分比可能采用不同的计算方式。",
+    "muscle": "肌肉",
+    "connect_withings": "连接 Withings",
+    "no_gps": "没有 GPS 数据",
+    "duration": "时长",
+    "distance": "距离",
+    "steps": "步数",
+    "avg_hr": "平均心率",
+    "peak_hr": "最高心率"
+  },
+  "diary_deep": {
+    "day_notes": "当日备注",
+    "consumed": "已摄入",
+    "remaining": "剩余",
+    "water": "饮水",
+    "quick_add": "快速添加",
+    "no_water_today": "今天还没有记录饮水",
+    "qce_name_ph": "办公室零食、酒店早餐...",
+    "optional_macros": "可选宏量营养素",
+    "protein": "蛋白质",
+    "carbs": "碳水",
+    "fat": "脂肪",
+    "serving_size": "份量大小",
+    "num_servings": "份数",
+    "logged_time": "记录时间",
+    "total_amount": "总量",
+    "cancel": "取消",
+    "meal_name": "餐次名称",
+    "body_stats": "身体数据",
+    "nutrition_summary": "营养摘要"
+  },
+  "wizard_deep": {
+    "off_user_ph": "用户名（可选）",
+    "off_pass_ph": "密码（可选）",
+    "usda_search": "搜索 USDA 食物与营养素数据库",
+    "usda_key_ph": "在此粘贴你的 USDA API 密钥",
+    "mealie_url_ph": "Mealie URL（例如 http://mealie:9000）",
+    "mealie_token_ph": "API 令牌",
+    "env_locked": "已通过环境变量配置",
+    "api_key_ph": "API 密钥",
+    "enable_notifications": "启用通知",
+    "hydration_reminders": "补水提醒",
+    "meal_reminders": "餐次提醒",
+    "goal_celebrations": "目标庆祝",
+    "wellness_alerts": "健康警告",
+    "starting_tdee": "初始 TDEE",
+    "water_goal": "饮水目标",
+    "current_weight": "当前体重",
+    "target_weight": "目标体重",
+    "activity_level": "活动水平",
+    "adjust_note": "你可以随时在设置中调整这些数值。记录约一个月后，“设置 → 目标”中的自适应模式可以根据你的实际体重趋势来修正目标。"
+  },
+  "settings_custom_nutrient": {
+    "name": "营养素名称",
+    "add": "添加营养素"
+  },
+  "settings_foods_picker": {
+    "show_thumbnails": "显示缩略图",
+    "show_thumbnails_desc": "选择器列表中显示食物/餐食照片",
+    "show_categories": "显示分类",
+    "show_categories_desc": "食物选择器顶部的筛选标签",
+    "show_category_labels": "显示分类标签",
+    "show_category_labels_desc": "在每个食物行显示分类名称和表情符号",
+    "show_notes": "显示备注",
+    "show_notes_desc": "在快速添加卡片中显示已保存的食物备注（例如“1 份 = 150 克熟重”）",
+    "default_source": "默认搜索来源",
+    "default_source_desc": "食物页面默认打开的来源标签。“全部”会同时查询所有已启用的数据库；“我的食物”则从你的本地库开始。",
+    "foods_sort": "食物排序",
+    "meals_sort": "餐食排序",
+    "opt_recent": "最近使用",
+    "opt_most": "最常用",
+    "opt_alpha": "按字母顺序"
+  },
+  "barcode_scanner": {
+    "toast": {
+      "cam_denied": "相机权限被拒绝",
+      "scan_failed": "条形码扫描失败：{error}",
+      "unknown_error": "未知错误"
+    },
+    "close": "关闭扫描器",
+    "close_short": "关闭",
+    "torch": "切换手电筒",
+    "title": "扫描条形码",
+    "library": "食物库",
+    "camera": "相机",
+    "manual_ph": "或手动输入条形码…",
+    "lookup": "查询"
+  },
+  "food_editor": {
+    "off_prepared": {
+      "only_prepared": "Open Food Facts 只提供该产品“冲调/烹饪后”的营养值：每 100 {unit} 含 {kcal} 千卡。这是其食用状态（冲调、沥干或煮熟后）的数值，与你称量时的状态可能不同。",
+      "use": "使用这些数值",
+      "implausible": "Open Food Facts 只提供该产品“冲调/烹饪后”的营养值，但这些数值不太可能正确（每 100 {unit} 含 {kcal} 千卡）。请输入包装标签上的数值。",
+      "none": "Open Food Facts 没有该产品的营养值。请按包装标签输入。",
+      "note": "营养值为“冲调/烹饪后”的数值（来自 Open Food Facts）。"
+    },
+    "name_placeholder": "食物名称",
+    "brand_placeholder": "品牌（可选）",
+    "saved": "已保存",
+    "added_to_diary": "已添加到日记",
+    "card_photo": "照片",
+    "card_basic": "基本信息",
+    "card_categories": "分类",
+    "card_notes": "备注",
+    "card_nutrition": "营养",
+    "take_photo": "拍照",
+    "crop_photo": "裁剪照片",
+    "crop_hint": "拖动方框可调整位置，拖动边角可调整大小",
+    "draft_restored": "已恢复之前未保存的更改。",
+    "draft_discard": "放弃",
+    "field_brand": "品牌",
+    "field_serving_size": "份量大小",
+    "field_unit": "单位",
+    "field_nutrition_basis": "营养值基准",
+    "field_serving_units": "份量单位",
+    "field_barcode": "条形码",
+    "placeholder_optional": "可选",
+    "notes_placeholder": "可选备注",
+    "readonly_sub": "点击“保存到我的目录”将其加入你的目录后再编辑。",
+    "photo_remove": "移除照片",
+    "close_camera": "关闭相机",
+    "cancel": "取消",
+    "scan_barcode": "扫描条形码",
+    "scan_label_title": "拍摄营养成分表即可自动填写这些字段",
+    "remove_serving_unit": "移除份量单位",
+    "toast": {
+      "camera_denied": "相机权限被拒绝或相机不可用。",
+      "barcode_set": "已设置条形码",
+      "off_upload_failed": "无法上传到 Open Food Facts：{error}",
+      "off_not_found": "在 Open Food Facts 中未找到",
+      "off_refreshed": "已从 Open Food Facts 刷新数据",
+      "off_updated": "{count, plural, one {已根据 Open Food Facts 更新 # 个数值} other {已根据 Open Food Facts 更新 # 个数值}}。保存以保留。",
+      "off_up_to_date": "已与 Open Food Facts 一致",
+      "off_prepared_only": "Open Food Facts 只有该产品“冲调/烹饪后”的数值，因此未做任何更改",
+      "off_units_differ": "该食物以{unit}计量，Open Food Facts 的数值无法换算成该单位，因此未做任何更改",
+      "off_no_nutrition": "Open Food Facts 暂无该产品的营养值",
+      "off_offline": "从 Open Food Facts 刷新数据需要网络连接。恢复联网后即可使用。",
+      "off_prepared_used": "{count, plural, one {已使用 # 个“冲调/烹饪后”数值} other {已使用 # 个“冲调/烹饪后”数值}}。保存以保留。",
+      "refresh_failed": "刷新失败：{error}",
+      "label_read_failed": "无法识别标签。请换一张更清晰的照片。",
+      "nutrition_extracted": "已从标签提取营养信息",
+      "scan_failed": "扫描失败：{error}",
+      "saved_copy": "已将副本保存到你的目录",
+      "save_copy_failed": "无法保存副本：{error}",
+      "save_failed": "保存失败：{error}",
+      "unknown_error": "未知错误"
+    },
+    "errors": {
+      "name_required": "请输入名称"
+    }
+  },
+  "meal_editor": {
+    "meal_name_placeholder": "餐食名称",
+    "recipe_name_placeholder": "食谱名称",
+    "card_photo": "照片",
+    "draft_restored": "已恢复之前未保存的更改。",
+    "draft_discard": "放弃",
+    "card_categories": "分类",
+    "card_notes": "备注",
+    "card_nutrition_totals": "营养合计",
+    "add_ingredient": "添加食材",
+    "save_changes": "保存更改",
+    "ct_refresh": {
+      "headline": "CookTrace 上有更新的内容",
+      "sub": "刷新以获取最新的名称、食材和营养合计。",
+      "refresh": "刷新",
+      "dismiss": "关闭",
+      "refreshed_toast": "已从 CookTrace 刷新食谱",
+      "error_toast": "无法从 CookTrace 刷新",
+      "deleted_toast": "食谱已删除"
+    },
+    "ct_deleted": {
+      "headline": "CookTrace 来源已不可用",
+      "sub": "CookTrace 上的原始食谱已被删除，或当前令牌已无权读取。",
+      "unlink": "取消关联",
+      "delete": "删除"
+    },
+    "use_this_crop": "使用此裁剪",
+    "back": "返回",
+    "search_placeholder": "搜索…",
+    "scan_barcode": "扫描条形码",
+    "field_serving_size": "份量大小",
+    "field_unit": "单位",
+    "field_quantity": "数量",
+    "servings": {
+      "title": "份数",
+      "amount_placeholder": "根据食材自动计算",
+      "total_weight_hint": "总重量。根据食材自动计算；如有烹饪过程中的变化（如水分蒸发），可手动覆盖。",
+      "yields_unit": "份",
+      "yields_hint": "该食谱可制作的份数。",
+      "per_serving_label": "每份："
+    },
+    "errors": {
+      "no_ingredients": "请至少添加一种食材",
+      "off_no_values": "Open Food Facts 没有{name}“原售状态”的数值。请先在“食物”下按包装标签数值添加，然后再在这里选择。"
+    }
+  },
+  "settings_wellness": {
+    "master": {
+      "label": "活动追踪",
+      "desc": "添加“健康”区域，用于同步健身追踪器和体重秤的数据。",
+      "schedule_note": "同步计划在下方按设备分别配置。"
+    },
+    "common": {
+      "sync": "同步",
+      "syncing": "正在同步…",
+      "disconnect": "断开连接",
+      "disconnecting": "正在断开连接…",
+      "connect": "连接",
+      "connecting": "正在连接…",
+      "save": "保存",
+      "save_and_connect": "保存并连接",
+      "linked": "已关联",
+      "not_connected": "未连接",
+      "loading_status": "正在加载连接状态…",
+      "days": "天",
+      "sync_range": "同步范围",
+      "sync_mode": "同步模式",
+      "mode_auto": "自动（打开时）",
+      "mode_manual": "仅手动",
+      "mode_scheduled": "定时",
+      "interval": "间隔",
+      "sync_at": "同步时间",
+      "active_window": "活动时段",
+      "active_window_desc": "只在这些时段内同步。留空则表示全天。",
+      "time_start": "开始",
+      "time_end": "结束",
+      "time_range_sep": "至",
+      "last_sync_ok": "✓ 已同步 {date} 的 {count} 项指标",
+      "last_sync_error": "同步错误：{error}",
+      "change_creds_title": "更改 API 凭据",
+      "api_credentials": "API 凭据",
+      "client_id": "客户端 ID",
+      "client_secret": "客户端密钥",
+      "hide": "隐藏",
+      "show": "显示",
+      "redirect_uri": "重定向 URI",
+      "use_suggested": "使用建议值",
+      "copy_uri": "复制 URI",
+      "visible_metrics": "可见指标",
+      "copied": "已复制",
+      "copy_failed": "无法复制。请手动选择文本。",
+      "experimental": "实验性",
+      "save_failed_prefix": "保存失败： ",
+      "sync_failed": "同步失败：{error}",
+      "reset_visible_metrics": "重置所有可见指标",
+      "workout_history": "训练历史",
+      "workout_history_desc": "在“运动”标签页中显示带 GPS 路线图的已记录训练。需要支持 GPS 的设备。",
+      "custom_days_ph": "天",
+      "custom_days_title": "自定义天数（最多 {max}）",
+      "authorize_desc": "授权 NutriTrace 读取你的 {provider} 数据。",
+      "authorize_desc_fitbit": "授权 NutriTrace 通过 Google Health 读取你的 Fitbit 数据。",
+      "server_only_desc": "OAuth 身份验证需要服务器连接。在本地模式下，请使用下方的 Health Connect 直接从你的 Android 设备读取 {provider} 数据。",
+      "sync_range_desc": "手动“同步”按钮回溯的时间范围。",
+      "sync_range_desc_fitbit": "手动“同步”按钮回溯的时间范围。自动同步始终只覆盖今天。",
+      "register_uri_note": "请在你的应用设置中登记此 URI（必须完全一致）",
+      "consumer_key": "Consumer Key",
+      "consumer_key_ph": "你的 Garmin Consumer Key",
+      "consumer_secret": "Consumer Secret"
+    },
+    "lifttrace_ovr": {
+      "prefer_label": "可穿戴设备数据优先于 LiftTrace",
+      "prefer_desc": "当 LiftTrace 发送已完成训练的估算消耗卡路里，而可穿戴设备（Fitbit、Garmin、Google Health、Health Connect）已经记录了同一天的每日总量时，以可穿戴设备的数值为准，以避免重复计算（其每日总量已包含该训练）。LiftTrace 的训练仍会显示在“健康”中，只是不再额外累加。如果你的可穿戴设备漏记了力量训练，而你更希望采用 LiftTrace 的单次训练估算值，可以关闭此选项。"
+    },
+    "fitbit_deep": {
+      "server_only": "OAuth 身份验证需要服务器连接。在本地模式下，请使用下方的 Health Connect 直接从你的 Android 设备读取 Fitbit 数据。",
+      "legacy_desc": "步数、活动、睡眠阶段、心率、HRV、血氧。旧版 Fitbit Web API 即将停用，新连接应使用下方的 Google Health。",
+      "retired_desc": "旧版 Fitbit Web API 即将停用。如需同步 Fitbit 数据，请通过下方的 Google Health 连接，它通过 Google 的 Fitness API 使用相同的底层数据。",
+      "relink_label": "需在 2026 年 5 月 31 日前重新关联",
+      "authorize_desc": "授权 NutriTrace 通过 Google Health 读取你的 Fitbit 数据。",
+      "setup_desc": "Fitbit 的设置现在使用 Google Cloud Console（旧版 dev.fitbit.com 已不再接受新应用注册）。请创建一个类型为“Web 服务器”的 OAuth 2.0 客户端，并将客户端 ID 和密钥粘贴到此处。",
+      "setup_link": "设置指南 →",
+      "client_id_ph": "来自 Google Cloud Console → APIs & Services → Credentials",
+      "redirect_note": "请将此 URI 原样添加到你的 Google Cloud OAuth 客户端的“已获授权的重定向 URI”列表中",
+      "redirect_format": "格式："
+    },
+    "garmin_deep": {
+      "server_only": "OAuth 身份验证需要服务器连接。在本地模式下，请使用下方的 Health Connect 直接从你的 Android 设备读取 Garmin 数据。",
+      "metrics_desc": "步数、睡眠、心率、HRV、血氧、身体电量、压力。需要加入 Garmin Health API 合作计划。",
+      "authorize_desc": "授权 NutriTrace 读取你的 Garmin 数据。"
+    },
+    "withings_deep": {
+      "server_only": "OAuth 身份验证需要服务器连接。在本地模式下，请使用下方的 Health Connect 直接从你的 Android 设备读取 Withings 数据。",
+      "authorize_desc": "授权 NutriTrace 读取你的 Withings 数据。"
+    },
+    "fitbit": {
+      "title": "Fitbit",
+      "linked_via_google": "已通过 Google Health 关联",
+      "enable": "启用 Fitbit",
+      "local_mode_desc": "OAuth 身份验证需要服务器连接…",
+      "enable_desc": "步数、活动、睡眠阶段、心率、HRV、血氧…",
+      "retired_label": "Fitbit Web API 已停用",
+      "retired_desc": "旧版 Fitbit Web API 即将停用…",
+      "sync_range_desc": "手动“同步”按钮回溯的时间范围。自动同步始终只覆盖今天。",
+      "long_range_warn": "⚠ 时间范围较长时可能需要几分钟，并可能接近 Fitbit API 的速率限制。",
+      "relink_required": "需在 2026 年 5 月 31 日前重新关联",
+      "relink_button": "重新关联 Fitbit",
+      "authorize_desc": "授权 NutriTrace 通过 Google Health 读取你的 Fitbit 数据。",
+      "setup_guide_link": "设置指南 →",
+      "client_id_placeholder": "来自 Google Cloud Console → APIs & Services → Credentials",
+      "redirect_help": "请将此 URI 原样添加到你的 Google Cloud OAuth 客户端的“已获授权的重定向 URI”列表中",
+      "workout_history": "训练历史",
+      "workout_history_desc": "在“运动”标签页中显示带 GPS 路线图的已记录训练。需要支持 GPS 的设备。",
+      "disconnected": "已断开与 Fitbit 的连接",
+      "auth_start_failed": "无法启动 Fitbit 授权",
+      "creds_saved": "Fitbit 凭据已保存",
+      "synced_count": "已同步 {date} 的 {count} 项指标"
+    },
+    "garmin": {
+      "title": "Garmin",
+      "enable": "启用 Garmin",
+      "enable_desc": "步数、睡眠、心率、HRV、血氧、身体电量、压力。需要加入 Garmin Health API 合作计划。",
+      "apply_link": "申请访问权限 →",
+      "long_range_warn": "⚠ Garmin API 的可靠历史数据上限约为 6 个月…",
+      "authorize_desc": "授权 NutriTrace 读取你的 Garmin 数据。",
+      "creds_desc": "来自你已获批的 Garmin Health API 应用的 OAuth 1.0a 凭据。重定向 URI 必须完全一致。",
+      "creds_link": "获取 API 凭据 →",
+      "consumer_key": "Consumer Key",
+      "consumer_key_placeholder": "你的 Garmin Consumer Key",
+      "consumer_secret": "Consumer Secret",
+      "redirect_help": "请在你的 Garmin 应用设置中登记此 URI（必须完全一致）",
+      "disconnected": "已断开与 Garmin 的连接",
+      "auth_start_failed": "无法启动 Garmin 授权",
+      "creds_saved": "Garmin 凭据已保存",
+      "synced_count": "已同步 {date} 的 {count} 项 Garmin 指标",
+      "sync_failed": "Garmin 同步失败： "
+    },
+    "withings": {
+      "title": "Withings",
+      "enable": "启用 Withings",
+      "enable_desc": "来自体重秤的身体成分（体重、体脂率、肌肉、骨量等）。",
+      "dashboard_link": "开发者控制台 →",
+      "long_range_warn": "⚠ 时间范围较长时可能需要几分钟，并可能接近 Withings API 的速率限制。",
+      "authorize_desc": "授权 NutriTrace 读取你的 Withings 数据。",
+      "creds_desc": "创建 Withings 开发者账户…",
+      "client_id_placeholder": "例如 abc123def456",
+      "redirect_help": "请将此 URI 原样添加到你的 Withings 应用的重定向 URL 列表中",
+      "disconnected": "已断开与 Withings 的连接",
+      "auth_start_failed": "无法启动 Withings 授权",
+      "creds_saved": "Withings 凭据已保存",
+      "synced_count": "已同步 {date} 的 {count} 项 Withings 指标",
+      "sync_failed": "Withings 同步失败： "
+    },
+    "hc": {
+      "title": "Health Connect",
+      "permission_granted": "已获得权限",
+      "data_types_readable": "可从 Health Connect 读取 {n} 种数据类型",
+      "not_installed": "未安装 Health Connect。请从 Play 商店安装。",
+      "not_supported": "此设备不支持 Health Connect。",
+      "not_supported_short": "此设备不支持",
+      "perms_not_granted": "未获得权限。请尝试打开 Health Connect 应用 → 应用权限 → NutriTrace，手动启用。",
+      "perm_denied": "未获得权限。请尝试打开 Health Connect 应用 → 应用权限 → NutriTrace，手动启用。",
+      "enabled_success": "Health Connect 已启用（{count} 种数据类型）",
+      "enabled_toast": "Health Connect 已启用（{n} 种数据类型）",
+      "enable_label": "启用 Health Connect",
+      "enable": "启用 Health Connect",
+      "enable_desc": "从 Android Health Connect 读取步数、心率、睡眠、体重和活动。支持任何已连接的可穿戴设备的数据。",
+      "status_label": "状态",
+      "status_unsupported": "此设备不支持",
+      "mode_scheduled": "定时",
+      "bg_sync_label": "后台同步",
+      "bg_sync_desc": "即使 NutriTrace 已关闭，也会每小时在后台运行一次，这样你在其他设备上打开 NutriTrace 时，当天的可穿戴设备数据已经在服务器上了。如果同步停止运行，请检查 Android 设置 → 应用 → NutriTrace → 电池，并将其设为“不受限制”。某些启动器（三星、小米、一加）还需要把 NutriTrace 加入“永不休眠应用”或自启动白名单。",
+      "synced_count": "已同步 {date} 的 {count} 项 Health Connect 指标",
+      "sync_failed": "Health Connect 同步失败： "
+    },
+    "lifttrace": {
+      "title": "LiftTrace",
+      "prefer_wearable": "可穿戴设备数据优先于 LiftTrace",
+      "prefer_wearable_desc": "当 LiftTrace 发送已完成训练的估算消耗卡路里时…"
+    }
+  },
+  "settings_auth": {
+    "toast": {
+      "issuer_client_required": "Issuer URL 和 Client ID 为必填项",
+      "redirect_required": "至少需要一个重定向 URI",
+      "provider_updated": "提供商已更新",
+      "provider_created": "提供商已创建",
+      "provider_deleted": "提供商已删除",
+      "need_active_provider": "在禁用密码登录之前，请至少添加一个活跃的 OIDC 提供商。",
+      "password_login_enabled": "密码登录已启用",
+      "password_login_disabled": "密码登录已禁用"
+    },
+    "confirm": {
+      "delete_provider": "删除提供商“{name}”？已关联的用户将失去此登录选项。",
+      "disable_password": "禁用密码登录？没有 OIDC 关联的用户将无法登录，直到你重新启用。RECOVERY_TOKEN 仍然有效。"
+    },
+    "empty": {
+      "user_mgmt_required": "需要用户管理",
+      "user_mgmt_required_desc": "单点登录作用于用户账户，因此必须先启用用户管理。请在设置 → 用户管理中完成设置，然后返回此处。",
+      "admin_only": "仅管理员",
+      "admin_only_desc": "只有管理员可以配置身份提供商。如果你需要此权限，请让此 NutriTrace 实例的管理员提升你的账户。"
+    },
+    "providers": {
+      "section_title": "OIDC 提供商（单点登录）",
+      "section_desc": "Authentik、Keycloak、Pocket ID、Authelia、Auth0、Google 等。用户使用其现有的身份提供商登录。",
+      "add_provider": "+ 添加提供商",
+      "env_lock_title": "已通过环境变量配置，请编辑 .env / docker-compose 以更改",
+      "env_lock_pill": "env",
+      "test_title": "测试发现",
+      "readonly_title": "已通过环境变量配置，只读",
+      "edit_title": "编辑",
+      "delete_title": "删除",
+      "link_on": "开",
+      "link_off": "关",
+      "disabled_suffix": " · 已禁用",
+      "row_summary": "{issuer} · 关联 {link} · 注册 {register}{disabled}",
+      "empty": "尚未配置任何提供商。点击 + 添加提供商进行设置，或使用 OIDC_* 变量在 .env 中定义（参见 README）。",
+      "discovery_ok": "发现成功",
+      "discovery_failed": "发现失败"
+    },
+    "form": {
+      "provider_type": "提供商类型",
+      "display_name": "显示名称",
+      "display_name_default_ph": "Authentik / Pocket ID / Google",
+      "issuer_url": "签发者 URL *",
+      "client_id": "客户端 ID *",
+      "client_secret_new": "客户端密钥 *",
+      "client_secret_edit": "Client Secret（留空以保留现有值）",
+      "redirect_uris": "重定向 URI *",
+      "add_redirect": "+ 添加重定向 URI",
+      "redirect_note": "必须与你的 IdP 中配置的完全一致。路径为 NutriTrace 基础 URL 下的 /api/auth/oidc/callback/<provider-id>。",
+      "remove_title": "移除",
+      "scope": "作用域",
+      "token_auth": "令牌端点认证方式",
+      "token_auth_post": "client_secret_post（默认）",
+      "token_auth_basic": "client_secret_basic",
+      "token_auth_none": "none（仅 PKCE 公共客户端）",
+      "auto_link": "自动关联现有用户（已验证邮箱）",
+      "auto_link_desc": "当 IdP 返回 email_verified=true 且电子邮箱与现有 NutriTrace 用户匹配时，在首次 SSO 登录时静默完成关联。对于你信任其邮箱验证能力的 IdP，建议开启。",
+      "auto_register": "自动注册新用户",
+      "auto_register_desc": "允许任何在该 IdP 拥有账户的用户在首次登录时创建全新的 NutriTrace 账户。关闭 = 必须由管理员先邀请。对于共用 IdP（Google、企业 SSO）请保持关闭，除非你确实希望所有人都能自行注册。",
+      "provider_active": "提供商已启用",
+      "provider_active_desc": "未启用的提供商不会显示在登录页面上。",
+      "admin_group_claim": "管理员组声明（可选）",
+      "admin_group_claim_ph": "groups",
+      "admin_group_claim_desc": "列出用户组的声明的名称。常见：groups。",
+      "admin_group_value": "管理员组值（可选）",
+      "admin_group_value_ph": "NutriTraceAdmins",
+      "admin_group_value_desc": "如果用户的 groups 声明包含此值，则每次登录时他们都会被设为管理员。",
+      "logo_url": "Logo URL（可选）",
+      "logo_url_ph": "https://…/authentik.png",
+      "cancel": "取消",
+      "saving": "保存中…",
+      "save_changes": "保存更改",
+      "create_provider": "创建提供商"
+    },
+    "password_login": {
+      "label": "允许密码登录",
+      "desc": "关闭时，用户只能通过 OIDC 登录。仍可通过 RECOVERY_TOKEN 环境变量进行恢复。",
+      "env_locked": "由 OIDC_ENABLE_EMAIL_PASSWORD_LOGIN 环境变量锁定。"
+    }
+  },
+  "settings_nutrition_import": {
+    "title": "导入营养历史",
+    "desc": "从其他追踪工具导入过去几天的数据。除非你在下方选择“替换”，否则现有日记不会受影响。",
+    "source_app": "来源应用",
+    "download_template": "下载 CSV 模板",
+    "file": "文件",
+    "choose_file": "选择文件",
+    "choose_different_file": "选择其他文件",
+    "clear": "清除",
+    "reading": "正在读取…",
+    "preview": "预览",
+    "stats_items": "个条目",
+    "stats_days": "天",
+    "stats_existing": "现有",
+    "existing_hint": "已有日记条目的日期",
+    "range": "范围：{from} → {to}",
+    "unmapped_title": "未映射的餐次标签",
+    "unmapped_desc": "这些标签与你的任何餐次名称都不匹配（{meals}）。它们将被导入到最后一个餐次（{lastMeal}）。如需单独分组，请在设置中添加自定义餐次名称。",
+    "and_more": "…以及另外 {n} 项",
+    "first_items": "前 {n} 个条目：",
+    "dupes_days": "{n} 天已有条目",
+    "dup_skip": "跳过",
+    "dup_skip_desc": "，不改动已有的日期（安全）",
+    "dup_merge": "合并",
+    "dup_merge_desc": "，将导入的条目追加到已有的日期",
+    "dup_replace": "替换",
+    "dup_replace_desc": "，覆盖已有的日期（不可恢复）",
+    "cancel": "取消",
+    "importing": "正在导入…",
+    "import_n": "导入 {n} 个条目",
+    "import_one": "导入 {n} 个条目",
+    "preview_failed": "预览失败",
+    "import_failed": "导入失败",
+    "imported_summary": "已导入 {days} 天，{items} 个条目已{verb}",
+    "verb_imported": "导入",
+    "verb_merged": "合并",
+    "verb_replaced": "替换",
+    "sources": {
+      "spreadsheet_label": "通用电子表格",
+      "spreadsheet_hint": "任何至少包含 Date、Name 和 Calories 列的 CSV。使用我们的模板最省事。",
+      "cronometer_label": "Cronometer",
+      "cronometer_hint": "导出单个食物请使用 Account → Export Data → Food & Recipe Entries。某些账户下，Cronometer 会在该文件中省略营养信息；如果你的文件没有卡路里列，请改用 Daily Nutrition 并勾选“Include diary group rows”，以导入每餐的合计值。",
+      "loseit_label": "Lose It!",
+      "loseit_hint": "loseit.com → Insights → Weekly → Export to Spreadsheet。每周一个 CSV，如需导入多周，请先合并。",
+      "mfp_label": "MyFitnessPal",
+      "mfp_hint": "前往 myfitnesspal.com/reports/export，选择日期范围，点击 Export，然后等待邮件。免费版和 Premium 版都可以。导出文件按天、按餐汇总，因此每餐会生成一条品牌为“MyFitnessPal”的日记条目，并保留宏量营养素合计。导出文件中不包含单个食物，因此无法还原。"
+    }
+  },
+  "settings_email": {
+    "intro": "用于密码重置和用户邀请",
+    "env_lock_banner": "已通过环境变量配置，更改已禁用。",
+    "banner": {
+      "configured": "已配置",
+      "last_test_sent": "上次测试发送时间",
+      "error_hint": "请检查主机、凭据和发件地址",
+      "send_test": "发送测试",
+      "no_test": "尚未发送过测试邮件",
+      "sent_to": "已发送至 {recipient}。可随时再次使用“发送测试”重新验证。",
+      "sent_generic": "可随时再次使用“发送测试”重新验证"
+    },
+    "toast": {
+      "test_sent": "SMTP 测试邮件已发送至 {recipient}",
+      "test_failed_prefix": "SMTP 测试失败：{detail}",
+      "host_required": "SMTP 测试失败：需要主机",
+      "invalid_email": "请输入有效的电子邮箱地址",
+      "http_prefix": "HTTP {status}",
+      "network_error": "网络错误"
+    },
+    "form": {
+      "host": "SMTP 主机",
+      "host_ph": "例如 smtp.example.com",
+      "port": "端口",
+      "tls": "TLS",
+      "username": "电子邮箱或用户名",
+      "username_ph": "SMTP 用户名或电子邮箱",
+      "password": "密码",
+      "password_ph": "SMTP 密码或应用密码",
+      "hide": "隐藏",
+      "show": "显示",
+      "hide_pass_aria": "隐藏密码",
+      "show_pass_aria": "显示密码",
+      "change": "变化",
+      "change_pass_title": "修改密码",
+      "pass_saved_hint": "密码已保存。点击“更改”可替换。",
+      "from": "发件地址",
+      "from_ph": "NutriTrace <noreply@example.com>",
+      "saved": "已保存",
+      "saving": "保存中…",
+      "save": "保存"
+    },
+    "test_dialog": {
+      "title": "发送测试邮件",
+      "question": "测试邮件发送到哪里？",
+      "recipient_ph": "you@example.com",
+      "cancel": "取消",
+      "send": "发送"
+    }
+  },
+  "settings_api_tokens": {
+    "toast": {
+      "load_failed": "加载令牌失败",
+      "scope_required": "至少需要一个作用域",
+      "create_failed": "创建失败",
+      "revoke_failed": "撤销失败",
+      "revoked": "令牌已撤销",
+      "copied": "令牌已复制到剪贴板",
+      "copy_failed": "无法复制。请手动选择并复制。"
+    },
+    "intro_before": "用于同系 TraceApps (LiftTrace、CookTrace",
+    "intro_middle": ") 或其他经授权的集成，用于通过以下地址的联合 API 读写你的数据：",
+    "intro_dev": "（开发中）",
+    "intro_see": "请参阅",
+    "just_created": {
+      "title": "新令牌：",
+      "warn": "请立即复制此令牌，之后将无法再次查看。",
+      "copy": "复制",
+      "saved": "我已保存"
+    },
+    "empty": {
+      "title": "暂无令牌",
+      "desc": "在下方创建一个，即可让外部应用读取你的数据。"
+    },
+    "row": {
+      "revoke_title": "撤销",
+      "scopes_label": "作用域：",
+      "scopes_none": "无",
+      "last_used": "上次使用 {when}",
+      "expires": "过期时间 {when}",
+      "never": "从不",
+      "just_now": "刚刚",
+      "min_ago": "{n} 分钟前",
+      "hr_ago": "{n} 小时前",
+      "day_ago": "{n} 天前"
+    },
+    "form": {
+      "new_token": "新建令牌",
+      "name": "名称 *",
+      "name_ph": "例如：CookTrace、我的家庭实验室仪表盘",
+      "scopes": "作用域 *",
+      "expires_label": "过期时间（天数，可选）",
+      "expires_ph": "留空表示永不过期",
+      "cancel": "取消",
+      "creating": "正在创建…",
+      "create": "创建令牌"
+    },
+    "confirm": {
+      "revoke_title": "撤销“{name}”？",
+      "revoke_msg": "使用此令牌的应用将立即停止工作。此操作无法撤销，你需要签发新令牌并更新每个已连接的应用。",
+      "revoke_confirm": "撤销"
+    }
+  },
+  "settings_webhooks": {
+    "intro": "传出 Webhook 会在 NutriTrace 中发生某件事的那一刻通知另一个服务：记录了食物、记录了饮水、记录了身体数据，或达成了营养目标。每个 Webhook 都会向你提供的 URL 发送一个带签名的 HTTP POST 请求。",
+    "disabled_notice": "此服务器未启用 Webhook。仍可创建 Webhook，但在设置 WEBHOOKS_ENABLED=1 之前它不会触发。",
+    "just_created": {
+      "title": "Webhook 已创建：",
+      "warn": "请立即复制此密钥。它不会再次显示，你需要用它来验证投递的签名。",
+      "copy": "复制",
+      "saved": "我已保存"
+    },
+    "empty": {
+      "title": "暂无 Webhook",
+      "desc": "创建一个以在事件发生时通知另一个服务。"
+    },
+    "row": {
+      "last_delivery": "上次投递 {when}",
+      "never": "从不",
+      "just_now": "刚刚",
+      "min_ago": "{n} 分钟前",
+      "hr_ago": "{n} 小时前",
+      "day_ago": "{n} 天前",
+      "status_success": "已投递",
+      "status_failed": "失败",
+      "test_title": "发送测试事件",
+      "enabled_title": "已启用",
+      "delete_title": "删除 Webhook"
+    },
+    "form": {
+      "new_webhook": "新建 Webhook",
+      "url": "目标 URL *",
+      "url_ph": "https://example.com/webhook",
+      "events": "事件 *",
+      "secret_label": "密钥（可选）",
+      "secret_ph": "留空以自动生成一个",
+      "cancel": "取消",
+      "create": "创建 Webhook",
+      "creating": "正在创建…"
+    },
+    "confirm": {
+      "delete_title": "删除此 Webhook？",
+      "delete_msg": "此操作无法撤销。目标将立即停止接收事件。",
+      "delete_confirm": "删除"
+    },
+    "toast": {
+      "load_failed": "无法加载 Webhook",
+      "url_required": "请输入目标 URL",
+      "event_required": "请至少选择一个事件",
+      "create_failed": "无法创建 Webhook",
+      "update_failed": "无法更新 Webhook",
+      "delete_failed": "无法删除 Webhook",
+      "deleted": "Webhook 已删除",
+      "test_failed": "测试投递失败",
+      "test_delivered": "测试事件已投递",
+      "copied": "已复制到剪贴板",
+      "copy_failed": "无法复制，请手动选择文本"
+    }
+  },
+  "settings_import_export": {
+    "toast": {
+      "backup_exported": "备份已导出",
+      "backup_restored_reload": "备份已恢复，正在重新加载...",
+      "export_failed_prefix": "导出失败：{error}",
+      "import_failed_prefix": "导入失败：{error}",
+      "csv_exported": "CSV 已导出",
+      "activity_csv_exported": "活动 CSV 已导出",
+      "imported_foods": "已导入 {n} 种食物",
+      "imported_foods_one": "已导入 {n} 种食物",
+      "imported_foods_skipped": "已导入 {n} 种食物（跳过 {skipped} 个重复条形码）",
+      "imported_food_skipped": "已导入 {n} 种食物（跳过 {skipped} 个重复条形码）",
+      "unknown_error": "未知错误"
+    },
+    "sections": {
+      "import": "导入",
+      "export": "导出"
+    },
+    "actions": {
+      "bulk_import": "批量导入食物",
+      "bulk_import_desc": "粘贴 JSON 或上传 CSV，一次性添加多种食物。适合 Open Food Facts 上没有的食物。我们提供了模板，方便用大语言模型把标签数据提取成正确的格式。",
+      "import_json": "导入 JSON 备份",
+      "import_json_desc": "从之前导出的 JSON 文件恢复。会与现有数据合并，不会清除已有内容。",
+      "export_json": "导出 JSON 备份",
+      "export_json_desc": "更轻量的便携格式，仅 JSON，不含图片。适合在账户之间迁移数据或快速导出文本格式。",
+      "export_diary_csv": "导出日记为 CSV",
+      "export_diary_csv_desc": "将你完整的日记历史下载为电子表格。适合在 Excel 或 Google Sheets 中分析。",
+      "export_full_nutrition_csv": "导出完整营养数据为 CSV",
+      "export_full_nutrition_csv_desc": "长表格式导出，包含每个条目的时间、餐次名称、品牌，以及全部内置和自定义营养素（带单位）。最适合个人数据库和长期分析。",
+      "export_activity_csv": "导出活动为 CSV",
+      "export_activity_csv_desc": "将你完整的手动活动记录（名称、卡路里、时长、距离、MET）下载为电子表格。"
+    }
+  },
+  "settings_trace": {
+    "toast": {
+      "connected": "Trace AI 已连接，助手已就绪",
+      "test_failed": "测试失败",
+      "empty_response": "AI 返回空响应"
+    },
+    "provider_env_locked": "由环境变量锁定",
+    "env_lock_banner": "已通过环境变量配置，更改已禁用。",
+    "labels": {
+      "enable": "启用 AI 助手",
+      "enable_desc": "在所有页面添加浮动聊天按钮",
+      "provider": "提供商",
+      "base_url": "基础 URL",
+      "base_url_ph": "http://localhost:11434  或  https://api.deepseek.com",
+      "base_url_desc": "任何兼容 OpenAI 的 /v1/chat/completions 端点，例如 Ollama、LM Studio、LocalAI、vLLM、llama.cpp 的服务端、DeepSeek、Groq、Together AI、Mistral La Plateforme 等。不要包含路径，只填源站地址。",
+      "model": "模型",
+      "custom_model_id": "自定义模型 ID",
+      "custom_model_hint": "输入供应商提供的精确模型 ID。如果预设下拉菜单中没有你想要的模型，请使用此项。",
+      "reliability_title": "工具调用的可靠性因模型而异。",
+      "reliability_body": "Llama 3.1+、Mistral、Qwen 2.5+ 等模型能很好地处理。较小或较旧的模型可能会让“智能记录”和“目标洞察”静默失效。视觉功能（图片附件）需要多模态模型。如果不确定，先从一个已知可用的模型开始，确认聊天正常后再依赖它。",
+      "api_key": "API 密钥",
+      "api_key_optional_suffix": " （可选）",
+      "api_key_ph_local": "本地端点（Ollama 等）请留空",
+      "api_key_ph_cloud": "在此粘贴你的 API 密钥",
+      "hide": "隐藏",
+      "show": "显示",
+      "key_stored_device": "你的密钥存储在此设备上。",
+      "key_stored_server": "你的密钥安全地存储在服务器上。",
+      "key_hint_claude": "获取密钥：",
+      "key_hint_openai": "获取密钥：",
+      "key_hint_gemini": "获取密钥：",
+      "key_hint_oai_compat": "本地端点（Ollama、LM Studio 等）通常不需要密钥。云服务商（如 DeepSeek 或 Groq）需要，请从其控制台获取。",
+      "assistant_name": "助手名称",
+      "assistant_name_ph": "Trace",
+      "smart_log": "智能记录",
+      "smart_log_desc": "长按助手按钮，说出你吃了什么，AI 会解析出食物和餐次，与你的食物库匹配，然后在保存前让你确认",
+      "voice_lang": "语音输入语言",
+      "voice_lang_desc": "麦克风识别的语言。默认为你的设备语言，如果你的口语与设备设置的语言不同，请在此覆盖。",
+      "trigger_words": "触发词",
+      "trigger_meal": "“我的 X 餐”→ 已保存的餐食",
+      "trigger_recipe": "“我的 X 食谱”→ 已保存的食谱",
+      "trigger_yesterday": "“午饭和昨天一样”→ 复制昨天的条目",
+      "smart_log_readme": "完整示例和隐私细节请参阅 README 中的“Smart Log”（智能记录）部分。",
+      "activity_estimate": "估算活动卡路里",
+      "activity_estimate_desc": "当你通过 Trace 记录训练但没有提供卡路里数值时（如“我徒步了 10 英里”），让 Trace 根据你的身体资料估算消耗。估算需要你已填写体重、身高、年龄和性别；缺少任何一项，估算器都会暂停，Trace 会改为让你提供数值。",
+      "goal_insights": "目标洞察",
+      "goal_insights_desc": "助手会分析你的摄入趋势，并在模式稳定时主动建议调整目标"
+    },
+    "voice_langs": {
+      "auto": "自动（使用设备语言）",
+      "en_US": "英语（美国）",
+      "en_GB": "英语（英国）",
+      "it_IT": "意大利语",
+      "es_ES": "西班牙语（西班牙）",
+      "es_MX": "西班牙语（墨西哥）",
+      "fr_FR": "法语",
+      "de_DE": "德语",
+      "pt_BR": "葡萄牙语（巴西）",
+      "pt_PT": "葡萄牙语（葡萄牙）",
+      "nl_NL": "荷兰语",
+      "pl_PL": "波兰语",
+      "ru_RU": "俄语",
+      "sv_SE": "瑞典语",
+      "da_DK": "丹麦语",
+      "nb_NO": "挪威语",
+      "fi_FI": "芬兰语",
+      "cs_CZ": "捷克语",
+      "tr_TR": "土耳其语",
+      "ja_JP": "日语",
+      "ko_KR": "韩语",
+      "zh_CN": "中文（简体）",
+      "zh_TW": "中文（繁体）",
+      "hi_IN": "印地语",
+      "ar_SA": "阿拉伯语"
+    }
+  },
+  "settings_backup": {
+    "toast": {
+      "backup_created": "备份已创建",
+      "backup_failed": "备份失败",
+      "backup_failed_prefix": "备份失败：{error}",
+      "restore_failed": "恢复失败",
+      "restore_failed_prefix": "恢复失败：{error}",
+      "restored_summary": "已恢复 {foods} 种食物 · {meals} 份餐食 · {recipes} 份食谱 · {diary} 天日记 · {wellness} 项健康指标",
+      "backup_deleted": "备份已删除",
+      "share_failed_prefix": "分享失败：{error}",
+      "share_saved_at": "保存位置：{uri}",
+      "full_backup_created": "完整备份已创建",
+      "cant_load_backups": "无法加载备份（{status}）",
+      "upload_too_large": "上传失败：文件超过了服务器或反向代理允许的最大尺寸。如果是远程访问，请尝试从局域网上传。",
+      "server_error_prefix": "服务器错误 {status}",
+      "all_data_cleared": "所有数据已清除",
+      "all_settings_cleared": "所有设置已清除",
+      "clear_failed_prefix": "清除失败：{error}"
+    },
+    "confirm": {
+      "restore_local": "恢复“{name}”？现有数据会合并，不会被清除。",
+      "delete_local": "删除“{name}”？此操作无法撤销。"
+    },
+    "share": {
+      "title": "NutriTrace 备份",
+      "dialog_title": "分享备份"
+    },
+    "progress": {
+      "reading": "正在读取…",
+      "percent_label": "{percent}% — {label}",
+      "restoring_backup": "正在恢复备份…",
+      "restore_complete": "恢复完成 — 正在重新加载…",
+      "uploading": "正在上传备份…",
+      "uploading_pct": "上传中… {percent}%",
+      "restoring_on_server": "正在服务器上恢复…"
+    },
+    "sections": {
+      "full_backup": "完整备份",
+      "danger_zone": "危险区域"
+    },
+    "full_backup": {
+      "desc_server": "完整快照，包含所有内容：全部用户数据、日记、食物、餐食、食谱、设置以及已上传的图片。保存在服务器上，可随时下载或恢复。",
+      "desc_local": "完整快照，包含所有内容：全部食物、餐食、食谱、日记、健康数据、训练、设置，以及内嵌的图片文件。保存到设备的“文档”文件夹，无需服务器即可在手机之间迁移。",
+      "auto_backup": "自动备份",
+      "env_lock_title": "由 BACKUP_SCHEDULE / BACKUP_TIME / BACKUP_RETENTION 环境变量锁定",
+      "env_lock_pill": "由环境变量锁定",
+      "schedule": "计划",
+      "schedule_off": "关闭",
+      "schedule_daily": "每天",
+      "schedule_weekly": "每周",
+      "schedule_monthly": "每月",
+      "time": "时间",
+      "keep_last": "保留最近",
+      "last_failed": "上次自动备份失败：{error}",
+      "last_success": "上次自动备份：{when}",
+      "next": "下次：{when}",
+      "next_when_open": "下次：{when}（应用打开时触发）",
+      "retention_note": "保留最新的 {n} 个备份；较旧的归档会在每次运行后自动清理。",
+      "retention_note_plural": "保留最新的 {n} 个备份；较旧的归档会在每次运行后自动清理。",
+      "retention_note_local": "保留最新的 {n} 个自动备份；手动导出的文件永远不会被清理。",
+      "retention_note_local_plural": "保留最新的 {n} 个自动备份；手动导出的文件永远不会被清理。",
+      "working": "处理中…",
+      "create": "创建备份",
+      "upload_restore": "上传并恢复",
+      "col_name": "名称",
+      "col_created": "创建时间",
+      "col_size": "大小",
+      "download": "下载",
+      "restore": "恢复",
+      "share": "分享",
+      "delete_title": "删除备份",
+      "empty_server": "还没有备份 — 点击“创建备份”开始使用。",
+      "empty_local": "还没有备份 — 点击“创建备份”开始使用。",
+      "min_ago": "{n} 分钟前",
+      "hr_ago": "{n} 小时前",
+      "days_ago": "{n} 天前"
+    },
+    "danger": {
+      "clear_data": "清除所有数据",
+      "clear_data_desc": "永久删除所有日记条目、食物、餐食和身体数据。设置和凭据会保留。",
+      "clear_settings": "清除所有设置",
+      "clear_settings_desc": "将所有偏好设置、凭据和 API 密钥重置为默认值。食物和日记数据会保留。"
+    },
+    "dialogs": {
+      "clear_data_title": "清除所有数据",
+      "clear_data_msg": "这将永久删除所有日记条目、食物、餐食和身体数据。设置和凭据会保留。此操作无法撤销。",
+      "clear_data_confirm": "删除所有数据",
+      "clear_settings_title": "清除所有设置",
+      "clear_settings_msg": "这将把所有偏好设置、凭据和 API 密钥重置为默认值。食物和日记数据会保留。此操作无法撤销。",
+      "clear_settings_confirm": "清除所有设置",
+      "restore_title": "恢复备份？",
+      "restore_msg": "这将用此备份的内容替换所有当前数据。此操作无法撤销。",
+      "restore_confirm": "恢复",
+      "upload_restore_title": "从上传的文件恢复？",
+      "upload_restore_msg": "这将用上传备份的内容替换所有当前数据。此操作无法撤销。",
+      "delete_backup_title": "删除备份？",
+      "delete_backup_msg": "此备份文件将从服务器上永久删除。",
+      "delete_backup_confirm": "删除",
+      "cancel": "取消"
+    }
+  },
+  "settings_notifications": {
+    "toast": {
+      "test_sent": "测试已发送，请检查你的设备",
+      "test_failed": "测试失败：{error}"
+    },
+    "sections": {
+      "delivery": "投递",
+      "scheduled_reminders": "定时提醒",
+      "alerts_summaries": "提醒与摘要"
+    },
+    "push": {
+      "configured": "已配置",
+      "send_test": "发送测试",
+      "test_failed_hint": "{provider} 测试失败，请检查下方的 URL 和凭据",
+      "device": "设备通知",
+      "device_desc": "提醒直接发送到此设备：Android 上为原生通知，桌面端/PWA 上为浏览器弹窗",
+      "push_service": "推送服务",
+      "push_service_desc": "通过 Apprise、Gotify 或 ntfy 由服务器转发的提醒 — 适合 PWA 用户或 Home Assistant 用户",
+      "option_none": "无",
+      "option_apprise": "Apprise",
+      "option_gotify": "Gotify",
+      "option_ntfy": "ntfy",
+      "apprise_url": "Apprise 服务器 URL",
+      "apprise_url_ph": "https://apprise.example.com",
+      "apprise_tag": "标签（可选）",
+      "apprise_tag_ph": "例如 nutritrace",
+      "gotify_url": "Gotify 服务器 URL",
+      "gotify_url_ph": "https://gotify.example.com",
+      "gotify_token": "应用令牌",
+      "gotify_token_ph": "你的 Gotify 应用令牌",
+      "ntfy_url": "ntfy 服务器 URL",
+      "ntfy_url_ph": "https://ntfy.sh",
+      "ntfy_topic": "主题",
+      "ntfy_topic_ph": "例如 my-nutritrace",
+      "ntfy_token": "访问令牌（可选，用于私有主题）",
+      "ntfy_token_ph": "Bearer 令牌",
+      "hide": "隐藏",
+      "show": "显示"
+    },
+    "reminders": {
+      "water": "饮水提醒",
+      "water_desc": "定时提醒你补水（早 8 点至晚 10 点）",
+      "interval": "间隔",
+      "interval_1h": "每 1 小时",
+      "interval_1_5h": "每 1.5 小时",
+      "interval_2h": "每 2 小时",
+      "interval_3h": "每 3 小时",
+      "meal": "餐次记录提醒",
+      "meal_desc": "每天提醒你记录各餐",
+      "weighin": "称重提醒",
+      "weighin_desc": "早晨提醒你上秤称重",
+      "weighin_time": "时间",
+      "bedtime": "就寝提醒",
+      "bedtime_desc": "晚间提醒你放松下来准备睡觉",
+      "bedtime_time": "就寝时间",
+      "wind_down": "放松提醒",
+      "wind_down_desc": "就寝前额外提醒你开始放松",
+      "minutes_before": "提前分钟数",
+      "min_15": "15 分钟",
+      "min_30": "30 分钟",
+      "min_45": "45 分钟",
+      "min_60": "60 分钟",
+      "min_90": "90 分钟",
+      "smart_message": "智能消息",
+      "smart_message_desc": "根据昨晚的睡眠情况调整提醒内容（如有记录）"
+    },
+    "alerts": {
+      "goals": "目标庆祝",
+      "goals_desc": "达成任何每日目标时庆祝，包括卡路里、蛋白质、碳水、脂肪、饮水、步数、睡眠等",
+      "steps": "步数目标进度",
+      "steps_desc": "如果步数落后于目标，午间提醒一次",
+      "wellness": "健康警告",
+      "wellness_desc": "当 HRV 明显下降、睡眠质量变差或静息心率骤升时警告",
+      "workouts": "训练摘要",
+      "workouts_desc": "训练同步后的回顾，包括时长、距离和消耗的卡路里",
+      "weekly": "每周摘要",
+      "weekly_desc": "每周摘要，包含平均卡路里、蛋白质、步数、睡眠、目标达成率和体重变化，通过推送通知和邮件（如已配置）发送",
+      "delivery_day": "投递日",
+      "delivery_time": "投递时间",
+      "sync_failures": "同步失败",
+      "sync_failures_desc": "Fitbit、Garmin 或 Withings 同步失败时提醒",
+      "day_sun": "周日",
+      "day_mon": "周一",
+      "day_tue": "周二",
+      "day_wed": "周三",
+      "day_thu": "周四",
+      "day_fri": "周五",
+      "day_sat": "周六"
+    }
+  },
+  "wellness_page": {
+    "nav": {
+      "prev_day": "前一天",
+      "next_day": "后一天",
+      "jump_to_date": "跳转到日期"
+    },
+    "sync": {
+      "health_connect": "同步 Health Connect",
+      "fitbit": "同步 Fitbit",
+      "fitbit_with_user": "同步 Fitbit · {user}",
+      "garmin": "同步 Garmin",
+      "garmin_with_user": "同步 Garmin · {user}",
+      "withings": "同步 Withings",
+      "withings_with_user": "同步 Withings · 用户 {user}"
+    },
+    "empty": {
+      "offline": "健康数据由服务器从你的服务商处获取，因此需要网络连接。恢复联网后数据会显示在这里。",
+      "no_integrations": "未启用任何集成",
+      "no_integrations_desc": "在“<strong>设置 → 健康</strong>”中启用 Fitbit 或 Withings，开始同步健康数据。",
+      "no_device": "未连接设备",
+      "no_device_native_desc": "在“<strong>设置 → 服务器连接</strong>”中连接到你的 NutriTrace 服务器，并关联健康设备后，即可在此查看你的数据。",
+      "no_device_desc": "在“<strong>设置 → 健康</strong>”中连接健康设备，开始追踪你的健康数据。"
+    },
+    "chip": {
+      "activity": "活动",
+      "sleep": "睡眠",
+      "heart": "心脏",
+      "body": "身体",
+      "steps_activity": "步数与活动",
+      "heart_hrv": "心率与 HRV",
+      "spo2": "血氧",
+      "breathing_rate": "呼吸频率"
+    },
+    "connect": {
+      "fitbit_title": "连接 Fitbit",
+      "fitbit_desc": "授权 NutriTrace 通过 Google Health 读取你的 Fitbit 数据。你将被转到 Google 页面批准访问权限，然后返回此处。",
+      "fitbit_button": "连接 Fitbit",
+      "connecting": "正在连接…"
+    },
+    "metric_group": {
+      "sleep_stages": "睡眠阶段",
+      "sleep_debt": "睡眠债",
+      "daily_readiness": "每日准备度",
+      "resilience": "恢复力",
+      "hrv": "HRV",
+      "resting_hr": "静息心率",
+      "sleep": "睡眠",
+      "physical_calmness": "身体平静度",
+      "activity_balance": "活动平衡",
+      "sleep_patterns": "睡眠模式"
+    },
+    "hint": {
+      "tap_sync": "点击“同步”从已连接的设备获取最新数据。"
+    }
+  },
+  "statistics_page": {
+    "range": {
+      "last_7d": "最近 7 天",
+      "last_30d": "最近 30 天",
+      "last_90d": "最近 90 天",
+      "this_month": "本月",
+      "last_month": "上个月",
+      "ytd": "年初至今",
+      "from": "从",
+      "to": "至"
+    },
+    "summary": {
+      "average": "平均",
+      "min": "最小",
+      "max": "最大",
+      "logged": "已记录",
+      "days_unit": "天"
+    },
+    "empty": {
+      "no_data": "此时间段没有数据",
+      "hint_food_metric": "在日记中记录食物后，这里会显示趋势",
+      "hint_wellness": "在“设置 → 健康”中连接健身追踪器",
+      "hint_other": "没有找到条目 — 请尝试其他日期范围"
+    },
+    "history_heading": "历史"
+  },
+  "accept_invite": {
+    "title": "创建账户",
+    "verifying": "正在验证邀请…",
+    "invalid_link": "此邀请链接无效或已过期。请向管理员索取新的链接。",
+    "success": "账户已创建！正在重定向…",
+    "intro": "你受邀使用 NutriTrace。请选择用户名和密码以开始使用。",
+    "intro_with_email": "你以 <strong>{email}</strong> 的身份被邀请。请选择用户名和密码以开始使用。",
+    "username_label": "用户名 *",
+    "username_placeholder": "选择用户名",
+    "full_name_label": "全名（可选）",
+    "full_name_placeholder": "你的姓名",
+    "password_label": "密码 *",
+    "confirm_label": "确认密码 *",
+    "submit": "创建账户",
+    "creating": "正在创建账户…",
+    "errors": {
+      "username_required": "用户名为必填项",
+      "failed": "创建账户失败"
     }
   }
 }
