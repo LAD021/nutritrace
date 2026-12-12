@@ -3,6 +3,7 @@
   import { onMount, tick } from 'svelte';
   import { slide } from 'svelte/transition';
   import { _ } from 'svelte-i18n';
+  import { weekdayNames } from '../i18n/index.js';
   import { push } from 'svelte-spa-router';
   import { DB, localDateStr } from '../lib/db.js';
   import { NtApi } from '../lib/api.js';
@@ -468,7 +469,7 @@
     editOpen = false;
   }
 
-  const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const DAYS = weekdayNames('short');
 
   const MACRO_DENSITY = { fat: 9, 'saturated-fat': 9, carbohydrates: 4, sugars: 4, proteins: 4 };
   function isPercentEligible(stat) {

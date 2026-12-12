@@ -44,6 +44,8 @@
     "linked": "Linked",
     "unlinked": "Unlinked",
     "admin": "admin",
+    "today": "Today",
+    "yesterday": "Yesterday",
     "errors": {
       "cant_reach_server": "Could not reach server",
       "failed": "Failed",

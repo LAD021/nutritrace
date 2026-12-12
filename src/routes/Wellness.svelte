@@ -1065,8 +1065,8 @@
     const dt   = new Date(ds + 'T12:00:00');
     const today = localDateStr();
     const yest  = (() => { const d = new Date(Date.now() - 86400000); return localDateStr(d); })();
-    if (ds === today) return 'Today';
-    if (ds === yest)  return 'Yesterday';
+    if (ds === today) return $_('common.today');
+    if (ds === yest)  return $_('common.yesterday');
     return dt.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
   }
 

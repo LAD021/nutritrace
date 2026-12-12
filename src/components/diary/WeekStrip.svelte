@@ -22,6 +22,7 @@
   import { localDateStr } from '../../lib/db.js';
   import { Nutrition } from '../../lib/nutrition.js';
   import { disableAnimations, dateFormat } from '../../stores/settings.js';
+  import { weekdayNames } from '../../i18n/index.js';
 
   // Mirrors Diary.svelte's formatDateSub — respects the user's
   // Settings → Regional → Date Format preference (ISO / US / EU /
@@ -86,9 +87,9 @@
     }
   }
 
-  // Full weekday names — desktop has plenty of room. If a narrower
-  // rail size is ever added, swap this to a short/abbreviated set.
-  const DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  // Full weekday names in the interface language — desktop has plenty of
+  // room. If a narrower rail size is ever added, ask for the 'short' set.
+  const DOW = weekdayNames('long');
 
   let byDate = new Map();      // iso → { kcal, protein, carbs, fat, water_ml, items }
   let goalByDate = new Map();  // iso → per-day resolved calorie goal (base + dynamic + activity per day)
