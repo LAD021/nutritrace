@@ -1,0 +1,12 @@
+services:
+  nutritrace:
+    image: ghcr.io/lad021/nutritrace:${TAG:-latest}
+    container_name: nutritrace
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - /home/ubuntu/nutritrace/data/db:/data/db
+      - /home/ubuntu/nutritrace/data/uploads:/data/uploads
+    ports:
+      - "3001:3001"

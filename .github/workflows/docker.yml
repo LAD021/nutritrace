@@ -1,59 +1,46 @@
-name: Build & Push
+name: build-and-deploy
 
-# fork 版（LAD021）：镜像推到自己命名空间的 GHCR（私有），并 ssh 部署到 njserver。
-# 相对上游改动：
-#   1. images 从 ghcr.io/traceapps/* 改为 ghcr.io/${{ github.repository }}
-#   2. 认证从 secrets.GHCR_TOKEN(PAT) 改为内置 GITHUB_TOKEN（自己的包不需要 PAT）
-#   3. 去掉 Docker Hub 镜像（私有资产不进公共仓库）
-#   4. 新增 deploy job：ssh → docker pull → 健康检查 → 失败回滚
-#
-# 仓库需配置 secrets：DEPLOY_SSH_KEY / DEPLOY_HOST / DEPLOY_USER
-# 以及 vars：CONTAINER_NAME(例 nutritrace) / HOST_PORT(例 3001)
+# 改代码 -> push main -> 构建镜像 -> 同步 compose -> 服务器拉起 -> 健康检查
+# 服务器无自定义脚本；配置来自本仓库 docker-compose.deploy.yml，密钥来自服务器 .env
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main]
   workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  APP: nutritrace
+  PORT: 3001
+  GHCR: ghcr.io/lad021/nutritrace
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    outputs:
-      sha_short: ${{ steps.vars.outputs.sha_short }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Short SHA
-        id: vars
-        run: echo "sha_short=${GITHUB_SHA::7}" >> $GITHUB_OUTPUT
-
-      # 只构建 amd64：生产机是 x86_64，arm64（树莓派）本地用不到，省一半构建时间
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Log in to GHCR
-        uses: docker/login-action@v3
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Docker metadata
-        id: meta
+      # 只用 latest + 完整 SHA 两个 tag，与 compose 的 TAG 变量对齐
+      - id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/${{ github.repository }}
+          images: ${{ env.GHCR }}
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=raw,value=${{ github.sha }}
-            type=ref,event=branch,enable=${{ github.ref == 'refs/heads/dev' }}
-
-      - name: Build and push
-        uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v6
         with:
           context: .
           push: true
@@ -65,9 +52,9 @@ jobs:
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: SSH setup
         run: |
           mkdir -p ~/.ssh
@@ -75,10 +62,16 @@ jobs:
           chmod 600 ~/.ssh/id_deploy
           ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
 
-      - name: Deploy on njserver
+      - name: Sync compose
+        run: |
+          scp -i ~/.ssh/id_deploy docker-compose.deploy.yml "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:~/traceapps-zh/${{ env.APP }}/docker-compose.yml"
+
+      - name: Redeploy
         run: |
           ssh -i ~/.ssh/id_deploy "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
-            "IMAGE='ghcr.io/${{ github.repository }}' TAG='${{ needs.build.outputs.sha_short }}' \
-             CONTAINER='${{ vars.CONTAINER_NAME }}' HOST_PORT='${{ vars.HOST_PORT }}' \
-             HEALTH_URL='http://127.0.0.1:${{ vars.HOST_PORT }}/' \
-             bash ~/traceapps-zh/bin/deploy-image.sh"
+            "cd ~/traceapps-zh/${{ env.APP }} && sudo TAG=${{ github.sha }} docker compose pull && sudo TAG=${{ github.sha }} docker compose up -d"
+
+      - name: Health check
+        run: |
+          ssh -i ~/.ssh/id_deploy "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
+            "sleep 8; for i in 1 2 3 4 5 6; do curl -fsS -m 3 http://127.0.0.1:${{ env.PORT }}/ >/dev/null && echo healthy && exit 0; sleep 2; done; sudo docker logs --tail 30 ${{ env.APP }}; exit 1"
