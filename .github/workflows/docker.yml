@@ -52,14 +52,20 @@ jobs:
           base64 -w0 docker-compose.deploy.yml | ssh -i ~/.ssh/id_deploy "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" "base64 -d > /home/ubuntu/traceapps-zh/nutritrace/docker-compose.yml"
 
       # 经南大镜像站拉取（直连 ghcr.io 实测不可用），再重命名为标准名供 compose 使用
+      # 经南大镜像站拉取（直连 ghcr.io 实测 9KB/s 不可用）。
+      # 镜像较大（256MB+），给足时间；失败重试 2 次。
       - name: Pull via NJU mirror
         run: |
-          ssh -i ~/.ssh/id_deploy "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" '
-            set -e
-            sudo docker pull ghcr.nju.edu.cn/lad021/nutritrace:${{ github.sha }}
-            sudo docker tag ghcr.nju.edu.cn/lad021/nutritrace:${{ github.sha }} ghcr.io/lad021/nutritrace:${{ github.sha }}
-            echo PULLED
-          '
+          TARGET="ghcr.nju.edu.cn/lad021/nutritrace:${{ github.sha }}"
+          for attempt in 1 2 3; do
+            echo "attempt $attempt: $TARGET"
+            if ssh -i ~/.ssh/id_deploy "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" "sudo docker pull $TARGET"; then
+              ssh -i ~/.ssh/id_deploy "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" "sudo docker tag $TARGET ghcr.io/lad021/nutritrace:${{ github.sha }} && echo PULLED"
+              exit 0
+            fi
+            echo 'retry in 15s'; sleep 15
+          done
+          echo 'PULL FAILED after 3 attempts'; exit 1
 
       - name: Redeploy
         run: |
