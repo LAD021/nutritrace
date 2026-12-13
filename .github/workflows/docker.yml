@@ -1,14 +1,18 @@
 name: Build & Push
 
+# fork 版（LAD021）：镜像推到自己命名空间的 GHCR（私有），并 ssh 部署到 njserver。
+# 相对上游改动：
+#   1. images 从 ghcr.io/traceapps/* 改为 ghcr.io/${{ github.repository }}
+#   2. 认证从 secrets.GHCR_TOKEN(PAT) 改为内置 GITHUB_TOKEN（自己的包不需要 PAT）
+#   3. 去掉 Docker Hub 镜像（私有资产不进公共仓库）
+#   4. 新增 deploy job：ssh → docker pull → 健康检查 → 失败回滚
+#
+# 仓库需配置 secrets：DEPLOY_SSH_KEY / DEPLOY_HOST / DEPLOY_USER
+# 以及 vars：CONTAINER_NAME(例 nutritrace) / HOST_PORT(例 3001)
+
 on:
   push:
-    # Semver tags intentionally omitted. Merging to main already fires this
-    # workflow and publishes :latest to both registries; a tag push would
-    # fire it again with no matching tag rule (branches-only metadata),
-    # producing a spurious failure. Historical versions live on the GitHub
-    # Releases page with signed APKs; Docker consumers pin :latest or use
-    # manifest digests.
-    branches: [ main, dev ]
+    branches: [main, dev]
   workflow_dispatch:
 
 jobs:
@@ -17,72 +21,64 @@ jobs:
     permissions:
       contents: read
       packages: write
-
+    outputs:
+      sha_short: ${{ steps.vars.outputs.sha_short }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # QEMU lets the x86 GHA runner emulate ARM64 instructions during
-      # the arm64 build leg. Needed for cross-arch builds without a
-      # separate arm64 runner. Covers Raspberry Pi 4 / Pi 5 (issue #43
-      # sonntam, #76 acaonweb).
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
-        with:
-          platforms: arm64
+      - name: Short SHA
+        id: vars
+        run: echo "sha_short=${GITHUB_SHA::7}" >> $GITHUB_OUTPUT
 
+      # 只构建 amd64：生产机是 x86_64，arm64（树莓派）本地用不到，省一半构建时间
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      # NutriTrace uses GHCR_TOKEN (a PAT) rather than the auto-provided
-      # GITHUB_TOKEN because the package was originally created by a
-      # different workflow config; PAT bypasses the inheritance quirk.
       - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
-          password: ${{ secrets.GHCR_TOKEN }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Log in to Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-
-      # Only two image tags are published, mirrored to both registries:
-      #   push to main → :latest
-      #   push to dev  → :dev
-      # (semver git tags no longer trigger this workflow; see the top-of-file
-      # trigger comment for why.)
-      # Same tag set exists at both ghcr.io/traceapps/nutritrace
-      # (primary) and traceapps/nutritrace on Docker Hub (mirror).
-      #
-      # Semver family tags (:1.2.3, :1.2, :1) and per-commit :sha-*
-      # tags are intentionally not emitted. Registry stays uncluttered
-      # and users pick one of two known-good pins: :latest for stable
-      # releases (main), :dev for the leading edge. Historical release
-      # artifacts live on the GitHub Releases page (source + signed APK
-      # per tag); reproducibility for a specific version uses manifest
-      # digests instead of a semver tag.
       - name: Docker metadata
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: |
-            ghcr.io/traceapps/nutritrace
-            traceapps/nutritrace
+          images: ghcr.io/${{ github.repository }}
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=${{ github.sha }}
             type=ref,event=branch,enable=${{ github.ref == 'refs/heads/dev' }}
 
       - name: Build and push
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          platforms: linux/amd64,linux/arm64
+          platforms: linux/amd64
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: SSH setup
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Deploy on njserver
+        run: |
+          ssh -i ~/.ssh/id_deploy "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
+            "IMAGE='ghcr.io/${{ github.repository }}' TAG='${{ needs.build.outputs.sha_short }}' \
+             CONTAINER='${{ vars.CONTAINER_NAME }}' HOST_PORT='${{ vars.HOST_PORT }}' \
+             HEALTH_URL='http://127.0.0.1:${{ vars.HOST_PORT }}/' \
+             bash ~/traceapps-zh/bin/deploy-image.sh"
