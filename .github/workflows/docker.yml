@@ -38,7 +38,7 @@ jobs:
         with:
           images: ${{ env.GHCR }}
           tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=latest,enable=${{ is_default_branch }}
             type=raw,value=${{ github.sha }}
       - uses: docker/build-push-action@v6
         with:
